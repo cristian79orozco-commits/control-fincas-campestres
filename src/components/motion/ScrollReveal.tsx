@@ -15,31 +15,31 @@ export type ScrollRevealVariant =
   | 'zoom-in'
   | 'zoom-subtle';
 
-const LUXURY_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
+const LUXURY_EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 const VARIANT_MAP: Record<ScrollRevealVariant, { hidden: any; visible: any }> = {
   'slide-up': {
-    hidden: { opacity: 0, y: 28 },
+    hidden: { opacity: 0, y: 48 },
     visible: { opacity: 1, y: 0 },
   },
   'slide-down': {
-    hidden: { opacity: 0, y: -22 },
+    hidden: { opacity: 0, y: -36 },
     visible: { opacity: 1, y: 0 },
   },
   'slide-left': {
-    hidden: { opacity: 0, x: 30 },
+    hidden: { opacity: 0, x: 44 },
     visible: { opacity: 1, x: 0 },
   },
   'slide-right': {
-    hidden: { opacity: 0, x: -30 },
+    hidden: { opacity: 0, x: -44 },
     visible: { opacity: 1, x: 0 },
   },
   'zoom-in': {
-    hidden: { opacity: 0, scale: 0.92, y: 20 },
+    hidden: { opacity: 0, scale: 0.86, y: 34 },
     visible: { opacity: 1, scale: 1, y: 0 },
   },
   'zoom-subtle': {
-    hidden: { opacity: 0, scale: 0.96, y: 16 },
+    hidden: { opacity: 0, scale: 0.92, y: 30 },
     visible: { opacity: 1, scale: 1, y: 0 },
   },
 };
@@ -52,25 +52,25 @@ interface ScrollRevealProps {
   className?: string;
   style?: React.CSSProperties;
   id?: string;
-  /** Porcentaje visible para disparar la animación (bajo por defecto para seguridad móvil) */
+  /** Porcentaje visible para disparar la animación */
   amount?: number;
   as?: 'div' | 'section' | 'article' | 'footer' | 'aside';
 }
 
 /**
  * Contenedor animado al hacer scroll (Capa 1 visual, 60 FPS GPU-only).
- * Utiliza únicamente `transform` y `opacity` con `once: true` para mantener
- * fluidez extrema tanto en PC como en dispositivos móviles.
+ * Utiliza únicamente `transform` y `opacity` con un `margin` inferior negativo
+ * para que el deslizamiento y zoom ocurran claramente dentro del campo visual.
  */
 export const ScrollReveal: React.FC<ScrollRevealProps> = React.memo(({
   children,
   variant = 'slide-up',
   delay = 0,
-  duration = 0.55,
+  duration = 0.85,
   className,
   style,
   id,
-  amount = 0.08,
+  amount = 0.14,
   as = 'div',
 }) => {
   const MotionTag = motion[as] as typeof motion.div;
@@ -86,7 +86,7 @@ export const ScrollReveal: React.FC<ScrollRevealProps> = React.memo(({
       id={id}
       initial={preset.hidden}
       whileInView={preset.visible}
-      viewport={{ once: true, amount }}
+      viewport={{ once: true, amount, margin: '0px 0px -45px 0px' }}
       transition={transition}
       className={className}
       style={{
@@ -114,7 +114,7 @@ const createStaggerVariants = (staggerDelay: number): Variants => ({
   visible: {
     transition: {
       staggerChildren: staggerDelay,
-      delayChildren: 0.04,
+      delayChildren: 0.06,
     },
   },
 });
@@ -126,8 +126,8 @@ export const ScrollStaggerGroup: React.FC<ScrollStaggerGroupProps> = React.memo(
   children,
   className,
   style,
-  staggerDelay = 0.07,
-  amount = 0.06,
+  staggerDelay = 0.11,
+  amount = 0.1,
 }) => {
   const variants = React.useMemo(() => createStaggerVariants(staggerDelay), [staggerDelay]);
 
@@ -136,7 +136,7 @@ export const ScrollStaggerGroup: React.FC<ScrollStaggerGroupProps> = React.memo(
       variants={variants}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount }}
+      viewport={{ once: true, amount, margin: '0px 0px -40px 0px' }}
       className={className}
       style={style}
     >
@@ -156,12 +156,12 @@ interface ScrollStaggerItemProps {
 }
 
 /**
- * Ítem hijo dentro de `ScrollStaggerGroup` con efecto deslizante o zoom suave.
+ * Ítem hijo dentro de `ScrollStaggerGroup` con efecto deslizante o zoom perceptible.
  */
 export const ScrollStaggerItem: React.FC<ScrollStaggerItemProps> = React.memo(({
   children,
   variant = 'zoom-in',
-  duration = 0.48,
+  duration = 0.78,
   className,
   style,
 }) => {
@@ -199,8 +199,8 @@ ScrollStaggerItem.displayName = 'ScrollStaggerItem';
 export const ScrollProgressBar: React.FC = React.memo(() => {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
-    stiffness: 180,
-    damping: 28,
+    stiffness: 160,
+    damping: 26,
     restDelta: 0.001,
   });
 

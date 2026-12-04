@@ -310,10 +310,10 @@ export const VisualExplorer: React.FC<VisualExplorerProps> = ({
 
   return (
     <motion.section
-      initial={{ opacity: 0, y: 26, scale: 0.96 }}
+      initial={{ opacity: 0, y: 42, scale: 0.91 }}
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      viewport={{ once: true, amount: 0.08 }}
-      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+      viewport={{ once: true, amount: 0.12, margin: '0px 0px -40px 0px' }}
+      transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
       className="visual-explorer-section"
       id="graficos"
       style={{
@@ -509,8 +509,8 @@ export const VisualExplorer: React.FC<VisualExplorerProps> = ({
             transition={{ duration: 0.25 }}
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-              gap: '1.5rem',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 270px), 1fr))',
+              gap: '1.25rem',
               alignItems: 'center',
             }}
           >
@@ -649,10 +649,10 @@ export const VisualExplorer: React.FC<VisualExplorerProps> = ({
 
               {/* Caja de Ahorro Directo Garantizado */}
               <motion.div
-                initial={{ opacity: 0, scale: 0.92 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                initial={{ opacity: 0, scale: 0.88, y: 20 }}
+                whileInView={{ opacity: 1, scale: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.78, ease: [0.16, 1, 0.3, 1] }}
                 style={{
                   width: '100%',
                   padding: '0.85rem 1rem',

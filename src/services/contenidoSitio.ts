@@ -235,7 +235,8 @@ export function normalizeContenidoSitio(raw: any, backupExtra?: any): ContenidoS
   merged.catalogo_vista_predeterminada = source.catalogo_vista_predeterminada || 'grid';
   merged.catalogo_mostrar_badges = source.catalogo_mostrar_badges ?? true;
   merged.catalogo_mostrar_precio_total = source.catalogo_mostrar_precio_total ?? true;
-  merged.hero_imagen_estilo = source.hero_imagen_estilo || 'inmersiva';
+  merged.hero_imagen_estilo =
+    source.hero_imagen_estilo === 'panoramica' ? 'panoramica' : 'inmersiva';
   merged.hero_imagen_posicion = source.hero_imagen_posicion || 'center';
   merged.hero_imagen_contraste = source.hero_imagen_contraste || 'medio';
   merged.personalizacion_visual = {

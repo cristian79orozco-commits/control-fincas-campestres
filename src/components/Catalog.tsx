@@ -356,7 +356,7 @@ const CatalogComponent: React.FC<CatalogProps> = ({
           id="catalogo"
           className="card-pro"
           style={{
-            padding: '1.6rem',
+            padding: 'clamp(1rem, 3vw, 1.6rem)',
             borderRadius: 'var(--rad-md, 20px)',
             marginBottom: '1.5rem',
           }}
@@ -572,10 +572,10 @@ const CatalogComponent: React.FC<CatalogProps> = ({
               <select
                 value={ordenPor}
                 onChange={e => setOrdenPor(e.target.value as any)}
-                className="input-pro"
+                className="input-pro text-base md:text-sm"
                 style={{
                   padding: '0.35rem 0.75rem',
-                  fontSize: '0.78rem',
+                  minHeight: '44px',
                   borderRadius: 'var(--rad-xs, 8px)',
                   width: 'auto',
                   cursor: 'pointer',
@@ -779,7 +779,7 @@ const CatalogComponent: React.FC<CatalogProps> = ({
 
           {/* Renderizado de Fincas según vista seleccionada */}
           {loading ? (
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '1.25rem' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 280px), 1fr))', gap: '1.25rem' }}>
               {[1, 2, 3, 4, 5, 6].map(n => (
                 <SkeletonFincaItem key={n} />
               ))}
@@ -836,7 +836,8 @@ const CatalogComponent: React.FC<CatalogProps> = ({
                 <ScrollReveal
                   key={f.id}
                   variant="zoom-in"
-                  delay={Math.min((idx % 3) * 0.08, 0.24)}
+                  delay={Math.min((idx % 3) * 0.12, 0.36)}
+                  duration={0.82}
                   style={{ height: '100%' }}
                 >
                   <FincaCard3D
@@ -855,7 +856,8 @@ const CatalogComponent: React.FC<CatalogProps> = ({
                 <ScrollReveal
                   key={f.id}
                   variant="slide-up"
-                  delay={Math.min(idx * 0.05, 0.2)}
+                  delay={Math.min(idx * 0.08, 0.28)}
+                  duration={0.78}
                 >
                   <FincaListItem
                     finca={f}

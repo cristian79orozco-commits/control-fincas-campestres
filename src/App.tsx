@@ -19,6 +19,7 @@ import { FooterPublico } from './components/FooterPublico';
 import { VisualExplorer } from './components/VisualExplorer';
 import { FincaComparator } from './components/FincaComparator';
 import { ClientePortalModal } from './components/ClientePortalModal';
+import { MobileClientActionBar } from './components/MobileClientActionBar';
 import { useClientStore } from './store/useClientStore';
 import { useAuth } from './hooks/useAuth';
 import { useApp } from './context/AppContext';
@@ -444,6 +445,16 @@ export const App: React.FC = () => {
       <AdminFloatingBar
         isAdminLoggedIn={isAdminLoggedIn}
         onVolverAdmin={() => handleViewChange('admin')}
+      />
+
+      {/* Barra móvil de acceso rápido en la zona del pulgar (oculta si hay barra admin) */}
+      <MobileClientActionBar
+        visible={view === 'cliente' && !isAdminLoggedIn}
+        waNumber={waNumberGlobal}
+        onExploreClick={() => {
+          const el = document.getElementById('catalogo');
+          if (el) el.scrollIntoView({ behavior: 'smooth' });
+        }}
       />
 
       {/* Notificaciones Toast flotantes */}

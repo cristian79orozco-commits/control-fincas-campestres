@@ -48,18 +48,13 @@ const ESTILOS_OPCIONES: {
 }[] = [
   {
     id: 'inmersiva',
-    label: 'Inmersiva Resort',
-    desc: 'Full-bleed con difuminación suave y barra pill',
+    label: 'Inmersiva Lado a Lado',
+    desc: 'De lado a lado con difuminación suave y barra pill',
   },
   {
     id: 'panoramica',
-    label: 'Panorámica',
+    label: 'Panorámica Difuminada',
     desc: 'Fusión lateral degradada amplia y suave',
-  },
-  {
-    id: 'vitrina',
-    label: 'Vitrina Editorial',
-    desc: 'Marco fotográfico nítido independiente',
   },
 ];
 
