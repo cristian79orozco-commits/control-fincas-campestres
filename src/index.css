@@ -765,13 +765,13 @@ ul, ol {
   padding: 1.05rem 1.25rem;
 }
 
-/* MODO 2: FUSIÓN PANORÁMICA REFINADA (sin veladura excesiva) */
+/* MODO 2: FUSIÓN PANORÁMICA REFINADA (difuminación amplia y transición suave original) */
 .hero-card--style-panoramica.hero-card--editorial {
   grid-template-columns: 1fr !important;
 }
 
 .hero-card--style-panoramica .hero-content {
-  max-width: 630px;
+  max-width: 660px;
 }
 
 .hero-media-wrap {
@@ -779,7 +779,7 @@ ul, ol {
   top: 0;
   right: 0;
   bottom: 0;
-  width: 64%;
+  width: 72%;
   pointer-events: none;
   z-index: 1;
   overflow: hidden;
@@ -790,8 +790,9 @@ ul, ol {
   height: 100%;
   object-fit: cover;
   display: block;
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.68) 20%, #000 42%);
-  mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.68) 20%, #000 42%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.48) 26%, #000 60%);
+  mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.48) 26%, #000 60%);
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .hero-media-fade {
@@ -800,9 +801,9 @@ ul, ol {
   background: linear-gradient(
     90deg,
     var(--surface) 0%,
-    color-mix(in srgb, var(--surface) 78%, transparent) 18%,
-    color-mix(in srgb, var(--surface) 14%, transparent) 42%,
-    transparent 65%
+    color-mix(in srgb, var(--surface) 90%, transparent) 26%,
+    color-mix(in srgb, var(--surface) 32%, transparent) 56%,
+    transparent 100%
   );
 }
 
@@ -810,8 +811,9 @@ ul, ol {
   background: linear-gradient(
     90deg,
     var(--surface) 0%,
-    color-mix(in srgb, var(--surface) 60%, transparent) 14%,
-    transparent 45%
+    color-mix(in srgb, var(--surface) 72%, transparent) 22%,
+    color-mix(in srgb, var(--surface) 18%, transparent) 48%,
+    transparent 76%
   );
 }
 
@@ -819,9 +821,9 @@ ul, ol {
   background: linear-gradient(
     90deg,
     var(--surface) 0%,
-    color-mix(in srgb, var(--surface) 90%, transparent) 24%,
-    color-mix(in srgb, var(--surface) 32%, transparent) 52%,
-    transparent 78%
+    color-mix(in srgb, var(--surface) 94%, transparent) 30%,
+    color-mix(in srgb, var(--surface) 44%, transparent) 60%,
+    transparent 84%
   );
 }
 
@@ -845,7 +847,12 @@ ul, ol {
   box-shadow: var(--sh-sm);
 }
 
-/* MODO 3: PORTADA INMERSIVA FULL-BLEED */
+/* MODO 3: PORTADA INMERSIVA FULL-BLEED (Estética Resort / Hoteles de Lujo) */
+.hero-card--style-inmersiva {
+  min-height: clamp(430px, 56vh, 560px);
+  padding-bottom: 4.5rem;
+}
+
 .hero-card--style-inmersiva .hero-media-wrap {
   width: 100%;
   left: 0;
@@ -857,66 +864,93 @@ ul, ol {
   mask-image: none;
 }
 
+/* Difuminación editorial de bordes: centro nítido y luminoso, bordes superior/izquierdo/inferior suaves */
 .hero-card--style-inmersiva .hero-media-fade {
-  background: linear-gradient(
-    105deg,
-    rgba(16, 15, 13, 0.82) 0%,
-    rgba(16, 15, 13, 0.56) 52%,
-    rgba(16, 15, 13, 0.28) 100%
-  );
+  background:
+    linear-gradient(
+      180deg,
+      rgba(14, 13, 11, 0.56) 0%,
+      rgba(14, 13, 11, 0.14) 42%,
+      rgba(14, 13, 11, 0.22) 68%,
+      rgba(14, 13, 11, 0.72) 100%
+    ),
+    linear-gradient(
+      100deg,
+      rgba(14, 13, 11, 0.74) 0%,
+      rgba(14, 13, 11, 0.36) 48%,
+      rgba(14, 13, 11, 0.08) 100%
+    );
 }
 
 .hero-card--style-inmersiva.hero-card--contrast-suave .hero-media-fade {
-  background: linear-gradient(
-    105deg,
-    rgba(16, 15, 13, 0.68) 0%,
-    rgba(16, 15, 13, 0.36) 55%,
-    rgba(16, 15, 13, 0.14) 100%
-  );
+  background:
+    linear-gradient(
+      180deg,
+      rgba(14, 13, 11, 0.42) 0%,
+      rgba(14, 13, 11, 0.06) 45%,
+      rgba(14, 13, 11, 0.58) 100%
+    ),
+    linear-gradient(
+      100deg,
+      rgba(14, 13, 11, 0.58) 0%,
+      rgba(14, 13, 11, 0.22) 48%,
+      transparent 100%
+    );
 }
 
 .hero-card--style-inmersiva.hero-card--contrast-intenso .hero-media-fade {
-  background: linear-gradient(
-    105deg,
-    rgba(16, 15, 13, 0.92) 0%,
-    rgba(16, 15, 13, 0.72) 58%,
-    rgba(16, 15, 13, 0.45) 100%
-  );
+  background:
+    linear-gradient(
+      180deg,
+      rgba(14, 13, 11, 0.68) 0%,
+      rgba(14, 13, 11, 0.32) 48%,
+      rgba(14, 13, 11, 0.84) 100%
+    ),
+    linear-gradient(
+      100deg,
+      rgba(14, 13, 11, 0.86) 0%,
+      rgba(14, 13, 11, 0.54) 55%,
+      rgba(14, 13, 11, 0.24) 100%
+    );
 }
 
 .hero-card--style-inmersiva .hero-eyebrow {
   background: rgba(255, 255, 255, 0.14);
-  border-color: rgba(255, 255, 255, 0.24);
+  border-color: rgba(255, 255, 255, 0.26);
   color: #fdfcf8;
-  backdrop-filter: blur(8px);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
 .hero-card--style-inmersiva .hero-title {
   color: #fdfcf8;
-  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35);
+  text-shadow: 0 3px 22px rgba(0, 0, 0, 0.45);
 }
 
 .hero-card--style-inmersiva .hero-desc {
-  color: rgba(245, 242, 235, 0.9);
+  color: rgba(245, 242, 235, 0.92);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.35);
 }
 
 .hero-card--style-inmersiva .hero-cta-btn--secondary {
-  background: rgba(20, 18, 16, 0.48);
-  border-color: rgba(255, 255, 255, 0.28);
+  background: rgba(20, 18, 16, 0.52);
+  border-color: rgba(255, 255, 255, 0.32);
   color: #fdfcf8;
-  backdrop-filter: blur(8px);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
 .hero-card--style-inmersiva .hero-cta-btn--secondary:hover {
   border-color: var(--accent);
   color: #fdfcf8;
-  background: rgba(212, 146, 74, 0.22);
+  background: rgba(212, 146, 74, 0.26);
 }
 
 .hero-card--style-inmersiva .hero-status-panel {
-  background: rgba(20, 18, 16, 0.78);
-  border-color: rgba(255, 255, 255, 0.18);
-  backdrop-filter: blur(14px);
+  background: rgba(20, 18, 16, 0.72);
+  border-color: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
 }
 
 .hero-card--style-inmersiva .hero-status-title,
@@ -927,13 +961,13 @@ ul, ol {
 .hero-card--style-inmersiva .metric-card,
 .hero-card--style-inmersiva .step-pill {
   background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.16);
 }
 
 .hero-card--style-inmersiva .metric-lbl,
 .hero-card--style-inmersiva .hero-status-foot,
 .hero-card--style-inmersiva .occ-bar-meta .text-muted {
-  color: rgba(240, 234, 224, 0.75);
+  color: rgba(240, 234, 224, 0.78);
 }
 
 .hero-inmersiva-location {
@@ -949,6 +983,125 @@ ul, ol {
   color: #fdfcf8;
   font-size: 0.75rem;
   font-weight: 600;
+}
+
+/* BARRA FLOTANTE DE RESERVA RÁPIDA (Estilo Pill Dock tipo Resort de Lujo) */
+.hero-quick-dock {
+  position: relative;
+  z-index: 12;
+  max-width: 1060px;
+  margin: -2.35rem auto 0.25rem;
+  padding: 0.65rem 0.7rem 0.65rem 1.25rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 96%, transparent);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1.5px solid color-mix(in srgb, var(--border) 90%, var(--accent) 10%);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.16), var(--sh-md);
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  box-sizing: border-box;
+}
+
+.hero-quick-dock-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.hero-quick-dock-field--finca {
+  flex: 1.45;
+  min-width: 190px;
+}
+
+.hero-quick-dock-field--guests {
+  flex: 0.95;
+  min-width: 135px;
+}
+
+.hero-quick-dock-dates {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex: 1.35;
+  min-width: 0;
+}
+
+.hero-quick-dock-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.hero-quick-dock-control {
+  width: 100%;
+  min-width: 0;
+  min-height: 36px;
+  padding: 0.25rem 0.5rem;
+  border-radius: var(--rad-full);
+  border: 1px solid transparent;
+  background: var(--surface-2);
+  color: var(--text);
+  font-weight: 700;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hero-quick-dock-control:hover,
+.hero-quick-dock-control:focus {
+  border-color: var(--accent);
+  background: var(--surface);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+.hero-quick-dock-divider {
+  width: 1px;
+  height: 36px;
+  background: var(--border);
+  flex-shrink: 0;
+}
+
+.hero-quick-dock-arrow {
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  opacity: 0.7;
+}
+
+.hero-quick-dock-cta {
+  flex-shrink: 0;
+  min-height: 48px;
+  padding: 0 1.65rem;
+  border-radius: 999px;
+  border: none;
+  background: var(--accent);
+  color: #141210;
+  font-family: var(--font-dashboard);
+  font-size: 0.82rem;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--accent) 36%, transparent);
+  transition: transform 0.16s ease, filter 0.2s ease, box-shadow 0.2s ease;
+  white-space: nowrap;
+}
+
+.hero-quick-dock-cta:hover {
+  filter: brightness(1.07);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--accent) 46%, transparent);
+  transform: translateY(-1px);
 }
 
 /* MAIN */
@@ -2353,31 +2506,67 @@ ul, ol {
     position: relative;
     inset: auto;
     width: 100%;
-    height: 225px;
+    height: 245px;
     order: -1;
   }
   .hero-card--style-panoramica .hero-media-img {
-    -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 50%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 50%, transparent 100%);
   }
   .hero-card--style-panoramica .hero-media-fade {
     background: linear-gradient(
       180deg,
-      transparent 40%,
-      color-mix(in srgb, var(--surface) 75%, transparent) 82%,
+      transparent 28%,
+      color-mix(in srgb, var(--surface) 74%, transparent) 78%,
       var(--surface) 100%
     );
   }
   .hero-card--style-inmersiva {
-    padding: 1.35rem 1.15rem;
+    min-height: auto;
+    padding: 1.35rem 1.15rem 2.35rem;
   }
   .hero-card--style-inmersiva .hero-media-fade {
     background: linear-gradient(
       180deg,
-      rgba(16, 15, 13, 0.52) 0%,
-      rgba(16, 15, 13, 0.78) 55%,
-      rgba(16, 15, 13, 0.88) 100%
+      rgba(14, 13, 11, 0.48) 0%,
+      rgba(14, 13, 11, 0.68) 52%,
+      rgba(14, 13, 11, 0.86) 100%
     );
+  }
+  .hero-quick-dock {
+    margin: -1.15rem auto 0.25rem;
+    padding: 0.95rem;
+    border-radius: var(--rad-md, 20px);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.7rem;
+    width: 100%;
+    max-width: 100%;
+  }
+  .hero-quick-dock-divider {
+    display: none;
+  }
+  .hero-quick-dock-field--finca,
+  .hero-quick-dock-field--guests {
+    min-width: 0;
+    flex: none;
+  }
+  .hero-quick-dock-dates {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 0.35rem;
+    align-items: end;
+  }
+  .hero-quick-dock-control {
+    min-height: 44px;
+    padding: 0.4rem 0.75rem;
+    border-radius: var(--rad-xs, 10px);
+    font-size: 16px;
+  }
+  .hero-quick-dock-cta {
+    width: 100%;
+    min-height: 46px;
+    border-radius: var(--rad-sm, 12px);
   }
   .hero-location-pill {
     display: none;

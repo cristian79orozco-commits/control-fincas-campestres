@@ -4,6 +4,7 @@ import {
   Instagram, Facebook
 } from 'lucide-react';
 import type { ConfiguracionGeneral } from '../types';
+import { ScrollReveal, ScrollStaggerGroup, ScrollStaggerItem } from './motion/ScrollReveal';
 
 interface FooterPublicoProps {
   visible: boolean;
@@ -34,7 +35,9 @@ export const FooterPublico: React.FC<FooterPublicoProps> = ({
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer
+    <ScrollReveal
+      as="footer"
+      variant="slide-up"
       style={{
         marginTop: '4rem',
         borderTop: '1px solid var(--border)',
@@ -44,7 +47,8 @@ export const FooterPublico: React.FC<FooterPublicoProps> = ({
         boxShadow: '0 -4px 20px rgba(0,0,0,0.02)',
       }}
     >
-      <div
+      <ScrollStaggerGroup
+        staggerDelay={0.08}
         style={{
           maxWidth: '1280px',
           margin: '0 auto',
@@ -55,7 +59,7 @@ export const FooterPublico: React.FC<FooterPublicoProps> = ({
         }}
       >
         {/* Columna 1: Empresa & Propuesta */}
-        <div>
+        <ScrollStaggerItem variant="slide-up">
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '0.75rem' }}>
             <div
               style={{
@@ -106,10 +110,10 @@ export const FooterPublico: React.FC<FooterPublicoProps> = ({
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', color: 'var(--success)', fontSize: '0.76rem', fontWeight: 600 }}>
             <ShieldCheck size={16} /> Reservas verificadas y soporte directo
           </div>
-        </div>
+        </ScrollStaggerItem>
 
         {/* Columna 2: Contacto & Ubicación */}
-        <div>
+        <ScrollStaggerItem variant="slide-up">
           <h4
             style={{
               fontFamily: 'var(--font-dashboard)',
@@ -144,10 +148,10 @@ export const FooterPublico: React.FC<FooterPublicoProps> = ({
               <span>WhatsApp Directo: +{waNumber}</span>
             </div>
           </div>
-        </div>
+        </ScrollStaggerItem>
 
         {/* Columna 3: Atención WhatsApp y Redes */}
-        <div>
+        <ScrollStaggerItem variant="zoom-in">
           <h4
             style={{
               fontFamily: 'var(--font-dashboard)',
@@ -220,8 +224,8 @@ export const FooterPublico: React.FC<FooterPublicoProps> = ({
               </a>
             )}
           </div>
-        </div>
-      </div>
+        </ScrollStaggerItem>
+      </ScrollStaggerGroup>
 
       {/* Franja de créditos y copyright */}
       <div
@@ -246,6 +250,6 @@ export const FooterPublico: React.FC<FooterPublicoProps> = ({
           Hecho con <Heart size={12} style={{ color: 'var(--danger)', fill: 'var(--danger)' }} /> para el turismo campestre en Colombia
         </div>
       </div>
-    </footer>
+    </ScrollReveal>
   );
 };

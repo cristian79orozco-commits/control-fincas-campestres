@@ -10,6 +10,7 @@ import type { Finca, BloqueoDisponibilidad, ContenidoSitio } from '../types';
 import { useClientStore, filtrarFincasCliente } from '../store/useClientStore';
 import { FincaCard3D } from './FincaCard3D';
 import { getAmenidadInfo } from '../utils/amenidades';
+import { ScrollReveal } from './motion/ScrollReveal';
 
 interface CatalogProps {
   fincas: Finca[];
@@ -350,9 +351,10 @@ const CatalogComponent: React.FC<CatalogProps> = ({
     <div className="cliente-flow">
       {/* 1. Panel de Búsqueda y Filtros Centralizados High-End */}
       {filtrosVisible && (
-        <div
-          className="card-pro"
+        <ScrollReveal
+          variant="slide-up"
           id="catalogo"
+          className="card-pro"
           style={{
             padding: '1.6rem',
             borderRadius: 'var(--rad-md, 20px)',
@@ -665,14 +667,15 @@ const CatalogComponent: React.FC<CatalogProps> = ({
               </div>
             </motion.div>
           )}
-        </div>
+        </ScrollReveal>
       )}
 
       {/* 2. Sección del Catálogo de Fincas Campestres */}
       {catalogoVisible && (
         <section style={{ marginTop: '1.75rem' }}>
           {/* Cabecera Interactiva con Selector de Vista (Grid vs Lista) */}
-          <div
+          <ScrollReveal
+            variant="slide-up"
             style={{
               display: 'flex',
               alignItems: 'center',
@@ -772,7 +775,7 @@ const CatalogComponent: React.FC<CatalogProps> = ({
                 <span>Lista</span>
               </button>
             </div>
-          </div>
+          </ScrollReveal>
 
           {/* Renderizado de Fincas según vista seleccionada */}
           {loading ? (
@@ -822,34 +825,44 @@ const CatalogComponent: React.FC<CatalogProps> = ({
             </div>
           ) : vistaModo === 'grid' ? (
             /* ─── VISTA 1: GRID MODERNO DE TARJETAS 3D TILT ─── */
-            <motion.div
-              layout
+            <div
               style={{
                 display: 'grid',
                 gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 280px), 1fr))',
                 gap: '1.25rem',
               }}
             >
-              {fincasFiltradas.map(f => (
-                <FincaCard3D
+              {fincasFiltradas.map((f, idx) => (
+                <ScrollReveal
                   key={f.id}
-                  finca={f}
-                  onSelect={handleSelectFinca}
-                  mostrarPrecioTotal={mostrarPrecioTotal}
-                  mostrarBadges={mostrarBadges}
-                />
+                  variant="zoom-in"
+                  delay={Math.min((idx % 3) * 0.08, 0.24)}
+                  style={{ height: '100%' }}
+                >
+                  <FincaCard3D
+                    finca={f}
+                    onSelect={handleSelectFinca}
+                    mostrarPrecioTotal={mostrarPrecioTotal}
+                    mostrarBadges={mostrarBadges}
+                  />
+                </ScrollReveal>
               ))}
-            </motion.div>
+            </div>
           ) : (
             /* ─── VISTA 2: LISTA COMPACTA EJECUTIVA CARD PRO ─── */
             <div className="fincas-scroll-viewport" style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-              {fincasFiltradas.map(f => (
-                <FincaListItem
+              {fincasFiltradas.map((f, idx) => (
+                <ScrollReveal
                   key={f.id}
-                  finca={f}
-                  onSelect={handleSelectFinca}
-                  mostrarPrecioTotal={mostrarPrecioTotal}
-                />
+                  variant="slide-up"
+                  delay={Math.min(idx * 0.05, 0.2)}
+                >
+                  <FincaListItem
+                    finca={f}
+                    onSelect={handleSelectFinca}
+                    mostrarPrecioTotal={mostrarPrecioTotal}
+                  />
+                </ScrollReveal>
               ))}
             </div>
           )}

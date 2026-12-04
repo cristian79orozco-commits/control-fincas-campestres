@@ -9,7 +9,7 @@
 
 ALTER TABLE public.contenido_sitio
   ADD COLUMN IF NOT EXISTS hero_imagen_url TEXT,
-  ADD COLUMN IF NOT EXISTS hero_imagen_estilo TEXT DEFAULT 'vitrina',
+  ADD COLUMN IF NOT EXISTS hero_imagen_estilo TEXT DEFAULT 'inmersiva',
   ADD COLUMN IF NOT EXISTS hero_imagen_posicion TEXT DEFAULT 'center',
   ADD COLUMN IF NOT EXISTS hero_imagen_contraste TEXT DEFAULT 'medio';
 

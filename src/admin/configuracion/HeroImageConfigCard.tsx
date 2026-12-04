@@ -47,19 +47,19 @@ const ESTILOS_OPCIONES: {
   desc: string;
 }[] = [
   {
-    id: 'vitrina',
-    label: 'Vitrina Editorial',
-    desc: 'Marco nítido sin veladura',
+    id: 'inmersiva',
+    label: 'Inmersiva Resort',
+    desc: 'Full-bleed con difuminación suave y barra pill',
   },
   {
     id: 'panoramica',
     label: 'Panorámica',
-    desc: 'Fusión lateral suave',
+    desc: 'Fusión lateral degradada amplia y suave',
   },
   {
-    id: 'inmersiva',
-    label: 'Inmersiva',
-    desc: 'Foto a pantalla completa',
+    id: 'vitrina',
+    label: 'Vitrina Editorial',
+    desc: 'Marco fotográfico nítido independiente',
   },
 ];
 
@@ -90,7 +90,7 @@ export const HeroImageConfigCard: React.FC<HeroImageConfigCardProps> = ({
   imagenUrl,
   urlInput,
   onUrlInputChange,
-  estilo = 'vitrina',
+  estilo = 'inmersiva',
   posicion = 'center',
   contraste = 'medio',
   onEstiloChange,
@@ -316,14 +316,14 @@ export const HeroImageConfigCard: React.FC<HeroImageConfigCardProps> = ({
                 top: 0,
                 right: 0,
                 bottom: 0,
-                width: '64%',
+                width: '72%',
                 height: '100%',
                 objectFit: 'cover',
                 objectPosition,
                 WebkitMaskImage:
-                  'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.68) 20%, #000 42%)',
+                  'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.48) 26%, #000 60%)',
                 maskImage:
-                  'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.68) 20%, #000 42%)',
+                  'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.48) 26%, #000 60%)',
               }}
             />
             <div

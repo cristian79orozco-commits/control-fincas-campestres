@@ -1,4 +1,5 @@
 import React from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import {
   UtensilsCrossed, ChevronDown, ChevronUp, ChevronLeft, ChevronRight,
   Image as ImageIcon, Sparkles, CheckCircle2, ZoomIn,
@@ -7,6 +8,7 @@ import {
 import type { Menu, MenuCategoria } from '../types';
 import { useMenusPublicosController } from '../hooks/useMenusPublicosController';
 import { GalleryLightbox } from './GalleryLightbox';
+import { ScrollReveal } from './motion/ScrollReveal';
 
 interface MenusPublicosSectionProps {
   visible: boolean;
@@ -73,7 +75,7 @@ export const MenusPublicosSection: React.FC<MenusPublicosSectionProps> = React.m
   if (!visible || menusActivos.length === 0) return null;
 
   return (
-    <section className="menus-publicos-section">
+    <ScrollReveal variant="slide-up" as="section" className="menus-publicos-section">
       {/* ─── Cabecera Desplegable High-End de Gastronomía ─── */}
       <div
         className="menus-publicos-header"
@@ -128,8 +130,16 @@ export const MenusPublicosSection: React.FC<MenusPublicosSectionProps> = React.m
       </div>
 
       {/* ─── Ventana Estática con Filtros y Scroll Interno para Menús ─── */}
+      <AnimatePresence initial={false}>
       {seccionAbierta && (
-        <div className="menus-scroll-window" style={{ marginTop: '0.85rem', animation: 'fadeIn 0.2s ease' }}>
+        <motion.div
+          initial={{ opacity: 0, y: -8, scale: 0.99 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: -8, scale: 0.99 }}
+          transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+          className="menus-scroll-window"
+          style={{ marginTop: '0.85rem' }}
+        >
           {/* Barra superior de estado e instrucciones */}
           <div
             style={{
@@ -783,8 +793,9 @@ export const MenusPublicosSection: React.FC<MenusPublicosSectionProps> = React.m
               );
             })}
           </div>
-        </div>
+        </motion.div>
       )}
+      </AnimatePresence>
 
       {/* Visor de Imágenes a Pantalla Completa (Lightbox) */}
       <GalleryLightbox
@@ -796,7 +807,7 @@ export const MenusPublicosSection: React.FC<MenusPublicosSectionProps> = React.m
         title={lightbox.title}
         subtitle={lightbox.subtitle}
       />
-    </section>
+    </ScrollReveal>
   );
 });
 

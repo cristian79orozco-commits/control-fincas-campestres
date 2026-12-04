@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
+import { MotionConfig } from 'framer-motion';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
+import { ScrollProgressBar } from './components/motion/ScrollReveal';
 import { Catalog } from './components/Catalog';
 import { FincaDetail } from './components/FincaDetail';
 import { AdminDashboard } from './admin/AdminDashboard';
@@ -189,6 +191,8 @@ export const App: React.FC = () => {
               ocupadas={metricas.ocupadas}
               porcentajeOcupacion={metricas.porcentajeOcupacion}
               contenido={contenidoSitio}
+              fincas={fincas}
+              onSelectFinca={handleSelectFinca}
               onExploreClick={() => {
                 const el = document.getElementById('catalogo');
                 if (el) el.scrollIntoView({ behavior: 'smooth' });
@@ -297,7 +301,9 @@ export const App: React.FC = () => {
   };
 
   return (
+    <MotionConfig reducedMotion="user">
     <div className="app-wrapper">
+      {view !== 'admin' && <ScrollProgressBar />}
       {/* Banner de anuncio superior (solo visible en vista cliente/detalle, oculto en panel de administración) */}
       {view !== 'admin' && (
         <BannerPromocional
@@ -476,5 +482,6 @@ export const App: React.FC = () => {
         waNumber={waNumberGlobal}
       />
     </div>
+    </MotionConfig>
   );
 };

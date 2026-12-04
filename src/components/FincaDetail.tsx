@@ -8,6 +8,7 @@ import { CalendarPicker } from './CalendarPicker';
 import { QuoteCalculator } from './QuoteCalculator';
 import { GalleryLightbox } from './GalleryLightbox';
 import { CollapsibleSection } from './CollapsibleSection';
+import { ScrollReveal } from './motion/ScrollReveal';
 import type { Finca, BloqueoDisponibilidad, Menu, ConfiguracionGeneral } from '../types';
 import type { DatosCotizacionPublica, ResultadoCotizacionPublica } from '../hooks/useCotizadorPublico';
 import { getAmenidadInfo } from '../utils/amenidades';
@@ -199,12 +200,16 @@ const FincaDetailComponent: React.FC<FincaDetailProps> = ({
           </div>
 
           {/* Carrusel Táctil de Fotos Móvil */}
-          <div
+          <ScrollReveal
+            variant="zoom-in"
             className="mobile-carousel-container"
-            onClick={() => openLightbox(mobilePhotoIndex)}
-            role="button"
-            tabIndex={0}
           >
+            <div
+              onClick={() => openLightbox(mobilePhotoIndex)}
+              role="button"
+              tabIndex={0}
+              style={{ width: '100%', height: '100%', position: 'relative' }}
+            >
             <img
               src={imagesList[mobilePhotoIndex]}
               alt={`${finca.nombre} foto ${mobilePhotoIndex + 1}`}
@@ -243,7 +248,8 @@ const FincaDetailComponent: React.FC<FincaDetailProps> = ({
               <span style={{ opacity: 0.6 }}>•</span>
               <span style={{ textDecoration: 'underline', fontSize: '0.68rem' }}>Ver todas</span>
             </div>
-          </div>
+            </div>
+          </ScrollReveal>
 
           {/* Barra de Recorrido Guiado en 3 Pasos (Siempre visible bajo la navbar) */}
           <div id="mobile-tabs-bar" className="mobile-detail-tabs">
@@ -624,7 +630,7 @@ const FincaDetailComponent: React.FC<FincaDetailProps> = ({
         /* ============================================================== */
         <div className="detail-shell desktop-only">
           {/* Columna Izquierda: Información de la propiedad y Galería */}
-          <div className="detail-panel">
+          <ScrollReveal variant="slide-up" className="detail-panel">
             <div className="panel-header">
               <div>
                 <button className="btn btn-sm" onClick={onBackToCatalog} style={{ marginBottom: '0.75rem' }}>
@@ -653,7 +659,7 @@ const FincaDetailComponent: React.FC<FincaDetailProps> = ({
             </div>
 
             {/* Galería de imágenes estilo mosaico */}
-            <div className="gallery-grid">
+            <ScrollReveal variant="zoom-subtle" className="gallery-grid">
               <div className="gallery-img-wrap main-img" onClick={() => openLightbox(0)}>
                 <img loading="lazy" src={imagesList[0]} alt={finca.nombre} />
               </div>
@@ -671,7 +677,7 @@ const FincaDetailComponent: React.FC<FincaDetailProps> = ({
                   </div>
                 );
               })}
-            </div>
+            </ScrollReveal>
 
             {/* Descripción */}
             <div style={{ marginTop: '1.25rem' }}>
@@ -852,10 +858,10 @@ const FincaDetailComponent: React.FC<FincaDetailProps> = ({
                 </CollapsibleSection>
               </div>
             )}
-          </div>
+          </ScrollReveal>
 
           {/* Columna Derecha: Calendario Interactivo y Cotizador en Vivo */}
-          <div className="detail-panel">
+          <ScrollReveal variant="zoom-in" delay={0.08} className="detail-panel">
             <div className="panel-header">
               <div>
                 <div className="panel-title">Consultar disponibilidad y cotizar</div>
@@ -889,7 +895,7 @@ const FincaDetailComponent: React.FC<FincaDetailProps> = ({
               onGuardarCotizacion={onGuardarCotizacion}
               onReturnToCatalog={onBackToCatalog}
             />
-          </div>
+          </ScrollReveal>
         </div>
       )}
 

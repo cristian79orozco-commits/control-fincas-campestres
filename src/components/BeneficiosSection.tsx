@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import type { BeneficioItem } from '../types';
+import { ScrollReveal, ScrollStaggerGroup, ScrollStaggerItem } from './motion/ScrollReveal';
 
 interface BeneficiosSectionProps {
   visible: boolean;
@@ -19,7 +20,8 @@ export const BeneficiosSection: React.FC<BeneficiosSectionProps> = ({
 
   return (
     <section className="beneficios-section" style={{ margin: '2.5rem 0' }}>
-      <div
+      <ScrollReveal
+        variant="slide-up"
         className="sec-header"
         style={{
           marginBottom: '1.5rem',
@@ -54,9 +56,10 @@ export const BeneficiosSection: React.FC<BeneficiosSectionProps> = ({
             {subtitulo}
           </p>
         )}
-      </div>
+      </ScrollReveal>
 
-      <div
+      <ScrollStaggerGroup
+        staggerDelay={0.08}
         style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
@@ -64,8 +67,8 @@ export const BeneficiosSection: React.FC<BeneficiosSectionProps> = ({
         }}
       >
         {items.map((item, idx) => (
+          <ScrollStaggerItem key={item.id || idx} variant="zoom-in" style={{ height: '100%' }}>
           <motion.div
-            key={item.id || idx}
             whileHover={{ y: -5, scale: 1.02 }}
             transition={{ type: 'spring', stiffness: 350, damping: 25 }}
             style={{
@@ -79,6 +82,7 @@ export const BeneficiosSection: React.FC<BeneficiosSectionProps> = ({
               boxShadow: 'var(--sh-sm)',
               position: 'relative',
               overflow: 'hidden',
+              height: '100%',
             }}
           >
             <div
@@ -117,8 +121,9 @@ export const BeneficiosSection: React.FC<BeneficiosSectionProps> = ({
               {item.descripcion}
             </p>
           </motion.div>
+          </ScrollStaggerItem>
         ))}
-      </div>
+      </ScrollStaggerGroup>
     </section>
   );
 };

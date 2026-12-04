@@ -310,9 +310,10 @@ export const VisualExplorer: React.FC<VisualExplorerProps> = ({
 
   return (
     <motion.section
-      initial={{ opacity: 0, y: 18 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4 }}
+      initial={{ opacity: 0, y: 26, scale: 0.96 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: true, amount: 0.08 }}
+      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
       className="visual-explorer-section"
       id="graficos"
       style={{
@@ -647,7 +648,11 @@ export const VisualExplorer: React.FC<VisualExplorerProps> = ({
               </div>
 
               {/* Caja de Ahorro Directo Garantizado */}
-              <div
+              <motion.div
+                initial={{ opacity: 0, scale: 0.92 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                 style={{
                   width: '100%',
                   padding: '0.85rem 1rem',
@@ -673,7 +678,7 @@ export const VisualExplorer: React.FC<VisualExplorerProps> = ({
                     {formatCOP(calculosPresupuesto.ahorroDirecto)}
                   </div>
                 </div>
-              </div>
+              </motion.div>
 
               {/* Botón CTA hacia fincas disponibles */}
               <button

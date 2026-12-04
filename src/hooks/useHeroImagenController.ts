@@ -26,7 +26,7 @@ interface UseHeroImagenControllerParams {
  */
 export function useHeroImagenController({
   imagenActual,
-  estiloActual = 'vitrina',
+  estiloActual = 'inmersiva',
   posicionActual = 'center',
   contrasteActual = 'medio',
   onGuardarContenido,
@@ -34,7 +34,7 @@ export function useHeroImagenController({
 }: UseHeroImagenControllerParams) {
   const [imagenUrl, setImagenUrl] = useState<string>(imagenActual || '');
   const [urlInput, setUrlInput] = useState<string>(imagenActual || '');
-  const [estilo, setEstilo] = useState<HeroImagenEstilo>(estiloActual || 'vitrina');
+  const [estilo, setEstilo] = useState<HeroImagenEstilo>(estiloActual || 'inmersiva');
   const [posicion, setPosicion] = useState<HeroImagenPosicion>(posicionActual || 'center');
   const [contraste, setContraste] = useState<HeroImagenContraste>(contrasteActual || 'medio');
   const [subiendo, setSubiendo] = useState<boolean>(false);
@@ -48,7 +48,7 @@ export function useHeroImagenController({
   }, [imagenActual]);
 
   useEffect(() => {
-    setEstilo(estiloActual || 'vitrina');
+    setEstilo(estiloActual || 'inmersiva');
   }, [estiloActual]);
 
   useEffect(() => {

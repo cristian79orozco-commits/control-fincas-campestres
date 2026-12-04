@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { HelpCircle, ChevronDown, ChevronUp } from 'lucide-react';
 import type { FaqItem } from '../types';
+import { ScrollReveal, ScrollStaggerGroup, ScrollStaggerItem } from './motion/ScrollReveal';
 
 interface FaqSectionProps {
   visible: boolean;
@@ -25,7 +27,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({
 
   return (
     <section className="faq-section" style={{ margin: '2.5rem 0' }}>
-      <div className="sec-header" style={{ marginBottom: '1.2rem', textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+      <ScrollReveal variant="slide-up" className="sec-header" style={{ marginBottom: '1.2rem', textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
           <HelpCircle size={20} style={{ color: 'var(--primary)' }} />
           <h2 className="sec-title" style={{ fontSize: 'var(--text-lg)', fontWeight: 700, margin: 0 }}>
@@ -37,9 +39,10 @@ export const FaqSection: React.FC<FaqSectionProps> = ({
             {subtitulo}
           </p>
         )}
-      </div>
+      </ScrollReveal>
 
-      <div
+      <ScrollStaggerGroup
+        staggerDelay={0.06}
         style={{
           maxWidth: '840px',
           margin: '0 auto',
@@ -51,8 +54,8 @@ export const FaqSection: React.FC<FaqSectionProps> = ({
         {items.map((item, idx) => {
           const isOpen = openIndex === idx;
           return (
+            <ScrollStaggerItem key={item.id || idx} variant="slide-up">
             <div
-              key={item.id || idx}
               style={{
                 border: `1px solid ${isOpen ? 'var(--accent)' : 'var(--border)'}`,
                 borderRadius: 'var(--rad-xs, 12px)',
@@ -85,24 +88,37 @@ export const FaqSection: React.FC<FaqSectionProps> = ({
                 </span>
               </button>
 
+              <AnimatePresence initial={false}>
               {isOpen && (
-                <div
+                <motion.div
+                  initial={{ opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: 'auto' }}
+                  exit={{ opacity: 0, height: 0 }}
+                  transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
                   style={{
-                    padding: '0 1.25rem 1.1rem 1.25rem',
-                    fontSize: 'var(--text-xs)',
-                    color: 'var(--text-muted)',
-                    lineHeight: 1.6,
+                    overflow: 'hidden',
                     borderTop: '1px solid var(--border)',
                     background: 'var(--surface)',
                   }}
                 >
-                  <p style={{ margin: '0.6rem 0 0 0' }}>{item.respuesta}</p>
-                </div>
+                  <div
+                    style={{
+                      padding: '0 1.25rem 1.1rem 1.25rem',
+                      fontSize: 'var(--text-xs)',
+                      color: 'var(--text-muted)',
+                      lineHeight: 1.6,
+                    }}
+                  >
+                    <p style={{ margin: '0.6rem 0 0 0' }}>{item.respuesta}</p>
+                  </div>
+                </motion.div>
               )}
+              </AnimatePresence>
             </div>
+            </ScrollStaggerItem>
           );
         })}
-      </div>
+      </ScrollStaggerGroup>
     </section>
   );
 };

@@ -51,8 +51,10 @@ export const FincaComparator: React.FC<FincaComparatorProps> = ({
     <>
       {/* ─── 1. SECCIÓN DEDICADA EN LA PÁGINA ─── */}
       <motion.section
-        initial={{ opacity: 0, y: 15 }}
-        animate={{ opacity: 1, y: 0 }}
+        initial={{ opacity: 0, y: 22, scale: 0.95 }}
+        whileInView={{ opacity: 1, y: 0, scale: 1 }}
+        viewport={{ once: true, amount: 0.08 }}
+        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
         className="finca-comparator-section"
         id="seccion-comparador"
         style={{

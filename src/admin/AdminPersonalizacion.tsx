@@ -1309,7 +1309,10 @@ export const AdminPersonalizacion: React.FC<AdminPersonalizacionProps> = (props)
               )}
 
               {/* Hero Simulado */}
-              {form.hero_visible && (
+              {form.hero_visible && (() => {
+                const previewEstilo = form.hero_imagen_estilo || 'inmersiva';
+                const previewIsInmersiva = Boolean(form.hero_imagen_url) && previewEstilo === 'inmersiva';
+                return (
                 <div
                   style={{
                     position: 'relative',
@@ -1321,14 +1324,14 @@ export const AdminPersonalizacion: React.FC<AdminPersonalizacionProps> = (props)
                     marginBottom: '1rem',
                     display: 'grid',
                     gridTemplateColumns:
-                      previewDevice === 'desktop' && form.hero_imagen_url && (form.hero_imagen_estilo || 'vitrina') === 'vitrina'
+                      previewDevice === 'desktop' && form.hero_imagen_url && previewEstilo === 'vitrina'
                         ? '1.05fr 0.95fr'
                         : '1fr',
                     gap: '1rem',
                     alignItems: 'center',
                   }}
                 >
-                  {form.hero_imagen_url && form.hero_imagen_estilo === 'inmersiva' && (
+                  {previewIsInmersiva && form.hero_imagen_url && (
                     <>
                       <img
                         src={form.hero_imagen_url}
@@ -1362,7 +1365,7 @@ export const AdminPersonalizacion: React.FC<AdminPersonalizacionProps> = (props)
                       style={{
                         fontSize: '0.72rem',
                         fontWeight: 700,
-                        color: form.hero_imagen_url && form.hero_imagen_estilo === 'inmersiva' ? '#fdfcf8' : 'var(--primary)',
+                        color: previewIsInmersiva ? '#fdfcf8' : 'var(--primary)',
                         textTransform: 'uppercase',
                       }}
                     >
@@ -1373,7 +1376,7 @@ export const AdminPersonalizacion: React.FC<AdminPersonalizacionProps> = (props)
                         fontSize: previewDevice === 'mobile' ? '1.45rem' : '2rem',
                         margin: '0.45rem 0',
                         fontWeight: 800,
-                        color: form.hero_imagen_url && form.hero_imagen_estilo === 'inmersiva' ? '#fdfcf8' : 'var(--text)',
+                        color: previewIsInmersiva ? '#fdfcf8' : 'var(--text)',
                       }}
                     >
                       {form.hero_titulo}
@@ -1381,10 +1384,9 @@ export const AdminPersonalizacion: React.FC<AdminPersonalizacionProps> = (props)
                     <p
                       style={{
                         fontSize: '0.86rem',
-                        color:
-                          form.hero_imagen_url && form.hero_imagen_estilo === 'inmersiva'
-                            ? 'rgba(245,242,235,0.88)'
-                            : 'var(--text-muted)',
+                        color: previewIsInmersiva
+                          ? 'rgba(245,242,235,0.88)'
+                          : 'var(--text-muted)',
                         maxWidth: '580px',
                         margin: form.hero_imagen_url ? '0 0 1rem 0' : '0 auto 1.15rem auto',
                       }}
@@ -1403,7 +1405,7 @@ export const AdminPersonalizacion: React.FC<AdminPersonalizacionProps> = (props)
                       <button className="btn btn-outline btn-sm">{form.hero_cta_secundario_texto}</button>
                     </div>
                   </div>
-                  {form.hero_imagen_url && form.hero_imagen_estilo !== 'inmersiva' && (
+                  {form.hero_imagen_url && !previewIsInmersiva && (
                     <div
                       style={{
                         position: 'relative',
@@ -1428,7 +1430,8 @@ export const AdminPersonalizacion: React.FC<AdminPersonalizacionProps> = (props)
                     </div>
                   )}
                 </div>
-              )}
+                );
+              })()}
 
               {/* Lista de Secciones Configuradas */}
               <div style={{ display: 'grid', gap: '1rem' }}>
