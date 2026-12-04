@@ -73,6 +73,15 @@ export function usePersonalizacionController({
   useEffect(() => {
     if (!hayCambios) {
       setForm(asegurarOrdenCompleto(contenido));
+    } else {
+      // Mantener sincronizados los ajustes de imagen Hero guardados inmediatamente desde la tarjeta de medios
+      setForm(prev => ({
+        ...prev,
+        hero_imagen_url: contenido.hero_imagen_url,
+        hero_imagen_estilo: contenido.hero_imagen_estilo,
+        hero_imagen_posicion: contenido.hero_imagen_posicion,
+        hero_imagen_contraste: contenido.hero_imagen_contraste,
+      }));
     }
   }, [contenido, hayCambios]);
 

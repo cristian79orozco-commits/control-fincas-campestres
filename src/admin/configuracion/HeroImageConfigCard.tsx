@@ -1,95 +1,223 @@
-import React, { useRef } from 'react';
-import { ImagePlus, Trash2, Link2, Sparkles, Check, Loader2 } from 'lucide-react';
+import React, { useRef, useState } from 'react';
+import {
+  ImagePlus,
+  Trash2,
+  Link2,
+  Sparkles,
+  Check,
+  Loader2,
+  Monitor,
+  Smartphone,
+  MapPinned,
+  LayoutTemplate,
+  Crosshair,
+  SlidersHorizontal,
+} from 'lucide-react';
+import type {
+  HeroImagenEstilo,
+  HeroImagenPosicion,
+  HeroImagenContraste,
+} from '../../types';
+import { resolveHeroObjectPosition } from '../../components/Hero';
 
 interface HeroImageConfigCardProps {
   imagenUrl: string;
   urlInput: string;
   onUrlInputChange: (val: string) => void;
+  estilo?: HeroImagenEstilo;
+  posicion?: HeroImagenPosicion;
+  contraste?: HeroImagenContraste;
+  onEstiloChange?: (val: HeroImagenEstilo) => void;
+  onPosicionChange?: (val: HeroImagenPosicion) => void;
+  onContrasteChange?: (val: HeroImagenContraste) => void;
   subiendo: boolean;
   guardandoUrl: boolean;
   infoOptimizacion: string | null;
   onSubirImagen: (e: React.ChangeEvent<HTMLInputElement>) => void;
   onGuardarUrlManual: () => void;
   onEliminarImagen: () => void;
+  previewEyebrow?: string;
+  previewTitulo?: string;
+  previewUbicacion?: string;
 }
 
+const ESTILOS_OPCIONES: {
+  id: HeroImagenEstilo;
+  label: string;
+  desc: string;
+}[] = [
+  {
+    id: 'vitrina',
+    label: 'Vitrina Editorial',
+    desc: 'Marco nítido sin veladura',
+  },
+  {
+    id: 'panoramica',
+    label: 'Panorámica',
+    desc: 'Fusión lateral suave',
+  },
+  {
+    id: 'inmersiva',
+    label: 'Inmersiva',
+    desc: 'Foto a pantalla completa',
+  },
+];
+
+const POSICIONES_GRID: { id: HeroImagenPosicion; label: string }[] = [
+  { id: 'top-left', label: 'Superior izquierda' },
+  { id: 'top', label: 'Superior centro' },
+  { id: 'top-right', label: 'Superior derecha' },
+  { id: 'left', label: 'Centro izquierda' },
+  { id: 'center', label: 'Centro exacto' },
+  { id: 'right', label: 'Centro derecha' },
+  { id: 'bottom-left', label: 'Inferior izquierda' },
+  { id: 'bottom', label: 'Inferior centro' },
+  { id: 'bottom-right', label: 'Inferior derecha' },
+];
+
+const CONTRASTES_OPCIONES: { id: HeroImagenContraste; label: string }[] = [
+  { id: 'suave', label: 'Suave' },
+  { id: 'medio', label: 'Equilibrado' },
+  { id: 'intenso', label: 'Intenso' },
+];
+
 /**
- * Componente presentacional (Capa 1) para configurar la imagen protagonista
- * del bloque Hero del panel del cliente, con vista previa en vivo de la fusión
- * degradada y controles táctiles PC + Mobile.
+ * Componente presentacional High-End (Capa 1) para configurar la imagen protagonista
+ * del Hero del panel del cliente, con vista previa dual (PC y Móvil), selector de estilo,
+ * punto focal 3x3 y nivel de contraste.
  */
 export const HeroImageConfigCard: React.FC<HeroImageConfigCardProps> = ({
   imagenUrl,
   urlInput,
   onUrlInputChange,
+  estilo = 'vitrina',
+  posicion = 'center',
+  contraste = 'medio',
+  onEstiloChange,
+  onPosicionChange,
+  onContrasteChange,
   subiendo,
   guardandoUrl,
   infoOptimizacion,
   onSubirImagen,
   onGuardarUrlManual,
   onEliminarImagen,
+  previewEyebrow = 'RESERVA DIRECTA',
+  previewTitulo = 'Encuentra tu finca ideal aquí',
+  previewUbicacion = 'Santa Elena, El Cerrito, Valle',
 }) => {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const [previewMode, setPreviewMode] = useState<'desktop' | 'mobile'>('desktop');
   const ocupado = subiendo || guardandoUrl;
+  const objectPosition = resolveHeroObjectPosition(posicion);
 
-  return (
-    <div
-      className="panel"
-      style={{
-        gridColumn: '1 / -1',
-        background: 'var(--surface)',
-        border: '1px solid var(--border)',
-      }}
-    >
-      <div className="panel-header" style={{ flexWrap: 'wrap', gap: '0.5rem' }}>
-        <div className="panel-title" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-          <ImagePlus size={17} style={{ color: 'var(--primary)' }} /> Imagen Protagonista del Panel Cliente (Hero)
-        </div>
-        <span className="text-xs text-muted">
-          Se fusiona con degradado hacia los textos del bloque principal
-        </span>
-      </div>
+  const renderPreviewContent = () => {
+    const isMobile = previewMode === 'mobile';
+    const isInmersiva = estilo === 'inmersiva' && Boolean(imagenUrl);
+    const isVitrina = estilo === 'vitrina';
 
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
-          gap: '1.25rem',
-          alignItems: 'center',
-        }}
-      >
-        {/* Vista previa en vivo del efecto de fusión */}
+    const scrimInmersivo =
+      contraste === 'suave'
+        ? 'linear-gradient(105deg, rgba(16,15,13,0.62) 0%, rgba(16,15,13,0.32) 60%, rgba(16,15,13,0.12) 100%)'
+        : contraste === 'intenso'
+          ? 'linear-gradient(105deg, rgba(16,15,13,0.92) 0%, rgba(16,15,13,0.72) 60%, rgba(16,15,13,0.45) 100%)'
+          : 'linear-gradient(105deg, rgba(16,15,13,0.8) 0%, rgba(16,15,13,0.52) 55%, rgba(16,15,13,0.25) 100%)';
+
+    const scrimPanoramico =
+      contraste === 'suave'
+        ? 'linear-gradient(90deg, var(--surface-2) 0%, color-mix(in srgb, var(--surface-2) 55%, transparent) 16%, transparent 44%)'
+        : contraste === 'intenso'
+          ? 'linear-gradient(90deg, var(--surface-2) 0%, color-mix(in srgb, var(--surface-2) 90%, transparent) 24%, color-mix(in srgb, var(--surface-2) 30%, transparent) 52%, transparent 76%)'
+          : 'linear-gradient(90deg, var(--surface-2) 0%, color-mix(in srgb, var(--surface-2) 76%, transparent) 18%, transparent 48%)';
+
+    if (isMobile) {
+      return (
         <div
           style={{
-            position: 'relative',
+            width: '100%',
+            maxWidth: '280px',
+            margin: '0 auto',
+            borderRadius: '18px',
+            border: '1.5px solid var(--border)',
+            background: 'var(--surface)',
             overflow: 'hidden',
-            minHeight: '190px',
-            borderRadius: 'var(--rad-md, 18px)',
-            border: '1px solid var(--border)',
-            background: 'var(--surface-2)',
-            display: 'flex',
-            alignItems: 'center',
-            padding: '1.25rem',
+            position: 'relative',
+            padding: isVitrina ? '0.65rem' : '0',
+            boxShadow: 'var(--sh-sm)',
           }}
         >
-          {imagenUrl ? (
+          {imagenUrl && estilo !== 'inmersiva' && (
+            <div
+              style={{
+                position: 'relative',
+                width: '100%',
+                height: '125px',
+                borderRadius: isVitrina ? '12px' : '0',
+                overflow: 'hidden',
+                marginBottom: isVitrina ? '0.65rem' : '0',
+              }}
+            >
+              <img
+                src={imagenUrl}
+                alt="Vista previa móvil Hero"
+                style={{
+                  width: '100%',
+                  height: '100%',
+                  objectFit: 'cover',
+                  objectPosition,
+                  WebkitMaskImage: isVitrina
+                    ? 'none'
+                    : 'linear-gradient(to bottom, #000 62%, transparent 100%)',
+                  maskImage: isVitrina
+                    ? 'none'
+                    : 'linear-gradient(to bottom, #000 62%, transparent 100%)',
+                }}
+              />
+              {isVitrina && (
+                <div
+                  style={{
+                    position: 'absolute',
+                    inset: 'auto 0 0 0',
+                    height: '45%',
+                    background: 'linear-gradient(to top, rgba(16,15,13,0.58) 0%, transparent 100%)',
+                  }}
+                />
+              )}
+              {isVitrina && previewUbicacion && (
+                <span
+                  style={{
+                    position: 'absolute',
+                    right: '0.45rem',
+                    bottom: '0.45rem',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '0.25rem',
+                    padding: '0.2rem 0.48rem',
+                    borderRadius: '999px',
+                    background: 'color-mix(in srgb, var(--surface) 90%, transparent)',
+                    fontSize: '0.58rem',
+                    fontWeight: 700,
+                    color: 'var(--text)',
+                  }}
+                >
+                  <MapPinned size={9} style={{ color: 'var(--primary)' }} /> {previewUbicacion}
+                </span>
+              )}
+            </div>
+          )}
+
+          {imagenUrl && isInmersiva && (
             <>
               <img
                 src={imagenUrl}
-                alt="Vista previa Hero"
+                alt="Vista previa inmersiva móvil"
                 style={{
                   position: 'absolute',
-                  top: 0,
-                  right: 0,
-                  bottom: 0,
-                  width: '66%',
+                  inset: 0,
+                  width: '100%',
                   height: '100%',
                   objectFit: 'cover',
-                  objectPosition: 'center',
-                  WebkitMaskImage:
-                    'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.45) 30%, black 68%)',
-                  maskImage:
-                    'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.45) 30%, black 68%)',
+                  objectPosition,
                 }}
               />
               <div
@@ -97,82 +225,426 @@ export const HeroImageConfigCard: React.FC<HeroImageConfigCardProps> = ({
                   position: 'absolute',
                   inset: 0,
                   background:
-                    'linear-gradient(90deg, var(--surface-2) 0%, color-mix(in srgb, var(--surface-2) 92%, transparent) 38%, color-mix(in srgb, var(--surface-2) 30%, transparent) 68%, transparent 100%)',
-                  pointerEvents: 'none',
+                    'linear-gradient(180deg, rgba(16,15,13,0.48) 0%, rgba(16,15,13,0.82) 100%)',
                 }}
               />
             </>
-          ) : (
-            <div
-              style={{
-                position: 'absolute',
-                right: '1rem',
-                top: '50%',
-                transform: 'translateY(-50%)',
-                width: '40%',
-                height: '75%',
-                borderRadius: '12px',
-                border: '1.5px dashed var(--border)',
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: '0.35rem',
-                color: 'var(--text-muted)',
-                fontSize: '0.75rem',
-                textAlign: 'center',
-                padding: '0.5rem',
-              }}
-            >
-              <ImagePlus size={20} style={{ opacity: 0.6 }} />
-              <span>Sin imagen asignada</span>
-            </div>
           )}
 
-          {/* Mini mockup de texto izquierdo para validar contraste */}
-          <div style={{ position: 'relative', zIndex: 2, maxWidth: '58%' }}>
+          <div
+            style={{
+              position: 'relative',
+              zIndex: 2,
+              padding: isVitrina ? '0 0.2rem 0.2rem' : '0.85rem',
+            }}
+          >
             <span
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
-                gap: '0.3rem',
-                padding: '0.2rem 0.55rem',
+                gap: '0.25rem',
+                padding: '0.16rem 0.48rem',
                 borderRadius: '999px',
-                background: 'var(--primary-bg)',
-                color: 'var(--primary)',
-                fontSize: '0.65rem',
-                fontWeight: 700,
+                background: isInmersiva ? 'rgba(255,255,255,0.16)' : 'var(--primary-bg)',
+                color: isInmersiva ? '#fdfcf8' : 'var(--primary)',
+                fontSize: '0.56rem',
+                fontWeight: 800,
+                textTransform: 'uppercase',
               }}
             >
-              <Sparkles size={10} /> RESERVA DIRECTA
+              <Sparkles size={9} /> {previewEyebrow}
             </span>
             <div
               style={{
-                marginTop: '0.45rem',
+                marginTop: '0.35rem',
                 fontFamily: 'var(--font-display)',
-                fontSize: '1.2rem',
+                fontSize: '1.08rem',
                 fontWeight: 700,
-                lineHeight: 1.15,
-                color: 'var(--text)',
+                lineHeight: 1.12,
+                color: isInmersiva ? '#fdfcf8' : 'var(--text)',
               }}
             >
-              Encuentra tu finca ideal aquí
+              {previewTitulo}
             </div>
             <div
               style={{
-                marginTop: '0.3rem',
-                fontSize: '0.72rem',
-                color: 'var(--text-muted)',
-                lineHeight: 1.35,
+                marginTop: '0.5rem',
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                width: '100%',
+                padding: '0.38rem 0.6rem',
+                borderRadius: '8px',
+                background: 'var(--primary)',
+                color: '#fff',
+                fontSize: '0.64rem',
+                fontWeight: 700,
               }}
             >
-              Vista previa de cómo se degrada la foto hacia la izquierda.
+              Explorar fincas disponibles
             </div>
           </div>
         </div>
+      );
+    }
 
-        {/* Controles de subida y enlace */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
+    // Vista previa PC (Escritorio)
+    return (
+      <div
+        style={{
+          position: 'relative',
+          overflow: 'hidden',
+          minHeight: '220px',
+          borderRadius: 'var(--rad-md, 18px)',
+          border: '1.5px solid var(--border)',
+          background: 'var(--surface-2)',
+          display: 'grid',
+          gridTemplateColumns: isVitrina && imagenUrl ? '1.05fr 0.95fr' : '1fr',
+          gap: '1rem',
+          alignItems: 'center',
+          padding: '1.15rem',
+        }}
+      >
+        {/* Fondos para modos Panorámica e Inmersiva */}
+        {imagenUrl && estilo === 'panoramica' && (
+          <>
+            <img
+              src={imagenUrl}
+              alt="Vista previa panorámica Hero"
+              style={{
+                position: 'absolute',
+                top: 0,
+                right: 0,
+                bottom: 0,
+                width: '64%',
+                height: '100%',
+                objectFit: 'cover',
+                objectPosition,
+                WebkitMaskImage:
+                  'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.68) 20%, #000 42%)',
+                maskImage:
+                  'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.68) 20%, #000 42%)',
+              }}
+            />
+            <div
+              style={{
+                position: 'absolute',
+                inset: 0,
+                background: scrimPanoramico,
+                pointerEvents: 'none',
+              }}
+            />
+          </>
+        )}
+
+        {imagenUrl && estilo === 'inmersiva' && (
+          <>
+            <img
+              src={imagenUrl}
+              alt="Vista previa inmersiva Hero"
+              style={{
+                position: 'absolute',
+                inset: 0,
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+                objectPosition,
+              }}
+            />
+            <div
+              style={{
+                position: 'absolute',
+                inset: 0,
+                background: scrimInmersivo,
+                pointerEvents: 'none',
+              }}
+            />
+          </>
+        )}
+
+        {/* Columna izquierda de texto */}
+        <div
+          style={{
+            position: 'relative',
+            zIndex: 2,
+            maxWidth: isVitrina ? '100%' : '58%',
+          }}
+        >
+          <span
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.3rem',
+              padding: '0.22rem 0.58rem',
+              borderRadius: '999px',
+              background: isInmersiva ? 'rgba(255,255,255,0.16)' : 'var(--primary-bg)',
+              color: isInmersiva ? '#fdfcf8' : 'var(--primary)',
+              fontSize: '0.62rem',
+              fontWeight: 800,
+              textTransform: 'uppercase',
+              letterSpacing: '0.03em',
+            }}
+          >
+            <Sparkles size={10} /> {previewEyebrow}
+          </span>
+          <div
+            style={{
+              marginTop: '0.45rem',
+              fontFamily: 'var(--font-display)',
+              fontSize: '1.3rem',
+              fontWeight: 700,
+              lineHeight: 1.12,
+              color: isInmersiva ? '#fdfcf8' : 'var(--text)',
+            }}
+          >
+            {previewTitulo}
+          </div>
+          <div
+            style={{
+              marginTop: '0.32rem',
+              fontSize: '0.7rem',
+              color: isInmersiva ? 'rgba(245,242,235,0.85)' : 'var(--text-muted)',
+              lineHeight: 1.4,
+            }}
+          >
+            Así lucirá tu fotografía en el encabezado principal del cliente.
+          </div>
+          <div style={{ marginTop: '0.65rem', display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
+            <span
+              style={{
+                padding: '0.3rem 0.65rem',
+                borderRadius: '8px',
+                background: 'var(--primary)',
+                color: '#fff',
+                fontSize: '0.64rem',
+                fontWeight: 700,
+              }}
+            >
+              Explorar fincas
+            </span>
+            <span
+              style={{
+                padding: '0.3rem 0.6rem',
+                borderRadius: '8px',
+                border: isInmersiva ? '1px solid rgba(255,255,255,0.3)' : '1px solid var(--border)',
+                color: isInmersiva ? '#fdfcf8' : 'var(--text)',
+                background: isInmersiva ? 'rgba(20,18,16,0.45)' : 'var(--surface)',
+                fontSize: '0.64rem',
+                fontWeight: 600,
+              }}
+            >
+              Presupuesto
+            </span>
+          </div>
+        </div>
+
+        {/* Columna derecha Vitrina Editorial o Estado vacío */}
+        {imagenUrl && isVitrina ? (
+          <div
+            style={{
+              position: 'relative',
+              zIndex: 2,
+              height: '175px',
+              borderRadius: '14px',
+              overflow: 'hidden',
+              border: '1.5px solid var(--border)',
+              boxShadow: 'var(--sh-md)',
+            }}
+          >
+            <img
+              src={imagenUrl}
+              alt="Vista previa vitrina Hero"
+              style={{
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+                objectPosition,
+              }}
+            />
+            <div
+              style={{
+                position: 'absolute',
+                inset: 'auto 0 0 0',
+                height: '45%',
+                background:
+                  contraste === 'suave'
+                    ? 'linear-gradient(to top, rgba(16,15,13,0.4) 0%, transparent 100%)'
+                    : contraste === 'intenso'
+                      ? 'linear-gradient(to top, rgba(16,15,13,0.75) 0%, transparent 100%)'
+                      : 'linear-gradient(to top, rgba(16,15,13,0.58) 0%, transparent 100%)',
+              }}
+            />
+            {previewUbicacion && (
+              <span
+                style={{
+                  position: 'absolute',
+                  right: '0.55rem',
+                  bottom: '0.55rem',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '0.28rem',
+                  padding: '0.22rem 0.55rem',
+                  borderRadius: '999px',
+                  background: 'color-mix(in srgb, var(--surface) 90%, transparent)',
+                  fontSize: '0.6rem',
+                  fontWeight: 700,
+                  color: 'var(--text)',
+                }}
+              >
+                <MapPinned size={10} style={{ color: 'var(--primary)' }} /> {previewUbicacion}
+              </span>
+            )}
+          </div>
+        ) : !imagenUrl ? (
+          <div
+            style={{
+              position: 'absolute',
+              right: '1rem',
+              top: '50%',
+              transform: 'translateY(-50%)',
+              width: '36%',
+              height: '72%',
+              borderRadius: '14px',
+              border: '1.5px dashed var(--border)',
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '0.35rem',
+              color: 'var(--text-muted)',
+              fontSize: '0.74rem',
+              textAlign: 'center',
+              padding: '0.5rem',
+              background: 'color-mix(in srgb, var(--surface) 50%, transparent)',
+            }}
+          >
+            <ImagePlus size={20} style={{ opacity: 0.65 }} />
+            <span>Sin imagen asignada</span>
+          </div>
+        ) : null}
+      </div>
+    );
+  };
+
+  return (
+    <div
+      className="panel relative overflow-hidden"
+      style={{
+        gridColumn: '1 / -1',
+        background: 'var(--surface)',
+        border: '1px solid var(--border)',
+      }}
+    >
+      <div
+        className="panel-header"
+        style={{
+          flexWrap: 'wrap',
+          gap: '0.75rem',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+        }}
+      >
+        <div>
+          <div
+            className="panel-title"
+            style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}
+          >
+            <ImagePlus size={18} style={{ color: 'var(--primary)' }} /> Imagen Protagonista del Panel Cliente (Hero)
+          </div>
+          <span className="text-xs text-muted">
+            Personaliza encuadre, estilo de vitrina y contraste con sincronización inmediata PC y Móvil
+          </span>
+        </div>
+
+        {/* Selector de Vista Previa PC / Móvil */}
+        <div
+          style={{
+            display: 'inline-flex',
+            gap: '0.25rem',
+            padding: '0.25rem',
+            borderRadius: '10px',
+            background: 'var(--surface-2)',
+            border: '1px solid var(--border)',
+          }}
+        >
+          <button
+            type="button"
+            onClick={() => setPreviewMode('desktop')}
+            className="min-h-[36px] active:scale-[0.98]"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.35rem',
+              padding: '0.35rem 0.7rem',
+              borderRadius: '7px',
+              fontSize: '0.75rem',
+              fontWeight: 700,
+              cursor: 'pointer',
+              background: previewMode === 'desktop' ? 'var(--primary)' : 'transparent',
+              color: previewMode === 'desktop' ? '#fff' : 'var(--text-muted)',
+              transition: 'all 0.15s ease',
+            }}
+          >
+            <Monitor size={14} /> PC
+          </button>
+          <button
+            type="button"
+            onClick={() => setPreviewMode('mobile')}
+            className="min-h-[36px] active:scale-[0.98]"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.35rem',
+              padding: '0.35rem 0.7rem',
+              borderRadius: '7px',
+              fontSize: '0.75rem',
+              fontWeight: 700,
+              cursor: 'pointer',
+              background: previewMode === 'mobile' ? 'var(--primary)' : 'transparent',
+              color: previewMode === 'mobile' ? '#fff' : 'var(--text-muted)',
+              transition: 'all 0.15s ease',
+            }}
+          >
+            <Smartphone size={14} /> Móvil
+          </button>
+        </div>
+      </div>
+
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
+          gap: '1.25rem',
+          alignItems: 'start',
+        }}
+      >
+        {/* Columna 1: Vista previa en vivo dual PC / Móvil */}
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
+          {renderPreviewContent()}
+          <div
+            className="text-xs text-muted"
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              flexWrap: 'wrap',
+              gap: '0.4rem',
+              padding: '0 0.25rem',
+            }}
+          >
+            <span>
+              Vista previa en tiempo real ({previewMode === 'desktop' ? 'Escritorio' : 'Teléfono'})
+            </span>
+            {imagenUrl && (
+              <span style={{ color: 'var(--primary)', fontWeight: 600 }}>
+                Estilo: {ESTILOS_OPCIONES.find((e) => e.id === estilo)?.label}
+              </span>
+            )}
+          </div>
+        </div>
+
+        {/* Columna 2: Controles de subida, estilo, encuadre y contraste */}
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.95rem' }}>
           <input
             ref={fileInputRef}
             type="file"
@@ -181,7 +653,8 @@ export const HeroImageConfigCard: React.FC<HeroImageConfigCardProps> = ({
             style={{ display: 'none' }}
           />
 
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.65rem' }}>
+          {/* Acciones de archivo */}
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem' }}>
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
@@ -191,7 +664,7 @@ export const HeroImageConfigCard: React.FC<HeroImageConfigCardProps> = ({
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '0.45rem',
-                padding: '0.65rem 1.15rem',
+                padding: '0.65rem 1.1rem',
                 fontSize: '0.85rem',
                 fontWeight: 700,
                 flex: '1 1 auto',
@@ -199,7 +672,11 @@ export const HeroImageConfigCard: React.FC<HeroImageConfigCardProps> = ({
               }}
             >
               {subiendo ? <Loader2 size={16} className="animate-spin" /> : <ImagePlus size={16} />}
-              {subiendo ? 'Optimizando y subiendo...' : imagenUrl ? 'Cambiar imagen' : 'Subir imagen desde equipo'}
+              {subiendo
+                ? 'Optimizando WebP...'
+                : imagenUrl
+                  ? 'Cambiar imagen'
+                  : 'Subir imagen desde equipo'}
             </button>
 
             {imagenUrl && (
@@ -238,7 +715,7 @@ export const HeroImageConfigCard: React.FC<HeroImageConfigCardProps> = ({
             </div>
           )}
 
-          {/* Campo URL manual opcional (text-base md:text-sm evita zoom en iOS) */}
+          {/* Campo URL manual */}
           <div className="field" style={{ margin: 0 }}>
             <label style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
               O pegar URL directa de imagen
@@ -250,7 +727,7 @@ export const HeroImageConfigCard: React.FC<HeroImageConfigCardProps> = ({
                 onChange={(e) => onUrlInputChange(e.target.value)}
                 placeholder="https://..."
                 className="text-base md:text-sm min-h-[44px]"
-                style={{ flex: '1 1 200px' }}
+                style={{ flex: '1 1 190px' }}
               />
               <button
                 type="button"
@@ -270,8 +747,203 @@ export const HeroImageConfigCard: React.FC<HeroImageConfigCardProps> = ({
             </div>
           </div>
 
+          {/* Selector de Estilo Visual */}
+          {onEstiloChange && (
+            <div>
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '0.4rem',
+                  fontSize: '0.78rem',
+                  fontWeight: 700,
+                  color: 'var(--text)',
+                  marginBottom: '0.45rem',
+                }}
+              >
+                <LayoutTemplate size={14} style={{ color: 'var(--primary)' }} /> Estilo de presentación en el Hero
+              </div>
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(110px, 1fr))',
+                  gap: '0.45rem',
+                }}
+              >
+                {ESTILOS_OPCIONES.map((op) => {
+                  const activo = estilo === op.id;
+                  return (
+                    <button
+                      key={op.id}
+                      type="button"
+                      onClick={() => onEstiloChange(op.id)}
+                      className="min-h-[44px] active:scale-[0.98]"
+                      style={{
+                        textAlign: 'left',
+                        padding: '0.5rem 0.65rem',
+                        borderRadius: '10px',
+                        border: activo
+                          ? '1.5px solid var(--primary)'
+                          : '1px solid var(--border)',
+                        background: activo
+                          ? 'color-mix(in srgb, var(--primary-bg) 55%, var(--surface))'
+                          : 'var(--surface-2)',
+                        cursor: 'pointer',
+                        transition: 'all 0.16s ease',
+                      }}
+                    >
+                      <div
+                        style={{
+                          fontSize: '0.76rem',
+                          fontWeight: 800,
+                          color: activo ? 'var(--primary)' : 'var(--text)',
+                        }}
+                      >
+                        {op.label}
+                      </div>
+                      <div
+                        style={{
+                          fontSize: '0.66rem',
+                          color: 'var(--text-muted)',
+                          lineHeight: 1.25,
+                          marginTop: '0.15rem',
+                        }}
+                      >
+                        {op.desc}
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          {/* Encuadre 3x3 y Contraste */}
+          {(onPosicionChange || onContrasteChange) && (
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(175px, 1fr))',
+                gap: '0.75rem',
+                padding: '0.75rem',
+                borderRadius: '12px',
+                background: 'var(--surface-2)',
+                border: '1px solid var(--border)',
+              }}
+            >
+              {onPosicionChange && (
+                <div>
+                  <div
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '0.35rem',
+                      fontSize: '0.74rem',
+                      fontWeight: 700,
+                      color: 'var(--text)',
+                      marginBottom: '0.45rem',
+                    }}
+                  >
+                    <Crosshair size={13} style={{ color: 'var(--primary)' }} /> Punto de encuadre
+                  </div>
+                  <div
+                    style={{
+                      display: 'grid',
+                      gridTemplateColumns: 'repeat(3, 1fr)',
+                      gap: '0.3rem',
+                      maxWidth: '144px',
+                    }}
+                  >
+                    {POSICIONES_GRID.map((p) => {
+                      const active = posicion === p.id;
+                      return (
+                        <button
+                          key={p.id}
+                          type="button"
+                          title={p.label}
+                          aria-label={p.label}
+                          onClick={() => onPosicionChange(p.id)}
+                          className="active:scale-[0.95]"
+                          style={{
+                            height: '36px',
+                            borderRadius: '7px',
+                            border: active
+                              ? '1.5px solid var(--primary)'
+                              : '1px solid var(--border)',
+                            background: active ? 'var(--primary)' : 'var(--surface)',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            cursor: 'pointer',
+                          }}
+                        >
+                          <span
+                            style={{
+                              width: '7px',
+                              height: '7px',
+                              borderRadius: '999px',
+                              background: active ? '#fff' : 'var(--text-muted)',
+                            }}
+                          />
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              {onContrasteChange && (
+                <div>
+                  <div
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '0.35rem',
+                      fontSize: '0.74rem',
+                      fontWeight: 700,
+                      color: 'var(--text)',
+                      marginBottom: '0.45rem',
+                    }}
+                  >
+                    <SlidersHorizontal size={13} style={{ color: 'var(--primary)' }} /> Contraste / veladura
+                  </div>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
+                    {CONTRASTES_OPCIONES.map((c) => {
+                      const active = contraste === c.id;
+                      return (
+                        <button
+                          key={c.id}
+                          type="button"
+                          onClick={() => onContrasteChange(c.id)}
+                          className="min-h-[36px] active:scale-[0.98]"
+                          style={{
+                            padding: '0.35rem 0.65rem',
+                            borderRadius: '8px',
+                            border: active
+                              ? '1.5px solid var(--primary)'
+                              : '1px solid var(--border)',
+                            background: active
+                              ? 'color-mix(in srgb, var(--primary-bg) 55%, var(--surface))'
+                              : 'var(--surface)',
+                            color: active ? 'var(--primary)' : 'var(--text)',
+                            fontSize: '0.74rem',
+                            fontWeight: active ? 800 : 600,
+                            textAlign: 'left',
+                            cursor: 'pointer',
+                          }}
+                        >
+                          {c.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+
           <p className="text-xs text-muted" style={{ margin: 0, lineHeight: 1.45 }}>
-            Se optimiza automáticamente a formato WebP, se guarda en Supabase Storage (<code>finca-imagenes/hero/</code>) y se refleja al instante en el panel del cliente.
+            Optimización automática a WebP HD (1920px) en Supabase Storage (<code>finca-imagenes/hero/</code>) con sincronización en tiempo real hacia el panel cliente.
           </p>
         </div>
       </div>

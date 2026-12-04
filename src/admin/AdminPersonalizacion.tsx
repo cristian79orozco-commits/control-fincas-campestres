@@ -7,6 +7,9 @@ import {
 } from 'lucide-react';
 import type { ContenidoSitio, SeccionClave } from '../types';
 import { usePersonalizacionController } from '../hooks/usePersonalizacionController';
+import { useHeroImagenController } from '../hooks/useHeroImagenController';
+import { HeroImageConfigCard } from './configuracion/HeroImageConfigCard';
+import { resolveHeroObjectPosition } from '../components/Hero';
 
 interface AdminPersonalizacionProps {
   contenido: ContenidoSitio;
@@ -105,6 +108,15 @@ export const AdminPersonalizacion: React.FC<AdminPersonalizacionProps> = (props)
   } = usePersonalizacionController(props);
 
   const { onVerSitioPublico } = props;
+
+  const heroImgCtrl = useHeroImagenController({
+    imagenActual: props.contenido.hero_imagen_url,
+    estiloActual: props.contenido.hero_imagen_estilo,
+    posicionActual: props.contenido.hero_imagen_posicion,
+    contrasteActual: props.contenido.hero_imagen_contraste,
+    onGuardarContenido: props.onGuardar,
+    showToast: props.showToast,
+  });
 
   return (
     <div className="admin-personalizacion" style={{ display: 'grid', gap: '1.25rem' }}>
@@ -473,6 +485,18 @@ export const AdminPersonalizacion: React.FC<AdminPersonalizacionProps> = (props)
                   value={form.hero_subtitulo}
                   onChange={e => handleChange('hero_subtitulo', e.target.value)}
                   placeholder="Describe la experiencia campestre para tus clientes..."
+                  className="text-base md:text-sm"
+                />
+              </div>
+
+              <div className="field">
+                <label>Etiqueta de ubicación destacada (Badge sobre la imagen)</label>
+                <input
+                  type="text"
+                  value={form.hero_badge_ubicacion || ''}
+                  onChange={e => handleChange('hero_badge_ubicacion', e.target.value)}
+                  placeholder="Santa Elena, El Cerrito, Valle"
+                  className="text-base md:text-sm"
                 />
               </div>
 
@@ -518,6 +542,28 @@ export const AdminPersonalizacion: React.FC<AdminPersonalizacionProps> = (props)
               </div>
             </div>
           </div>
+
+          {/* Imagen Protagonista del Hero con Vista Previa Dual PC / Móvil */}
+          <HeroImageConfigCard
+            imagenUrl={heroImgCtrl.imagenUrl}
+            urlInput={heroImgCtrl.urlInput}
+            onUrlInputChange={heroImgCtrl.setUrlInput}
+            estilo={heroImgCtrl.estilo}
+            posicion={heroImgCtrl.posicion}
+            contraste={heroImgCtrl.contraste}
+            onEstiloChange={heroImgCtrl.handleChangeEstilo}
+            onPosicionChange={heroImgCtrl.handleChangePosicion}
+            onContrasteChange={heroImgCtrl.handleChangeContraste}
+            subiendo={heroImgCtrl.subiendo}
+            guardandoUrl={heroImgCtrl.guardandoUrl}
+            infoOptimizacion={heroImgCtrl.infoOptimizacion}
+            onSubirImagen={heroImgCtrl.handleSubirImagen}
+            onGuardarUrlManual={heroImgCtrl.handleGuardarUrlManual}
+            onEliminarImagen={heroImgCtrl.handleEliminarImagen}
+            previewEyebrow={form.hero_eyebrow}
+            previewTitulo={form.hero_titulo}
+            previewUbicacion={form.hero_badge_ubicacion || undefined}
+          />
         </div>
       )}
 
@@ -593,6 +639,28 @@ export const AdminPersonalizacion: React.FC<AdminPersonalizacionProps> = (props)
               Los gráficos utilizan automáticamente los colores institucionales (esmeralda y dorado). El simulador resalta a los clientes el <strong>18% de ahorro directo</strong> al reservar contigo en lugar de usar plataformas externas con altas comisiones.
             </div>
           </div>
+
+          {/* Imagen Protagonista del Hero con Vista Previa Dual PC / Móvil */}
+          <HeroImageConfigCard
+            imagenUrl={heroImgCtrl.imagenUrl}
+            urlInput={heroImgCtrl.urlInput}
+            onUrlInputChange={heroImgCtrl.setUrlInput}
+            estilo={heroImgCtrl.estilo}
+            posicion={heroImgCtrl.posicion}
+            contraste={heroImgCtrl.contraste}
+            onEstiloChange={heroImgCtrl.handleChangeEstilo}
+            onPosicionChange={heroImgCtrl.handleChangePosicion}
+            onContrasteChange={heroImgCtrl.handleChangeContraste}
+            subiendo={heroImgCtrl.subiendo}
+            guardandoUrl={heroImgCtrl.guardandoUrl}
+            infoOptimizacion={heroImgCtrl.infoOptimizacion}
+            onSubirImagen={heroImgCtrl.handleSubirImagen}
+            onGuardarUrlManual={heroImgCtrl.handleGuardarUrlManual}
+            onEliminarImagen={heroImgCtrl.handleEliminarImagen}
+            previewEyebrow={form.hero_eyebrow}
+            previewTitulo={form.hero_titulo}
+            previewUbicacion={form.hero_badge_ubicacion || undefined}
+          />
         </div>
       )}
 
@@ -710,6 +778,28 @@ export const AdminPersonalizacion: React.FC<AdminPersonalizacionProps> = (props)
               </div>
             </div>
           </div>
+
+          {/* Imagen Protagonista del Hero con Vista Previa Dual PC / Móvil */}
+          <HeroImageConfigCard
+            imagenUrl={heroImgCtrl.imagenUrl}
+            urlInput={heroImgCtrl.urlInput}
+            onUrlInputChange={heroImgCtrl.setUrlInput}
+            estilo={heroImgCtrl.estilo}
+            posicion={heroImgCtrl.posicion}
+            contraste={heroImgCtrl.contraste}
+            onEstiloChange={heroImgCtrl.handleChangeEstilo}
+            onPosicionChange={heroImgCtrl.handleChangePosicion}
+            onContrasteChange={heroImgCtrl.handleChangeContraste}
+            subiendo={heroImgCtrl.subiendo}
+            guardandoUrl={heroImgCtrl.guardandoUrl}
+            infoOptimizacion={heroImgCtrl.infoOptimizacion}
+            onSubirImagen={heroImgCtrl.handleSubirImagen}
+            onGuardarUrlManual={heroImgCtrl.handleGuardarUrlManual}
+            onEliminarImagen={heroImgCtrl.handleEliminarImagen}
+            previewEyebrow={form.hero_eyebrow}
+            previewTitulo={form.hero_titulo}
+            previewUbicacion={form.hero_badge_ubicacion || undefined}
+          />
         </div>
       )}
 
@@ -804,6 +894,28 @@ export const AdminPersonalizacion: React.FC<AdminPersonalizacionProps> = (props)
               ))}
             </div>
           </div>
+
+          {/* Imagen Protagonista del Hero con Vista Previa Dual PC / Móvil */}
+          <HeroImageConfigCard
+            imagenUrl={heroImgCtrl.imagenUrl}
+            urlInput={heroImgCtrl.urlInput}
+            onUrlInputChange={heroImgCtrl.setUrlInput}
+            estilo={heroImgCtrl.estilo}
+            posicion={heroImgCtrl.posicion}
+            contraste={heroImgCtrl.contraste}
+            onEstiloChange={heroImgCtrl.handleChangeEstilo}
+            onPosicionChange={heroImgCtrl.handleChangePosicion}
+            onContrasteChange={heroImgCtrl.handleChangeContraste}
+            subiendo={heroImgCtrl.subiendo}
+            guardandoUrl={heroImgCtrl.guardandoUrl}
+            infoOptimizacion={heroImgCtrl.infoOptimizacion}
+            onSubirImagen={heroImgCtrl.handleSubirImagen}
+            onGuardarUrlManual={heroImgCtrl.handleGuardarUrlManual}
+            onEliminarImagen={heroImgCtrl.handleEliminarImagen}
+            previewEyebrow={form.hero_eyebrow}
+            previewTitulo={form.hero_titulo}
+            previewUbicacion={form.hero_badge_ubicacion || undefined}
+          />
         </div>
       )}
 
@@ -854,6 +966,28 @@ export const AdminPersonalizacion: React.FC<AdminPersonalizacionProps> = (props)
               />
             </div>
           </div>
+
+          {/* Imagen Protagonista del Hero con Vista Previa Dual PC / Móvil */}
+          <HeroImageConfigCard
+            imagenUrl={heroImgCtrl.imagenUrl}
+            urlInput={heroImgCtrl.urlInput}
+            onUrlInputChange={heroImgCtrl.setUrlInput}
+            estilo={heroImgCtrl.estilo}
+            posicion={heroImgCtrl.posicion}
+            contraste={heroImgCtrl.contraste}
+            onEstiloChange={heroImgCtrl.handleChangeEstilo}
+            onPosicionChange={heroImgCtrl.handleChangePosicion}
+            onContrasteChange={heroImgCtrl.handleChangeContraste}
+            subiendo={heroImgCtrl.subiendo}
+            guardandoUrl={heroImgCtrl.guardandoUrl}
+            infoOptimizacion={heroImgCtrl.infoOptimizacion}
+            onSubirImagen={heroImgCtrl.handleSubirImagen}
+            onGuardarUrlManual={heroImgCtrl.handleGuardarUrlManual}
+            onEliminarImagen={heroImgCtrl.handleEliminarImagen}
+            previewEyebrow={form.hero_eyebrow}
+            previewTitulo={form.hero_titulo}
+            previewUbicacion={form.hero_badge_ubicacion || undefined}
+          />
         </div>
       )}
 
@@ -943,6 +1077,28 @@ export const AdminPersonalizacion: React.FC<AdminPersonalizacionProps> = (props)
               ))}
             </div>
           </div>
+
+          {/* Imagen Protagonista del Hero con Vista Previa Dual PC / Móvil */}
+          <HeroImageConfigCard
+            imagenUrl={heroImgCtrl.imagenUrl}
+            urlInput={heroImgCtrl.urlInput}
+            onUrlInputChange={heroImgCtrl.setUrlInput}
+            estilo={heroImgCtrl.estilo}
+            posicion={heroImgCtrl.posicion}
+            contraste={heroImgCtrl.contraste}
+            onEstiloChange={heroImgCtrl.handleChangeEstilo}
+            onPosicionChange={heroImgCtrl.handleChangePosicion}
+            onContrasteChange={heroImgCtrl.handleChangeContraste}
+            subiendo={heroImgCtrl.subiendo}
+            guardandoUrl={heroImgCtrl.guardandoUrl}
+            infoOptimizacion={heroImgCtrl.infoOptimizacion}
+            onSubirImagen={heroImgCtrl.handleSubirImagen}
+            onGuardarUrlManual={heroImgCtrl.handleGuardarUrlManual}
+            onEliminarImagen={heroImgCtrl.handleEliminarImagen}
+            previewEyebrow={form.hero_eyebrow}
+            previewTitulo={form.hero_titulo}
+            previewUbicacion={form.hero_badge_ubicacion || undefined}
+          />
         </div>
       )}
 
@@ -990,6 +1146,28 @@ export const AdminPersonalizacion: React.FC<AdminPersonalizacionProps> = (props)
               />
             </div>
           </div>
+
+          {/* Imagen Protagonista del Hero con Vista Previa Dual PC / Móvil */}
+          <HeroImageConfigCard
+            imagenUrl={heroImgCtrl.imagenUrl}
+            urlInput={heroImgCtrl.urlInput}
+            onUrlInputChange={heroImgCtrl.setUrlInput}
+            estilo={heroImgCtrl.estilo}
+            posicion={heroImgCtrl.posicion}
+            contraste={heroImgCtrl.contraste}
+            onEstiloChange={heroImgCtrl.handleChangeEstilo}
+            onPosicionChange={heroImgCtrl.handleChangePosicion}
+            onContrasteChange={heroImgCtrl.handleChangeContraste}
+            subiendo={heroImgCtrl.subiendo}
+            guardandoUrl={heroImgCtrl.guardandoUrl}
+            infoOptimizacion={heroImgCtrl.infoOptimizacion}
+            onSubirImagen={heroImgCtrl.handleSubirImagen}
+            onGuardarUrlManual={heroImgCtrl.handleGuardarUrlManual}
+            onEliminarImagen={heroImgCtrl.handleEliminarImagen}
+            previewEyebrow={form.hero_eyebrow}
+            previewTitulo={form.hero_titulo}
+            previewUbicacion={form.hero_badge_ubicacion || undefined}
+          />
         </div>
       )}
 
@@ -1134,27 +1312,121 @@ export const AdminPersonalizacion: React.FC<AdminPersonalizacionProps> = (props)
               {form.hero_visible && (
                 <div
                   style={{
-                    padding: '2rem 1.5rem',
+                    position: 'relative',
+                    overflow: 'hidden',
+                    padding: '1.5rem',
                     background: 'var(--surface)',
                     border: '1px solid var(--border)',
                     borderRadius: 'var(--rad-md, 16px)',
-                    textAlign: 'center',
                     marginBottom: '1rem',
+                    display: 'grid',
+                    gridTemplateColumns:
+                      previewDevice === 'desktop' && form.hero_imagen_url && (form.hero_imagen_estilo || 'vitrina') === 'vitrina'
+                        ? '1.05fr 0.95fr'
+                        : '1fr',
+                    gap: '1rem',
+                    alignItems: 'center',
                   }}
                 >
-                  <span style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--primary)', textTransform: 'uppercase' }}>
-                    {form.hero_eyebrow}
-                  </span>
-                  <h1 style={{ fontSize: previewDevice === 'mobile' ? '1.5rem' : '2.2rem', margin: '0.5rem 0', fontWeight: 900 }}>
-                    {form.hero_titulo}
-                  </h1>
-                  <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)', maxWidth: '600px', margin: '0 auto 1.25rem auto' }}>
-                    {form.hero_subtitulo}
-                  </p>
-                  <div style={{ display: 'flex', gap: '0.5rem', justifyContent: 'center' }}>
-                    <button className="btn btn-primary btn-sm">{form.hero_cta_texto}</button>
-                    <button className="btn btn-outline btn-sm">{form.hero_cta_secundario_texto}</button>
+                  {form.hero_imagen_url && form.hero_imagen_estilo === 'inmersiva' && (
+                    <>
+                      <img
+                        src={form.hero_imagen_url}
+                        alt=""
+                        style={{
+                          position: 'absolute',
+                          inset: 0,
+                          width: '100%',
+                          height: '100%',
+                          objectFit: 'cover',
+                          objectPosition: resolveHeroObjectPosition(form.hero_imagen_posicion),
+                        }}
+                      />
+                      <div
+                        style={{
+                          position: 'absolute',
+                          inset: 0,
+                          background: 'linear-gradient(105deg, rgba(16,15,13,0.82) 0%, rgba(16,15,13,0.48) 100%)',
+                        }}
+                      />
+                    </>
+                  )}
+                  <div
+                    style={{
+                      position: 'relative',
+                      zIndex: 2,
+                      textAlign: form.hero_imagen_url ? 'left' : 'center',
+                    }}
+                  >
+                    <span
+                      style={{
+                        fontSize: '0.72rem',
+                        fontWeight: 700,
+                        color: form.hero_imagen_url && form.hero_imagen_estilo === 'inmersiva' ? '#fdfcf8' : 'var(--primary)',
+                        textTransform: 'uppercase',
+                      }}
+                    >
+                      {form.hero_eyebrow}
+                    </span>
+                    <h1
+                      style={{
+                        fontSize: previewDevice === 'mobile' ? '1.45rem' : '2rem',
+                        margin: '0.45rem 0',
+                        fontWeight: 800,
+                        color: form.hero_imagen_url && form.hero_imagen_estilo === 'inmersiva' ? '#fdfcf8' : 'var(--text)',
+                      }}
+                    >
+                      {form.hero_titulo}
+                    </h1>
+                    <p
+                      style={{
+                        fontSize: '0.86rem',
+                        color:
+                          form.hero_imagen_url && form.hero_imagen_estilo === 'inmersiva'
+                            ? 'rgba(245,242,235,0.88)'
+                            : 'var(--text-muted)',
+                        maxWidth: '580px',
+                        margin: form.hero_imagen_url ? '0 0 1rem 0' : '0 auto 1.15rem auto',
+                      }}
+                    >
+                      {form.hero_subtitulo}
+                    </p>
+                    <div
+                      style={{
+                        display: 'flex',
+                        gap: '0.5rem',
+                        flexWrap: 'wrap',
+                        justifyContent: form.hero_imagen_url ? 'flex-start' : 'center',
+                      }}
+                    >
+                      <button className="btn btn-primary btn-sm">{form.hero_cta_texto}</button>
+                      <button className="btn btn-outline btn-sm">{form.hero_cta_secundario_texto}</button>
+                    </div>
                   </div>
+                  {form.hero_imagen_url && form.hero_imagen_estilo !== 'inmersiva' && (
+                    <div
+                      style={{
+                        position: 'relative',
+                        zIndex: 2,
+                        height: previewDevice === 'mobile' ? '170px' : '210px',
+                        borderRadius: '14px',
+                        overflow: 'hidden',
+                        border: '1px solid var(--border)',
+                        order: previewDevice === 'mobile' ? -1 : 0,
+                      }}
+                    >
+                      <img
+                        src={form.hero_imagen_url}
+                        alt=""
+                        style={{
+                          width: '100%',
+                          height: '100%',
+                          objectFit: 'cover',
+                          objectPosition: resolveHeroObjectPosition(form.hero_imagen_posicion),
+                        }}
+                      />
+                    </div>
+                  )}
                 </div>
               )}
 
@@ -1197,6 +1469,28 @@ export const AdminPersonalizacion: React.FC<AdminPersonalizacionProps> = (props)
               </div>
             </div>
           </div>
+
+          {/* Imagen Protagonista del Hero con Vista Previa Dual PC / Móvil */}
+          <HeroImageConfigCard
+            imagenUrl={heroImgCtrl.imagenUrl}
+            urlInput={heroImgCtrl.urlInput}
+            onUrlInputChange={heroImgCtrl.setUrlInput}
+            estilo={heroImgCtrl.estilo}
+            posicion={heroImgCtrl.posicion}
+            contraste={heroImgCtrl.contraste}
+            onEstiloChange={heroImgCtrl.handleChangeEstilo}
+            onPosicionChange={heroImgCtrl.handleChangePosicion}
+            onContrasteChange={heroImgCtrl.handleChangeContraste}
+            subiendo={heroImgCtrl.subiendo}
+            guardandoUrl={heroImgCtrl.guardandoUrl}
+            infoOptimizacion={heroImgCtrl.infoOptimizacion}
+            onSubirImagen={heroImgCtrl.handleSubirImagen}
+            onGuardarUrlManual={heroImgCtrl.handleGuardarUrlManual}
+            onEliminarImagen={heroImgCtrl.handleEliminarImagen}
+            previewEyebrow={form.hero_eyebrow}
+            previewTitulo={form.hero_titulo}
+            previewUbicacion={form.hero_badge_ubicacion || undefined}
+          />
         </div>
       )}
     </div>

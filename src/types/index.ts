@@ -827,6 +827,19 @@ export type SeccionClave =
   | 'menus'
   | 'faq';
 
+export type HeroImagenEstilo = 'vitrina' | 'panoramica' | 'inmersiva';
+export type HeroImagenPosicion =
+  | 'center'
+  | 'top'
+  | 'bottom'
+  | 'left'
+  | 'right'
+  | 'top-left'
+  | 'top-right'
+  | 'bottom-left'
+  | 'bottom-right';
+export type HeroImagenContraste = 'suave' | 'medio' | 'intenso';
+
 export interface ContenidoSitio {
   id: string; // 'principal'
 
@@ -853,6 +866,9 @@ export interface ContenidoSitio {
   hero_paso_2: string;
   hero_paso_3: string;
   hero_imagen_url?: string | null;
+  hero_imagen_estilo?: HeroImagenEstilo;
+  hero_imagen_posicion?: HeroImagenPosicion;
+  hero_imagen_contraste?: HeroImagenContraste;
   hero_badge_ubicacion?: string | null;
 
   // 3. Información Destacada / Beneficios

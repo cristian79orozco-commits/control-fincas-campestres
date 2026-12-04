@@ -2,10 +2,18 @@ import { useState, useCallback, useEffect } from 'react';
 import type { ChangeEvent } from 'react';
 import { supabase } from '../services/supabase';
 import { optimizarImagen, formatearBytes } from '../utils/imageOptimizer';
-import type { ContenidoSitio } from '../types';
+import type {
+  ContenidoSitio,
+  HeroImagenEstilo,
+  HeroImagenPosicion,
+  HeroImagenContraste,
+} from '../types';
 
 interface UseHeroImagenControllerParams {
   imagenActual?: string | null;
+  estiloActual?: HeroImagenEstilo;
+  posicionActual?: HeroImagenPosicion;
+  contrasteActual?: HeroImagenContraste;
   onGuardarContenido?: (datos: Partial<ContenidoSitio>) => Promise<{ success: boolean; error?: string }>;
   showToast: (msg: string, type?: 'success' | 'error' | 'info') => void;
 }
@@ -13,15 +21,22 @@ interface UseHeroImagenControllerParams {
 /**
  * Controlador desacoplado (Capa 2) para gestionar la imagen protagonista del Hero
  * del panel del cliente: optimización WebP en navegador, carga a Supabase Storage
- * (bucket `finca-imagenes`) y persistencia reactiva en `contenido_sitio`.
+ * (bucket `finca-imagenes`), ajustes de estilo/encuadre/contraste y persistencia
+ * reactiva en `contenido_sitio` con actualización optimista.
  */
 export function useHeroImagenController({
   imagenActual,
+  estiloActual = 'vitrina',
+  posicionActual = 'center',
+  contrasteActual = 'medio',
   onGuardarContenido,
   showToast,
 }: UseHeroImagenControllerParams) {
   const [imagenUrl, setImagenUrl] = useState<string>(imagenActual || '');
   const [urlInput, setUrlInput] = useState<string>(imagenActual || '');
+  const [estilo, setEstilo] = useState<HeroImagenEstilo>(estiloActual || 'vitrina');
+  const [posicion, setPosicion] = useState<HeroImagenPosicion>(posicionActual || 'center');
+  const [contraste, setContraste] = useState<HeroImagenContraste>(contrasteActual || 'medio');
   const [subiendo, setSubiendo] = useState<boolean>(false);
   const [guardandoUrl, setGuardandoUrl] = useState<boolean>(false);
   const [infoOptimizacion, setInfoOptimizacion] = useState<string | null>(null);
@@ -31,6 +46,18 @@ export function useHeroImagenController({
     setImagenUrl(normalizada);
     setUrlInput(normalizada);
   }, [imagenActual]);
+
+  useEffect(() => {
+    setEstilo(estiloActual || 'vitrina');
+  }, [estiloActual]);
+
+  useEffect(() => {
+    setPosicion(posicionActual || 'center');
+  }, [posicionActual]);
+
+  useEffect(() => {
+    setContraste(contrasteActual || 'medio');
+  }, [contrasteActual]);
 
   const persistirUrl = useCallback(
     async (nuevaUrl: string, mensajeExito: string) => {
@@ -74,9 +101,9 @@ export function useHeroImagenController({
       try {
         const opt = await optimizarImagen(file, {
           format: 'image/webp',
-          maxWidth: 1600,
+          maxWidth: 1920,
           maxHeight: 1200,
-          quality: 0.86,
+          quality: 0.88,
         });
 
         const fileToUpload = opt.file;
@@ -143,15 +170,75 @@ export function useHeroImagenController({
     }
   }, [persistirUrl]);
 
+  const handleChangeEstilo = useCallback(
+    async (nuevoEstilo: HeroImagenEstilo) => {
+      if (nuevoEstilo === estilo) return;
+      const prev = estilo;
+      setEstilo(nuevoEstilo);
+      if (!onGuardarContenido) return;
+
+      const res = await onGuardarContenido({ hero_imagen_estilo: nuevoEstilo });
+      if (!res.success) {
+        setEstilo(prev);
+        showToast(res.error || 'No se pudo actualizar el estilo del Hero', 'error');
+      } else {
+        showToast('Estilo visual del Hero actualizado al instante', 'success');
+      }
+    },
+    [estilo, onGuardarContenido, showToast]
+  );
+
+  const handleChangePosicion = useCallback(
+    async (nuevaPosicion: HeroImagenPosicion) => {
+      if (nuevaPosicion === posicion) return;
+      const prev = posicion;
+      setPosicion(nuevaPosicion);
+      if (!onGuardarContenido) return;
+
+      const res = await onGuardarContenido({ hero_imagen_posicion: nuevaPosicion });
+      if (!res.success) {
+        setPosicion(prev);
+        showToast(res.error || 'No se pudo actualizar el encuadre', 'error');
+      } else {
+        showToast('Encuadre de imagen actualizado', 'success');
+      }
+    },
+    [onGuardarContenido, posicion, showToast]
+  );
+
+  const handleChangeContraste = useCallback(
+    async (nuevoContraste: HeroImagenContraste) => {
+      if (nuevoContraste === contraste) return;
+      const prev = contraste;
+      setContraste(nuevoContraste);
+      if (!onGuardarContenido) return;
+
+      const res = await onGuardarContenido({ hero_imagen_contraste: nuevoContraste });
+      if (!res.success) {
+        setContraste(prev);
+        showToast(res.error || 'No se pudo actualizar la veladura de contraste', 'error');
+      } else {
+        showToast('Contraste del Hero ajustado', 'success');
+      }
+    },
+    [contraste, onGuardarContenido, showToast]
+  );
+
   return {
     imagenUrl,
     urlInput,
     setUrlInput,
+    estilo,
+    posicion,
+    contraste,
     subiendo,
     guardandoUrl,
     infoOptimizacion,
     handleSubirImagen,
     handleGuardarUrlManual,
     handleEliminarImagen,
+    handleChangeEstilo,
+    handleChangePosicion,
+    handleChangeContraste,
   };
 }

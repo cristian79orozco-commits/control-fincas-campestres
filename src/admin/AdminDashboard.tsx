@@ -824,6 +824,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   onRestablecer={onRestablecerConfiguracion || (async () => ({ success: false, error: 'No configurado' }))}
                   onSaveWaNumber={onSaveWaNumber}
                   heroImagenUrl={contenidoSitio?.hero_imagen_url || ''}
+                  contenidoSitio={contenidoSitio}
                   onGuardarContenido={onGuardarContenido}
                   showToast={showToast}
                   openConfirm={openConfirm}

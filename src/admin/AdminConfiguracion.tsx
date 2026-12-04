@@ -37,6 +37,7 @@ interface AdminConfiguracionProps {
   onRestablecer: () => Promise<{ success: boolean; error?: string }>;
   onSaveWaNumber?: (num: string) => void;
   heroImagenUrl?: string | null;
+  contenidoSitio?: ContenidoSitio;
   onGuardarContenido?: (datos: Partial<ContenidoSitio>) => Promise<{ success: boolean; error?: string }>;
   showToast: (msg: string, type?: 'success' | 'error' | 'info') => void;
   openConfirm: (title: string, message: string, onConfirm: () => void) => void;
@@ -51,12 +52,16 @@ export const AdminConfiguracion: React.FC<AdminConfiguracionProps> = ({
   onRestablecer,
   onSaveWaNumber,
   heroImagenUrl,
+  contenidoSitio,
   onGuardarContenido,
   showToast,
   openConfirm,
 }) => {
   const heroImgCtrl = useHeroImagenController({
-    imagenActual: heroImagenUrl,
+    imagenActual: contenidoSitio?.hero_imagen_url ?? heroImagenUrl,
+    estiloActual: contenidoSitio?.hero_imagen_estilo,
+    posicionActual: contenidoSitio?.hero_imagen_posicion,
+    contrasteActual: contenidoSitio?.hero_imagen_contraste,
     onGuardarContenido,
     showToast,
   });
@@ -918,12 +923,21 @@ export const AdminConfiguracion: React.FC<AdminConfiguracionProps> = ({
               imagenUrl={heroImgCtrl.imagenUrl}
               urlInput={heroImgCtrl.urlInput}
               onUrlInputChange={heroImgCtrl.setUrlInput}
+              estilo={heroImgCtrl.estilo}
+              posicion={heroImgCtrl.posicion}
+              contraste={heroImgCtrl.contraste}
+              onEstiloChange={heroImgCtrl.handleChangeEstilo}
+              onPosicionChange={heroImgCtrl.handleChangePosicion}
+              onContrasteChange={heroImgCtrl.handleChangeContraste}
               subiendo={heroImgCtrl.subiendo}
               guardandoUrl={heroImgCtrl.guardandoUrl}
               infoOptimizacion={heroImgCtrl.infoOptimizacion}
               onSubirImagen={heroImgCtrl.handleSubirImagen}
               onGuardarUrlManual={heroImgCtrl.handleGuardarUrlManual}
               onEliminarImagen={heroImgCtrl.handleEliminarImagen}
+              previewEyebrow={contenidoSitio?.hero_eyebrow}
+              previewTitulo={contenidoSitio?.hero_titulo}
+              previewUbicacion={contenidoSitio?.hero_badge_ubicacion || undefined}
             />
           </motion.div>
         )}

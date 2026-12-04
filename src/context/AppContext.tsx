@@ -2900,85 +2900,90 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       const camposExtra = extraerCamposExtendidos(actualizado);
 
       // 3. Preparar payload para Supabase (tabla contenido_sitio)
-      let payloadParaSupabase: Record<string, any> = { ...datos };
+      const payloadParaSupabase: Record<string, any> = { ...datos };
       delete payloadParaSupabase.id;
 
-      // Intentar primero UPDATE directo en la fila principal
-      let resUpdate = await supabase
-        .from('contenido_sitio')
-        .update(payloadParaSupabase)
-        .eq('id', 'principal');
-
-      let error = resUpdate.error;
-
-      // Reintento resiliente si alguna columna aún no existe en el schema cache de PostgreSQL
-      let intentos = 0;
-      while (error && error.message && intentos < 20) {
-        const msg = error.message.toLowerCase();
-        const esErrorColumna = msg.includes('column') || msg.includes('schema cache') || error.code === 'PGRST204';
-        if (!esErrorColumna) break;
-
-        intentos++;
-        console.warn(`[AppContext] Reintento ${intentos}/20 de guardarContenido sin columna:`, error.message);
-        const match = error.message.match(/Could not find the '([^']+)' column/i) ||
-                      error.message.match(/'([^']+)' column/i) ||
-                      error.message.match(/column "([^"]+)" of relation/i);
-        if (match && match[1]) {
-          delete payloadParaSupabase[match[1]];
-        } else {
-          for (const campo of CAMPOS_EXTENDIDOS_PERSONALIZACION) {
-            delete payloadParaSupabase[campo];
-          }
-        }
-
-        const reintento = await supabase
+      if (Object.keys(payloadParaSupabase).length > 0) {
+        // Intentar primero UPDATE directo en la fila principal
+        const resUpdate = await supabase
           .from('contenido_sitio')
           .update(payloadParaSupabase)
           .eq('id', 'principal');
-        error = reintento.error;
-      }
 
-      // Si por alguna razón la fila no existía en contenido_sitio, ejecutar upsert seguro con payload sanitizado
-      if (error) {
-        console.warn('[AppContext] Fallback a upsert en contenido_sitio:', error.message);
-        const resUpsert = await supabase
-          .from('contenido_sitio')
-          .upsert({ id: 'principal', ...payloadParaSupabase }, { onConflict: 'id' });
-        error = resUpsert.error;
-      }
+        let error = resUpdate.error;
 
-      if (error) {
-        console.error('[AppContext] Error persistiendo contenido_sitio en Supabase:', error);
-        throw error;
-      }
+        // Reintento resiliente si alguna columna aún no existe en el schema cache de PostgreSQL
+        let intentos = 0;
+        while (error && error.message && intentos < 20) {
+          const msg = error.message.toLowerCase();
+          const esErrorColumna = msg.includes('column') || msg.includes('schema cache') || error.code === 'PGRST204';
+          if (!esErrorColumna) break;
 
-      // 4. Respaldo asíncrono de opciones extendidas en configuracion_general para sincronización multi-dispositivo
-      if (Object.keys(camposExtra).length > 0) {
-        (async () => {
-          try {
-            const { data: configActual } = await supabase
-              .from('configuracion_general')
-              .select('plantillas_comunicacion')
-              .eq('id', 'general')
-              .maybeSingle();
-
-            const plantillasExistentes = configActual?.plantillas_comunicacion || {};
-            const plantillasConPersonalizacion = {
-              ...plantillasExistentes,
-              _personalizacion_sitio_extra: {
-                ...(plantillasExistentes._personalizacion_sitio_extra || {}),
-                ...camposExtra,
-              },
-            };
-
-            await supabase
-              .from('configuracion_general')
-              .update({ plantillas_comunicacion: plantillasConPersonalizacion })
-              .eq('id', 'general');
-          } catch (backupErr) {
-            console.warn('[AppContext] Respaldo de personalizacion extra en segundo plano:', backupErr);
+          intentos++;
+          console.warn(`[AppContext] Reintento ${intentos}/20 de guardarContenido sin columna:`, error.message);
+          const match = error.message.match(/Could not find the '([^']+)' column/i) ||
+                        error.message.match(/'([^']+)' column/i) ||
+                        error.message.match(/column "([^"]+)" of relation/i);
+          if (match && match[1]) {
+            delete payloadParaSupabase[match[1]];
+          } else {
+            for (const campo of CAMPOS_EXTENDIDOS_PERSONALIZACION) {
+              delete payloadParaSupabase[campo];
+            }
           }
-        })();
+
+          if (Object.keys(payloadParaSupabase).length === 0) {
+            error = null;
+            break;
+          }
+
+          const reintento = await supabase
+            .from('contenido_sitio')
+            .update(payloadParaSupabase)
+            .eq('id', 'principal');
+          error = reintento.error;
+        }
+
+        // Si por alguna razón la fila no existía en contenido_sitio, ejecutar upsert seguro con payload sanitizado
+        if (error && Object.keys(payloadParaSupabase).length > 0) {
+          console.warn('[AppContext] Fallback a upsert en contenido_sitio:', error.message);
+          const resUpsert = await supabase
+            .from('contenido_sitio')
+            .upsert({ id: 'principal', ...payloadParaSupabase }, { onConflict: 'id' });
+          error = resUpsert.error;
+        }
+
+        if (error) {
+          console.error('[AppContext] Error persistiendo contenido_sitio en Supabase:', error);
+          throw error;
+        }
+      }
+
+      // 4. Respaldo garantizado de opciones extendidas en configuracion_general para sincronización multi-dispositivo
+      if (Object.keys(camposExtra).length > 0) {
+        try {
+          const { data: configActual } = await supabase
+            .from('configuracion_general')
+            .select('plantillas_comunicacion')
+            .eq('id', 'general')
+            .maybeSingle();
+
+          const plantillasExistentes = configActual?.plantillas_comunicacion || {};
+          const plantillasConPersonalizacion = {
+            ...plantillasExistentes,
+            _personalizacion_sitio_extra: {
+              ...(plantillasExistentes._personalizacion_sitio_extra || {}),
+              ...camposExtra,
+            },
+          };
+
+          await supabase
+            .from('configuracion_general')
+            .update({ plantillas_comunicacion: plantillasConPersonalizacion })
+            .eq('id', 'general');
+        } catch (backupErr) {
+          console.warn('[AppContext] Respaldo de personalizacion extra en segundo plano:', backupErr);
+        }
       }
 
       return { success: true };

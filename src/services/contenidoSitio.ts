@@ -37,6 +37,9 @@ export const CONTENIDO_SITIO_DEFAULT: ContenidoSitio = {
   hero_paso_2: 'Consulta el calendario',
   hero_paso_3: 'Cotiza por WhatsApp',
   hero_imagen_url: '',
+  hero_imagen_estilo: 'vitrina',
+  hero_imagen_posicion: 'center',
+  hero_imagen_contraste: 'medio',
   hero_badge_ubicacion: 'Santa Elena, El Cerrito, Valle',
 
   // 3. Información Destacada / Beneficios
@@ -177,6 +180,9 @@ export const CAMPOS_EXTENDIDOS_PERSONALIZACION = [
   'catalogo_mostrar_precio_total',
   'personalizacion_visual',
   'hero_imagen_url',
+  'hero_imagen_estilo',
+  'hero_imagen_posicion',
+  'hero_imagen_contraste',
 ] as const;
 
 export function extraerCamposExtendidos(datos: Partial<ContenidoSitio>): Record<string, any> {
@@ -229,6 +235,9 @@ export function normalizeContenidoSitio(raw: any, backupExtra?: any): ContenidoS
   merged.catalogo_vista_predeterminada = source.catalogo_vista_predeterminada || 'grid';
   merged.catalogo_mostrar_badges = source.catalogo_mostrar_badges ?? true;
   merged.catalogo_mostrar_precio_total = source.catalogo_mostrar_precio_total ?? true;
+  merged.hero_imagen_estilo = source.hero_imagen_estilo || 'vitrina';
+  merged.hero_imagen_posicion = source.hero_imagen_posicion || 'center';
+  merged.hero_imagen_contraste = source.hero_imagen_contraste || 'medio';
   merged.personalizacion_visual = {
     ...CONTENIDO_SITIO_DEFAULT.personalizacion_visual,
     ...(backupExtra?.personalizacion_visual || {}),
