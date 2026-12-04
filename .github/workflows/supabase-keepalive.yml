@@ -1,39 +1,62 @@
 name: Supabase Keep-Alive Ping
 
 # Previene la pausa automática por inactividad de 7 días en el plan gratuito de Supabase
-# sin modificar ninguna capa de la aplicación (100% desacoplado y seguro).
+# sin modificar ninguna capa de la aplicación (100% desacoplado y seguro según architecture-shield-optimizer).
 
 on:
   schedule:
-    # Se ejecuta cada 3 días a las 12:00 UTC (alrededor de las 7:00 AM hora Colombia)
-    - cron: '0 12 */3 * *'
+    # Se ejecuta cada 12 horas en minuto no pico (07:23 y 19:23 UTC = 02:23 AM y 02:23 PM hora Colombia).
+    # Garantiza múltiples lecturas diarias reales en PostgreSQL y evita retrasos/descartes de hora en punto (:00).
+    - cron: '23 7,19 * * *'
   workflow_dispatch: # Permite ejecución manual inmediata desde la pestaña Actions de GitHub
+
+concurrency:
+  group: supabase-keepalive
+  cancel-in-progress: true
 
 jobs:
   keep-alive:
     name: Ping Preventivo a Supabase
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
-      - name: Enviar ping de actividad a la API REST de Supabase
+      - name: Enviar lecturas de actividad real a PostgreSQL vía API REST de Supabase
         env:
           SUPABASE_URL: 'https://porhjqsvhffshvdxvije.supabase.co'
           SUPABASE_ANON_KEY: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBvcmhqcXN2aGZmc2h2ZHh2aWplIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY5ODM4MTIsImV4cCI6MjA5MjU1OTgxMn0.DdnJ-9Ip-PdL1RneNzymogQ5mo-9yRvi3S1f096YfOc'
         run: |
-          echo "Iniciando ping de actividad hacia: $SUPABASE_URL/rest/v1/fincas"
-          
-          RESPONSE=$(curl -s -w "\n%{http_code}" -X GET "$SUPABASE_URL/rest/v1/fincas?select=id&limit=1" \
-            -H "apikey: $SUPABASE_ANON_KEY" \
-            -H "Authorization: Bearer $SUPABASE_ANON_KEY")
-          
-          HTTP_STATUS=$(echo "$RESPONSE" | tail -n1)
-          BODY=$(echo "$RESPONSE" | sed '$d')
-          
-          echo "Código HTTP recibido: $HTTP_STATUS"
-          
-          if [ "$HTTP_STATUS" -ge 200 ] && [ "$HTTP_STATUS" -lt 300 ]; then
-            echo "✅ Keep-Alive exitoso: Base de datos activa y respondiendo normalmente."
-          else
-            echo "❌ Error en Keep-Alive: Respuesta no esperada ($HTTP_STATUS)."
-            echo "Cuerpo de la respuesta: $BODY"
+          # Consultas de solo lectura sobre tablas públicas habilitadas por RLS (cero mutaciones, cero exposición PII)
+          TABLES=("fincas" "menus" "disponibilidad" "configuracion_general" "contenido_sitio")
+          FAILED=0
+
+          for TABLE in "${TABLES[@]}"; do
+            echo "Consultando tabla pública: $SUPABASE_URL/rest/v1/${TABLE}?select=id&limit=1"
+
+            RESPONSE=$(curl -sS --retry 3 --retry-delay 5 --connect-timeout 10 --max-time 20 \
+              -w "\n%{http_code}" -X GET "$SUPABASE_URL/rest/v1/${TABLE}?select=id&limit=1" \
+              -H "apikey: $SUPABASE_ANON_KEY" \
+              -H "Authorization: Bearer $SUPABASE_ANON_KEY" \
+              -H "Prefer: count=exact" || true)
+
+            HTTP_STATUS=$(printf '%s\n' "$RESPONSE" | tail -n1)
+            BODY=$(printf '%s\n' "$RESPONSE" | sed '$d')
+
+            echo "[$TABLE] Código HTTP recibido: ${HTTP_STATUS:-SIN_RESPUESTA}"
+
+            if [[ "$HTTP_STATUS" =~ ^[0-9]+$ ]] && [ "$HTTP_STATUS" -ge 200 ] && [ "$HTTP_STATUS" -lt 300 ]; then
+              echo "✅ [$TABLE] Lectura exitosa en PostgreSQL."
+            else
+              echo "❌ [$TABLE] Error en Keep-Alive: Respuesta no esperada (${HTTP_STATUS:-SIN_RESPUESTA})."
+              echo "Cuerpo de la respuesta: $BODY"
+              FAILED=1
+            fi
+
+            sleep 1
+          done
+
+          if [ "$FAILED" -ne 0 ]; then
+            echo "❌ Al menos una consulta de Keep-Alive falló."
             exit 1
           fi
+
+          echo "✅ Keep-Alive completo: 5 consultas reales ejecutadas exitosamente sobre PostgreSQL."
