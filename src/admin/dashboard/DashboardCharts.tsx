@@ -84,7 +84,7 @@ export const DashboardCharts: React.FC<DashboardChartsProps> = ({
   onCambiarTab,
   comisionBroker = 0,
   fincaActivaNombre = 'Todas las fincas',
-  periodoLabel = 'Este Mes',
+  periodoLabel = 'Histórico Completo',
   onVerHistoricoCompleto,
   onIrACotizaciones,
 }) => {

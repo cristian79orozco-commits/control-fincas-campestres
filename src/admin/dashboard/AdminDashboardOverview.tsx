@@ -1,22 +1,21 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import {
-  DollarSign,
-  AlertTriangle,
-  UtensilsCrossed,
   FileText,
   ClipboardList,
   RotateCcw,
   RefreshCw,
-  ArrowRight,
   Bell,
   BellRing,
+  Receipt,
+  ChevronRight,
 } from 'lucide-react';
 import type { Finca, Cliente, CotizacionDB, Reserva, AdminSection, Menu as MenuType } from '../../types';
 import { DashboardCharts } from './DashboardCharts';
 import { DashboardBrokerComisiones } from './DashboardBrokerComisiones';
 import { DashboardRadarLlegadas } from './DashboardRadarLlegadas';
 import { DashboardAlertaCompras } from './DashboardAlertaCompras';
+import { DashboardMenusResumen } from './DashboardMenusResumen';
 import { useAdminOverviewController } from './useAdminOverviewController';
 
 export interface AdminDashboardOverviewProps {
@@ -56,6 +55,7 @@ export const AdminDashboardOverview: React.FC<AdminDashboardOverviewProps> = (pr
     comisionBrokerFiltrada,
     fincaActivaNombre,
     periodoLabel,
+    resumenAlimentacion,
 
     // Flujo especializado del Broker
     resumenComisiones,
@@ -264,7 +264,19 @@ export const AdminDashboardOverview: React.FC<AdminDashboardOverviewProps> = (pr
         </div>
       </motion.div>
 
-      {/* ===== 2. MÓDULO EXCLUSIVO DEL BROKER: COMISIONES & COBRO A PROPIETARIOS ===== */}
+      {/* ===== 2. OPERACIÓN URGENTE: COMPRAS 72H & RADAR DE LLEGADAS ===== */}
+      <DashboardAlertaCompras
+        alertas={alertasComprasAlimentacion}
+        onMarcarCompras={handleMarcarComprasAlimentacion}
+      />
+
+      <DashboardRadarLlegadas
+        radarLlegadas={radarLlegadas}
+        onVerTodasReservas={() => navigateTo('reservas')}
+        formatCOP={formatCOP}
+      />
+
+      {/* ===== 3. MÓDULO EXCLUSIVO DEL BROKER: COMISIONES & COBRO A PROPIETARIOS ===== */}
       <DashboardBrokerComisiones
         resumen={resumenComisiones}
         alertas={alertasComisionesPendientes}
@@ -273,179 +285,111 @@ export const AdminDashboardOverview: React.FC<AdminDashboardOverviewProps> = (pr
         formatCOP={formatCOP}
       />
 
-      {/* ===== 3. ALERTA DE LOGÍSTICA DE COMPRAS (ALIMENTACIÓN EN PRÓXIMAS 72H) ===== */}
-      <DashboardAlertaCompras
-        alertas={alertasComprasAlimentacion}
-        onMarcarCompras={handleMarcarComprasAlimentacion}
-      />
-
-      {/* ===== 4. RADAR INTERACTIVO DE LLEGADAS & FECHAS ACTIVAS ===== */}
-      <DashboardRadarLlegadas
-        radarLlegadas={radarLlegadas}
-        onVerTodasReservas={() => navigateTo('reservas')}
-        formatCOP={formatCOP}
-      />
-
-      {/* ===== 5. DECK DE MÉTRICAS KPI 3D INTERACTIVAS (COMPLEMENTARIAS) ===== */}
+      {/* ===== 4. TIRA OPERATIVA COMPACTA (SIN DUPLICAR INGRESOS/SALDOS DEL GRÁFICO) ===== */}
       <motion.div
-        initial={{ opacity: 0, y: 12 }}
+        initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.35 }}
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 215px), 1fr))',
-          gap: '1rem',
-        }}
+        transition={{ duration: 0.3 }}
+        className="grid grid-cols-1 sm:grid-cols-3 gap-3 w-full"
       >
-        {/* KPI 1: Ingresos Totales Recaudados */}
-        <motion.div
-          className="kpi-card-3d"
-          style={{ '--card-accent': '#16a34a' } as React.CSSProperties}
-          whileHover={{ y: -3 }}
-          transition={{ duration: 0.2 }}
-        >
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-            <span className="stat-lbl" style={{ textTransform: 'uppercase', letterSpacing: '0.04em', fontWeight: 600 }}>
-              Ingresos Totales (Fincas + Menús)
-            </span>
-            <div
-              style={{
-                width: '32px',
-                height: '32px',
-                borderRadius: '8px',
-                background: 'color-mix(in srgb, #16a34a 12%, transparent)',
-                color: '#16a34a',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-              }}
-            >
-              <DollarSign size={17} />
-            </div>
-          </div>
-          <div className="font-dashboard tabular-nums" style={{ fontSize: '1.45rem', fontWeight: 800, color: '#16a34a', marginTop: '0.4rem' }}>
-            {formatCOP(metricas.ingresosTotalesRecaudados)}
-          </div>
-          <div className="text-xs text-muted" style={{ marginTop: '0.45rem', fontSize: '0.73rem', display: 'flex', flexDirection: 'column', gap: '0.15rem' }}>
-            <span>Hospedaje dueños: <strong>{formatCOP(metricas.ingresosHospedaje)}</strong></span>
-            <span>Alimentación admin: <strong>{formatCOP(metricas.ingresosAlimentacionAdmin)}</strong></span>
-          </div>
-        </motion.div>
-
-        {/* KPI 2: Saldo Pendiente por Cobrar */}
-        <motion.div
-          className="kpi-card-3d"
-          style={{
-            '--card-accent': metricas.totalSaldoPendiente > 0 ? '#dc2626' : 'var(--primary)',
-            cursor: 'pointer',
-          } as React.CSSProperties}
+        {/* Reservas Activas */}
+        <motion.button
+          type="button"
           onClick={() => navigateTo('reservas')}
-          whileHover={{ y: -3 }}
-          transition={{ duration: 0.2 }}
-          title="Ver reservas con saldo pendiente"
-        >
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-            <span className="stat-lbl" style={{ textTransform: 'uppercase', letterSpacing: '0.04em', fontWeight: 600 }}>
-              Saldos Huéspedes por Cobrar
-            </span>
-            <div
-              style={{
-                width: '32px',
-                height: '32px',
-                borderRadius: '8px',
-                background: 'color-mix(in srgb, #dc2626 12%, transparent)',
-                color: '#dc2626',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-              }}
-            >
-              <AlertTriangle size={17} />
-            </div>
-          </div>
-          <div className="font-dashboard tabular-nums" style={{ fontSize: '1.45rem', fontWeight: 800, color: '#dc2626', marginTop: '0.4rem' }}>
-            {formatCOP(metricas.totalSaldoPendiente)}
-          </div>
-          <div className="text-xs text-muted" style={{ marginTop: '0.45rem', fontSize: '0.73rem', display: 'flex', flexDirection: 'column', gap: '0.15rem' }}>
-            <span>Abonos en finca: <strong>{formatCOP(metricas.saldoPendienteFincasDueños)}</strong></span>
-            <span>Menús admin: <strong>{formatCOP(metricas.saldoPendienteAdminAlimentacion)}</strong></span>
-          </div>
-        </motion.div>
-
-        {/* KPI 3: Reservas Activas */}
-        <motion.div
-          className="kpi-card-3d"
-          style={{ '--card-accent': 'var(--primary)', cursor: 'pointer' } as React.CSSProperties}
-          onClick={() => navigateTo('reservas')}
-          whileHover={{ y: -3 }}
-          transition={{ duration: 0.2 }}
+          whileHover={{ y: -2 }}
+          whileTap={{ scale: 0.99 }}
           title="Ver listado de reservas"
+          className="text-left rounded-[var(--rad-sm)] border border-solid border-[var(--border)] bg-[var(--surface)] px-4 py-3.5 shadow-[var(--sh-sm)] flex items-center justify-between gap-3 transition-colors hover:border-[var(--primary)] cursor-pointer min-w-0"
         >
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-            <span className="stat-lbl" style={{ textTransform: 'uppercase', letterSpacing: '0.04em', fontWeight: 600 }}>
+          <div className="min-w-0">
+            <div className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)] truncate">
               Reservas Activas
-            </span>
+            </div>
+            <div className="mt-0.5 flex items-baseline gap-2">
+              <span className="font-dashboard text-xl font-extrabold tabular-nums text-[var(--primary)]">
+                {metricas.reservasActivas}
+              </span>
+              <span className="text-xs text-[var(--text-muted)] tabular-nums truncate">
+                de {metricas.reservasTotal} totales
+              </span>
+            </div>
+          </div>
+          <div className="flex items-center gap-1.5 shrink-0">
             <div
+              className="h-9 w-9 rounded-xl flex items-center justify-center"
               style={{
-                width: '32px',
-                height: '32px',
-                borderRadius: '8px',
-                background: 'color-mix(in srgb, var(--primary) 12%, transparent)',
+                background: 'color-mix(in srgb, var(--primary) 13%, transparent)',
                 color: 'var(--primary)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
               }}
             >
               <ClipboardList size={17} />
             </div>
+            <ChevronRight size={15} className="text-[var(--text-muted)]" />
           </div>
-          <div className="font-dashboard tabular-nums" style={{ fontSize: '1.45rem', fontWeight: 800, color: 'var(--primary)', marginTop: '0.4rem' }}>
-            {metricas.reservasActivas}
-          </div>
-          <div className="text-xs text-muted" style={{ marginTop: '0.45rem', fontSize: '0.73rem' }}>
-            {metricas.reservasTotal} reservas registradas en total
-          </div>
-        </motion.div>
+        </motion.button>
 
-        {/* KPI 4: Cotizaciones Pendientes */}
-        <motion.div
-          className="kpi-card-3d"
-          style={{ '--card-accent': '#f59e0b', cursor: 'pointer' } as React.CSSProperties}
+        {/* Cotizaciones en Negociación */}
+        <motion.button
+          type="button"
           onClick={() => navigateTo('cotizaciones')}
-          whileHover={{ y: -3 }}
-          transition={{ duration: 0.2 }}
-          title="Ver cotizaciones pendientes"
+          whileHover={{ y: -2 }}
+          whileTap={{ scale: 0.99 }}
+          title="Ver cotizaciones en negociación"
+          className="text-left rounded-[var(--rad-sm)] border border-solid border-[var(--border)] bg-[var(--surface)] px-4 py-3.5 shadow-[var(--sh-sm)] flex items-center justify-between gap-3 transition-colors hover:border-[var(--accent)] cursor-pointer min-w-0"
         >
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-            <span className="stat-lbl" style={{ textTransform: 'uppercase', letterSpacing: '0.04em', fontWeight: 600 }}>
-              Cotizaciones en Negociación
-            </span>
+          <div className="min-w-0">
+            <div className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)] truncate">
+              Cotizaciones Activas
+            </div>
+            <div className="mt-0.5 flex items-baseline gap-2">
+              <span className="font-dashboard text-xl font-extrabold tabular-nums text-[var(--accent)]">
+                {metricas.cotizacionesPendientes}
+              </span>
+              <span className="text-xs text-[var(--text-muted)] tabular-nums truncate">
+                {metricas.tasaConversionCotizaciones}% conversión
+              </span>
+            </div>
+          </div>
+          <div className="flex items-center gap-1.5 shrink-0">
             <div
+              className="h-9 w-9 rounded-xl flex items-center justify-center"
               style={{
-                width: '32px',
-                height: '32px',
-                borderRadius: '8px',
-                background: 'color-mix(in srgb, #f59e0b 15%, transparent)',
-                color: '#d97706',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
+                background: 'color-mix(in srgb, var(--accent) 15%, transparent)',
+                color: 'var(--accent)',
               }}
             >
               <FileText size={17} />
             </div>
+            <ChevronRight size={15} className="text-[var(--text-muted)]" />
           </div>
-          <div className="font-dashboard tabular-nums" style={{ fontSize: '1.45rem', fontWeight: 800, color: '#d97706', marginTop: '0.4rem' }}>
-            {metricas.cotizacionesPendientes}
+        </motion.button>
+
+        {/* Ticket Promedio por Estadía */}
+        <div className="rounded-[var(--rad-sm)] border border-solid border-[var(--border)] bg-[var(--surface)] px-4 py-3.5 shadow-[var(--sh-sm)] flex items-center justify-between gap-3 min-w-0">
+          <div className="min-w-0">
+            <div className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)] truncate">
+              Ticket Promedio / Estadía
+            </div>
+            <div className="mt-0.5 font-dashboard text-lg sm:text-xl font-extrabold tabular-nums text-[var(--text)] truncate">
+              {formatCOP(metricas.ticketPromedio)}
+            </div>
+            <div className="text-[11px] text-[var(--text-muted)] tabular-nums truncate">
+              {metricas.totalHuespedes} huéspedes atendidos
+            </div>
           </div>
-          <div className="text-xs text-muted" style={{ marginTop: '0.45rem', fontSize: '0.73rem' }}>
-            Conversión: <strong style={{ color: '#16a34a' }}>{metricas.tasaConversionCotizaciones}%</strong> a reserva
+          <div
+            className="h-9 w-9 shrink-0 rounded-xl flex items-center justify-center"
+            style={{
+              background: 'var(--surface-2)',
+              color: 'var(--text)',
+            }}
+          >
+            <Receipt size={17} />
           </div>
-        </motion.div>
+        </div>
       </motion.div>
 
-      {/* ===== 6. SECCIÓN DE VISUALIZACIÓN INTERACTIVA (GRÁFICOS) ===== */}
+      {/* ===== 5. SECCIÓN DE VISUALIZACIÓN UNIFICADA (ANÁLISIS & RESUMEN) ===== */}
       <DashboardCharts
         serieFinanzas={serieFinanzas}
         rendimientoFincas={rendimientoFincas}
@@ -462,67 +406,14 @@ export const AdminDashboardOverview: React.FC<AdminDashboardOverviewProps> = (pr
         onIrACotizaciones={() => navigateTo('cotizaciones')}
       />
 
-      {/* ===== 7. SECCIÓN ESPECIALIZADA: RENDIMIENTO GASTRONÓMICO & MENÚS (ADMIN) ===== */}
-      <motion.div
-        className="panel dashboard-glass-panel"
-        style={{ borderLeft: '4px solid var(--accent, #ea580c)' }}
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.3 }}
-      >
-        <div className="panel-header" style={{ marginBottom: '0.9rem' }}>
-          <div>
-            <div className="panel-title" style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', color: 'var(--accent, #ea580c)' }}>
-              <UtensilsCrossed size={17} /> Rendimiento de Planes de Alimentación (Gestión Directa Admin)
-            </div>
-            <div className="text-xs text-muted mt-1">
-              Servicio gastronómico directo del administrador (pagos 100% independientes del hospedaje a dueños)
-            </div>
-          </div>
-          <motion.button
-            type="button"
-            className="btn btn-sm"
-            onClick={() => navigateTo('menus')}
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', fontWeight: 600, minHeight: '44px' }}
-          >
-            Administrar Menús <ArrowRight size={14} />
-          </motion.button>
-        </div>
-
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 215px), 1fr))', gap: '0.85rem' }}>
-          <div style={{ background: 'var(--surface-2)', padding: '0.9rem', borderRadius: '10px', border: '1px solid var(--border)' }}>
-            <div className="text-xs text-muted">Menús Cobrados & Recaudados</div>
-            <div className="font-dashboard tabular-nums" style={{ fontSize: '1.25rem', fontWeight: 800, color: '#16a34a', marginTop: '0.25rem' }}>
-              {formatCOP(metricas.alimentacionCobrada)}
-            </div>
-            <div className="text-xs text-muted" style={{ marginTop: '0.2rem' }}>
-              Fondos en cuenta del administrador
-            </div>
-          </div>
-
-          <div style={{ background: 'var(--surface-2)', padding: '0.9rem', borderRadius: '10px', border: '1px solid var(--border)' }}>
-            <div className="text-xs text-muted">Pendiente de Cobro en Reservas</div>
-            <div className="font-dashboard tabular-nums" style={{ fontSize: '1.25rem', fontWeight: 800, color: '#c2410c', marginTop: '0.25rem' }}>
-              {formatCOP(metricas.alimentacionPorCobrar)}
-            </div>
-            <div className="text-xs text-muted" style={{ marginTop: '0.2rem' }}>
-              Por liquidar previo o durante check-in
-            </div>
-          </div>
-
-          <div style={{ background: 'var(--surface-2)', padding: '0.9rem', borderRadius: '10px', border: '1px solid var(--border)' }}>
-            <div className="text-xs text-muted">Comensales Atendidos</div>
-            <div className="font-dashboard tabular-nums" style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--primary)', marginTop: '0.25rem' }}>
-              {metricas.totalComensales} comensales
-            </div>
-            <div className="text-xs text-muted" style={{ marginTop: '0.2rem' }}>
-              En estancias activas y completadas
-            </div>
-          </div>
-        </div>
-      </motion.div>
+      {/* ===== 6. SECCIÓN ESPECIALIZADA: GASTRONOMÍA & TOP MENÚS (ADMIN) ===== */}
+      <DashboardMenusResumen
+        resumen={resumenAlimentacion}
+        fincaActivaNombre={fincaActivaNombre}
+        periodoLabel={periodoLabel}
+        onAdministrarMenus={() => navigateTo('menus')}
+        formatCOP={formatCOP}
+      />
     </div>
   );
 };

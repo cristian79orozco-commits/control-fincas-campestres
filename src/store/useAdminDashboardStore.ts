@@ -20,7 +20,7 @@ export interface AdminDashboardState {
 }
 
 export const useAdminDashboardStore = create<AdminDashboardState>((set) => ({
-  periodo: 'mes_actual',
+  periodo: 'todos',
   fincaId: 'todas',
   tabActiva: 'finanzas',
   compararPeriodoAnterior: false,
@@ -31,5 +31,5 @@ export const useAdminDashboardStore = create<AdminDashboardState>((set) => ({
   setTabActiva: (tabActiva) => set({ tabActiva }),
   toggleCompararPeriodo: () => set((state) => ({ compararPeriodoAnterior: !state.compararPeriodoAnterior })),
   setBusquedaQuery: (busquedaQuery) => set({ busquedaQuery }),
-  resetFiltros: () => set({ periodo: 'mes_actual', fincaId: 'todas', busquedaQuery: '' }),
+  resetFiltros: () => set({ periodo: 'todos', fincaId: 'todas', busquedaQuery: '' }),
 }));

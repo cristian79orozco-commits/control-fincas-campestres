@@ -20,7 +20,7 @@ interface DemandaFincasTabProps {
 export const DemandaFincasTab: React.FC<DemandaFincasTabProps> = ({
   rendimientoFincas,
   fincaActivaNombre = 'Todas las fincas',
-  periodoLabel = 'Este Mes',
+  periodoLabel = 'Histórico Completo',
   onVerHistoricoCompleto,
   formatCOP,
   formatCompactCOP,

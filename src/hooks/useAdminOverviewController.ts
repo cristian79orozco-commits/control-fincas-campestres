@@ -54,11 +54,8 @@ export interface PeriodoOpcion {
 }
 
 export const PERIODOS_OPCIONES: PeriodoOpcion[] = [
-  { id: 'mes_actual', label: 'Este Mes' },
-  { id: '30dias', label: 'Últimos 30d' },
-  { id: '7dias', label: 'Últimos 7d' },
-  { id: 'ano_actual', label: 'Este Año' },
   { id: 'todos', label: 'Histórico Completo' },
+  { id: 'mes_actual', label: 'Este Mes' },
 ];
 
 export function formatCOP(v: number): string {
@@ -131,6 +128,26 @@ export interface ResumenComisionesBroker {
   comisionesPendientes: number;
   comisionesProyectadas: number;
   totalAlertasPendientes: number;
+}
+
+export interface TopMenuItem {
+  nombre: string;
+  reservasCount: number;
+  comensales: number;
+  ingresos: number;
+  porcentaje: number;
+}
+
+export interface ResumenAlimentacionAdmin {
+  cobrado: number;
+  porCobrar: number;
+  totalContratado: number;
+  proyeccionCotizaciones: number;
+  comensales: number;
+  reservasConMenu: number;
+  reservasEfectivas: number;
+  tasaAdopcion: number;
+  topMenus: TopMenuItem[];
 }
 
 const STORAGE_COMISIONES_COBRADAS_KEY = 'fc_broker_comisiones_cobradas_ids';
@@ -230,12 +247,13 @@ export function useAdminOverviewController({
 
   // 2. Cálculo memoizado de métricas consolidadas (Ingresos, Ocupación, Reservas Activas)
   const metricas: MetricasKPIResumen = useMemo(() => {
+    const usarGlobalMetricas = periodo === 'todos' && fincaId === 'todas';
     return calcularMetricasDashboard(
       reservasFiltradas || [],
       cotizacionesFiltradas || [],
-      metricasReservas
+      usarGlobalMetricas ? metricasReservas : undefined
     );
-  }, [reservasFiltradas, cotizacionesFiltradas, metricasReservas]);
+  }, [reservasFiltradas, cotizacionesFiltradas, metricasReservas, periodo, fincaId]);
 
   // 3. Series estadísticas memoizadas y reactivas al filtro de finca/periodo
   const serieFinanzas: SerieMensualFinanzas = useMemo(() => {
@@ -284,8 +302,69 @@ export function useAdminOverviewController({
   }, [fincas, fincaId]);
 
   const periodoLabel = useMemo(() => {
-    return PERIODOS_OPCIONES.find((p) => p.id === periodo)?.label || 'Este Mes';
+    return PERIODOS_OPCIONES.find((p) => p.id === periodo)?.label || 'Histórico Completo';
   }, [periodo]);
+
+  // Resumen gastronómico enriquecido (adopción + top menús contratados)
+  const resumenAlimentacion: ResumenAlimentacionAdmin = useMemo(() => {
+    const mapa = new Map<string, { nombre: string; reservasCount: number; comensales: number; ingresos: number }>();
+    let reservasEfectivas = 0;
+    let reservasConMenu = 0;
+    let totalContratado = 0;
+
+    (reservasFiltradas || []).forEach((r) => {
+      if (!r || !['activa', 'completada'].includes(r.estado)) return;
+      reservasEfectivas++;
+      if (!tienePlanAlimentacionActivo(r)) return;
+
+      reservasConMenu++;
+      const nombreLimpio = (
+        r.menus?.nombre ||
+        (!esTextoSinAlimentacion(r.alimentacion) ? (r.alimentacion || '').trim() : '') ||
+        'Menú Personalizado'
+      ).trim();
+
+      let costo = r.costo_alimentacion || 0;
+      try {
+        const fin = desglosarFinanzasReserva(r);
+        costo = fin.costoAlimentacion || costo;
+      } catch {}
+
+      totalContratado += costo;
+
+      const key = nombreLimpio.toLowerCase();
+      const prev = mapa.get(key) || { nombre: nombreLimpio, reservasCount: 0, comensales: 0, ingresos: 0 };
+      prev.reservasCount += 1;
+      prev.comensales += (r.personas || 1);
+      prev.ingresos += costo;
+      mapa.set(key, prev);
+    });
+
+    const ordenados = Array.from(mapa.values())
+      .sort((a, b) => b.ingresos - a.ingresos || b.comensales - a.comensales)
+      .slice(0, 4);
+
+    const topMenus: TopMenuItem[] = ordenados.map((item) => ({
+      ...item,
+      porcentaje: totalContratado > 0 ? Math.round((item.ingresos / totalContratado) * 1000) / 10 : 0,
+    }));
+
+    const tasaAdopcion = reservasEfectivas > 0
+      ? Math.round((reservasConMenu / reservasEfectivas) * 1000) / 10
+      : 0;
+
+    return {
+      cobrado: metricas.alimentacionCobrada,
+      porCobrar: metricas.alimentacionPorCobrar,
+      totalContratado,
+      proyeccionCotizaciones: metricas.alimentacionProyeccionCotiz,
+      comensales: metricas.totalComensales,
+      reservasConMenu,
+      reservasEfectivas,
+      tasaAdopcion,
+      topMenus,
+    };
+  }, [reservasFiltradas, metricas]);
 
   // 4. Próximas llegadas históricas (compatibilidad)
   const proximasLlegadas: ProximaLlegadaItem[] = useMemo(() => {
@@ -625,7 +704,7 @@ export function useAdminOverviewController({
   }, [showToast, navigateTo]);
 
   const filtrosModificados = useMemo(() => {
-    return periodo !== 'mes_actual' || fincaId !== 'todas';
+    return periodo !== 'todos' || fincaId !== 'todas';
   }, [periodo, fincaId]);
 
   return {
@@ -651,6 +730,7 @@ export function useAdminOverviewController({
     comisionBrokerFiltrada,
     fincaActivaNombre,
     periodoLabel,
+    resumenAlimentacion,
 
     // ===== NUEVAS HERRAMIENTAS DEL BROKER / PROMOTOR COMERCIAL =====
     resumenComisiones,

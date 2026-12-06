@@ -19,7 +19,7 @@ interface EmbudoCotizacionesTabProps {
 export const EmbudoCotizacionesTab: React.FC<EmbudoCotizacionesTabProps> = ({
   embudoCotizaciones,
   fincaActivaNombre = 'Todas las fincas',
-  periodoLabel = 'Este Mes',
+  periodoLabel = 'Histórico Completo',
   onIrACotizaciones,
   formatCOP,
 }) => {
