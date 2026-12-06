@@ -162,12 +162,12 @@ export const DemandaFincasTab: React.FC<DemandaFincasTabProps> = ({
             return (
               <div
                 key={finca.id}
-                className="rounded-xl border border-solid border-[var(--border)] bg-[var(--surface)] p-3 sm:px-4 sm:py-3 flex flex-col gap-2"
+                className="rounded-xl border border-solid border-[var(--border)] bg-[var(--surface)] p-3.5 sm:px-4 sm:py-3 flex flex-col gap-2.5"
               >
-                <div className="flex items-center justify-between gap-3">
-                  <div className="flex items-center gap-2.5 min-w-0">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3">
+                  <div className="flex items-start sm:items-center gap-2.5 min-w-0">
                     <span
-                      className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-bold"
+                      className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-bold mt-0.5 sm:mt-0"
                       style={{
                         background: isLeader
                           ? 'color-mix(in srgb, var(--accent) 18%, transparent)'
@@ -177,17 +177,17 @@ export const DemandaFincasTab: React.FC<DemandaFincasTabProps> = ({
                     >
                       #{idx + 1}
                     </span>
-                    <div className="min-w-0">
-                      <div className="text-xs sm:text-sm font-bold text-[var(--text)] truncate">
+                    <div className="min-w-0 flex-1">
+                      <div className="text-xs sm:text-sm font-bold text-[var(--text)] break-words">
                         {finca.nombre}
                       </div>
-                      <div className="text-[11px] text-[var(--text-muted)] tabular-nums">
+                      <div className="text-[11px] text-[var(--text-muted)] tabular-nums mt-0.5">
                         {finca.reservasCount} {finca.reservasCount === 1 ? 'reserva' : 'reservas'} · {finca.nochesTotal} noches · Ticket prom. {formatCompactCOP(finca.ticketPromedio)}
                       </div>
                     </div>
                   </div>
 
-                  <div className="text-right shrink-0">
+                  <div className="flex items-baseline justify-between sm:block sm:text-right shrink-0 pl-8 sm:pl-0">
                     <div className="font-dashboard text-xs sm:text-sm font-extrabold tabular-nums text-[var(--text)]">
                       {formatCOP(finca.totalIngresos)}
                     </div>

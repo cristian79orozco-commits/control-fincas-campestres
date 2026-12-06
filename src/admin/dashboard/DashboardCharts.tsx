@@ -183,6 +183,7 @@ export const DashboardCharts: React.FC<DashboardChartsProps> = ({
                 saldoPendiente={saldoPendiente}
                 comisionBroker={comisionBroker}
                 fincaActivaNombre={fincaActivaNombre}
+                periodoLabel={periodoLabel}
                 formatCOP={formatCOP}
                 formatCompactCOP={formatCompactCOP}
               />
