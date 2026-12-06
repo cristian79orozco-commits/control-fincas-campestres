@@ -210,6 +210,7 @@ export const AdminClientes: React.FC<AdminClientesProps> = (props) => {
             display: 'flex',
             alignItems: 'center',
             gap: '0.75rem',
+            flexWrap: 'wrap',
             fontSize: '0.75rem',
             color: 'var(--text-muted)',
             fontFamily: 'var(--font-body)',
@@ -264,7 +265,316 @@ export const AdminClientes: React.FC<AdminClientesProps> = (props) => {
           zIndex: 1,
         }}
       >
+        {/* VISTA MÓVIL EN TARJETAS (< 768px) */}
         <div
+          className="md:hidden"
+          style={{
+            padding: '0.65rem',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '0.65rem',
+          }}
+        >
+          {filtrados.length === 0 ? (
+            <div
+              style={{
+                padding: '2.25rem 0.75rem',
+                textAlign: 'center',
+                color: 'var(--text-muted)',
+                fontSize: '0.84rem',
+                fontFamily: 'var(--font-body)',
+              }}
+            >
+              {busqueda ? (
+                <div>
+                  <Search size={22} style={{ margin: '0 auto 0.5rem', opacity: 0.4, color: 'var(--accent)' }} />
+                  <p style={{ margin: 0 }}>No se encontraron clientes con el término <strong>"{busqueda}"</strong>.</p>
+                  <button
+                    type="button"
+                    onClick={() => setBusqueda('')}
+                    style={{
+                      marginTop: '0.5rem',
+                      background: 'none',
+                      border: 'none',
+                      color: 'var(--primary)',
+                      fontSize: '0.8rem',
+                      cursor: 'pointer',
+                      textDecoration: 'underline',
+                      minHeight: '38px',
+                    }}
+                  >
+                    Limpiar filtro de búsqueda
+                  </button>
+                </div>
+              ) : (
+                <div>
+                  <Users size={26} style={{ margin: '0 auto 0.5rem', opacity: 0.4 }} />
+                  <p style={{ margin: 0 }}>No hay clientes registrados aún en el directorio.</p>
+                </div>
+              )}
+            </div>
+          ) : (
+            clientesPaginados.map((item) => {
+              const c = item.cliente;
+              const telWhatsApp = (c.whatsapp || c.telefono || '').replace(/\D/g, '');
+              const tieneConsecutivos = item.consecutivos.length > 0;
+
+              return (
+                <div
+                  key={c.id}
+                  style={{
+                    background: 'var(--surface)',
+                    border: '1px solid var(--border)',
+                    borderRadius: 'var(--rad-xs)',
+                    padding: '0.85rem',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '0.6rem',
+                    minWidth: 0,
+                  }}
+                >
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem', minWidth: 0 }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flexWrap: 'wrap' }}>
+                      <strong
+                        style={{
+                          fontSize: '0.92rem',
+                          color: 'var(--text)',
+                          fontFamily: 'var(--font-dashboard)',
+                          fontWeight: 600,
+                          wordBreak: 'break-word',
+                        }}
+                      >
+                        {c.nombre} {c.apellido || ''}
+                      </strong>
+                      {item.esRecurrente && (
+                        <span
+                          className="status-badge s-avail"
+                          style={{ fontSize: '0.62rem', padding: '0.1rem 0.35rem', gap: '0.2rem' }}
+                        >
+                          <Award size={9} /> Frecuente
+                        </span>
+                      )}
+                      {item.esNuevoWeb && (
+                        <span
+                          style={{
+                            fontSize: '0.62rem',
+                            padding: '0.1rem 0.35rem',
+                            borderRadius: '4px',
+                            background: 'rgba(26, 107, 94, 0.10)',
+                            color: 'var(--primary)',
+                            fontWeight: 600,
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '0.2rem',
+                          }}
+                        >
+                          <Sparkles size={9} /> Web
+                        </span>
+                      )}
+                    </div>
+
+                    {c.correo && (
+                      <div
+                        className="text-xs text-muted"
+                        style={{
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: '0.3rem',
+                          fontFamily: 'var(--font-body)',
+                          minWidth: 0,
+                        }}
+                      >
+                        <Mail size={11} style={{ opacity: 0.7, flexShrink: 0 }} />
+                        <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', minWidth: 0 }}>
+                          {c.correo}
+                        </span>
+                      </div>
+                    )}
+
+                    {c.observaciones && (
+                      <div
+                        className="text-xs text-muted"
+                        style={{
+                          fontStyle: 'italic',
+                          opacity: 0.85,
+                          wordBreak: 'break-word',
+                        }}
+                      >
+                        {c.observaciones}
+                      </div>
+                    )}
+                  </div>
+
+                  <div
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      gap: '0.45rem',
+                      flexWrap: 'wrap',
+                      paddingTop: '0.45rem',
+                      borderTop: '1px solid var(--border-subtle)',
+                    }}
+                  >
+                    {c.telefono || c.whatsapp ? (
+                      <>
+                        <span style={{ fontFamily: 'monospace', fontWeight: 600, fontSize: '0.84rem', color: 'var(--text)' }}>
+                          {c.telefono || c.whatsapp}
+                        </span>
+                        {telWhatsApp && (
+                          <a
+                            href={generarUrlWhatsApp(telWhatsApp, '')}
+                            onClick={(e) => {
+                              e.preventDefault();
+                              abrirWhatsApp(telWhatsApp, '');
+                            }}
+                            className="btn btn-sm"
+                            title="Abrir chat de WhatsApp"
+                            style={{
+                              padding: '0.25rem 0.65rem',
+                              minHeight: '38px',
+                              fontSize: '0.75rem',
+                              color: '#25d366',
+                              borderColor: 'rgba(37, 211, 102, 0.35)',
+                              background: 'rgba(37, 211, 102, 0.08)',
+                              display: 'inline-flex',
+                              alignItems: 'center',
+                              gap: '0.3rem',
+                              cursor: 'pointer',
+                              textDecoration: 'none',
+                              fontWeight: 500,
+                            }}
+                          >
+                            <MessageCircle size={13} /> WhatsApp
+                          </a>
+                        )}
+                      </>
+                    ) : (
+                      <span className="text-xs text-muted" style={{ fontStyle: 'italic' }}>
+                        Sin celular registrado
+                      </span>
+                    )}
+                  </div>
+
+                  {tieneConsecutivos ? (
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.3rem' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', flexWrap: 'wrap' }}>
+                        {item.consecutivos.map((cons, index) => {
+                          const esElMasReciente = index === 0;
+                          const copiado = copiadoId === cons;
+
+                          return (
+                            <button
+                              key={cons}
+                              type="button"
+                              onClick={() => copiarConsecutivo(cons)}
+                              title={
+                                esElMasReciente
+                                  ? `Consecutivo más reciente #${cons} (Clic para copiar)`
+                                  : `Consecutivo previo #${cons} (Clic para copiar)`
+                              }
+                              style={{
+                                display: 'inline-flex',
+                                alignItems: 'center',
+                                gap: '0.25rem',
+                                fontFamily: 'monospace',
+                                fontSize: '0.75rem',
+                                fontWeight: 700,
+                                padding: '0.25rem 0.55rem',
+                                minHeight: '34px',
+                                borderRadius: '4px',
+                                cursor: 'pointer',
+                                transition: 'all 0.15s ease',
+                                background: copiado
+                                  ? 'rgba(34, 197, 94, 0.15)'
+                                  : esElMasReciente
+                                  ? 'rgba(26, 107, 94, 0.12)'
+                                  : 'var(--surface-3)',
+                                color: copiado
+                                  ? '#16a34a'
+                                  : esElMasReciente
+                                  ? 'var(--primary)'
+                                  : 'var(--text-muted)',
+                                border: `1px solid ${
+                                  copiado
+                                    ? 'rgba(34, 197, 94, 0.45)'
+                                    : esElMasReciente
+                                    ? 'rgba(26, 107, 94, 0.35)'
+                                    : 'var(--border)'
+                                }`,
+                              }}
+                            >
+                              {copiado ? <Check size={11} /> : <Hash size={11} style={{ opacity: 0.6 }} />}
+                              <span>{cons}</span>
+                              <Copy size={10} style={{ opacity: 0.45, marginLeft: '2px' }} />
+                            </button>
+                          );
+                        })}
+                      </div>
+                      <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)', fontFamily: 'var(--font-body)' }}>
+                        {item.consecutivos.length === 1
+                          ? '1 estancia vinculada'
+                          : `${item.consecutivos.length} estancias vinculadas`}
+                      </span>
+                    </div>
+                  ) : (
+                    <span className="text-xs text-muted" style={{ fontStyle: 'italic' }}>
+                      Sin reservas con consecutivo
+                    </span>
+                  )}
+
+                  <div
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '0.45rem',
+                      flexWrap: 'wrap',
+                      paddingTop: '0.45rem',
+                      borderTop: '1px solid var(--border-subtle)',
+                    }}
+                  >
+                    <button
+                      type="button"
+                      className="btn btn-sm"
+                      onClick={() => setClienteDetalleId(c.id)}
+                      style={{
+                        flex: 1,
+                        minHeight: '42px',
+                        justifyContent: 'center',
+                        fontSize: '0.78rem',
+                        gap: '0.3rem',
+                        fontWeight: 500,
+                      }}
+                    >
+                      <History size={13} /> Expediente
+                    </button>
+                    <button
+                      type="button"
+                      className="btn btn-sm"
+                      onClick={() => abrirEdicion(c)}
+                      title="Editar cliente"
+                      style={{ minHeight: '42px', minWidth: '44px', justifyContent: 'center' }}
+                    >
+                      <Edit3 size={14} />
+                    </button>
+                    <button
+                      type="button"
+                      className="btn btn-sm btn-danger"
+                      onClick={() => handleEliminar(item)}
+                      title="Eliminar cliente definitivamente"
+                      style={{ minHeight: '42px', minWidth: '44px', justifyContent: 'center' }}
+                    >
+                      <Trash2 size={14} />
+                    </button>
+                  </div>
+                </div>
+              );
+            })
+          )}
+        </div>
+
+        <div
+          className="hidden md:block"
           style={{
             width: '100%',
             maxWidth: '100%',
@@ -755,7 +1065,7 @@ export const AdminClientes: React.FC<AdminClientesProps> = (props) => {
                 </div>
               </div>
 
-              <div style={{ display: 'flex', gap: '0.6rem', justifyContent: 'flex-end', marginTop: '0.35rem' }}>
+              <div style={{ display: 'flex', gap: '0.6rem', justifyContent: 'flex-end', marginTop: '0.35rem', flexWrap: 'wrap' }}>
                 <button type="button" className="btn" onClick={cerrar} style={{ fontSize: '0.8rem' }}>
                   Cancelar
                 </button>
@@ -845,6 +1155,8 @@ export const AdminClientes: React.FC<AdminClientesProps> = (props) => {
                     display: 'flex',
                     justifyContent: 'space-between',
                     alignItems: 'center',
+                    flexWrap: 'wrap',
+                    gap: '0.35rem',
                     marginBottom: '0.5rem',
                     fontWeight: 600,
                     fontSize: '0.85rem',

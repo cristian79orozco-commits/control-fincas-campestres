@@ -172,7 +172,7 @@ export const AdminCalendar: React.FC<AdminCalendarProps> = (props) => {
             </div>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flex: '1', justifyContent: 'flex-end', minWidth: 'min(100%, 220px)' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flex: '1 1 min(100%, 220px)', justifyContent: 'flex-end', minWidth: 'min(100%, 220px)', maxWidth: '100%' }}>
             <div style={{ position: 'relative', width: '100%', maxWidth: '260px' }}>
               <Search size={13} style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }} />
               <input
@@ -370,8 +370,8 @@ export const AdminCalendar: React.FC<AdminCalendarProps> = (props) => {
                 onClick={() => toggleDia(dia.fechaStr)}
                 title={`${dia.fechaStr}: ${dia.esPasado ? 'Fecha pasada (solo lectura)' : dia.esOcupado ? `Ocupado (${dia.clienteEtiqueta || 'Bloqueado'})` : 'Disponible / Libre'}`}
               >
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span style={{ fontWeight: 700, fontSize: '0.95rem', color: dia.esPasado ? 'var(--text-muted)' : 'var(--text)' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '2px' }}>
+                  <span className="cal-day-num" style={{ fontWeight: 700, fontSize: '0.95rem', color: dia.esPasado ? 'var(--text-muted)' : 'var(--text)' }}>
                     {dia.diaNum}
                   </span>
                   {dia.esHoy && (
@@ -398,6 +398,7 @@ export const AdminCalendar: React.FC<AdminCalendarProps> = (props) => {
                   )}
                   {dia.esPasado && !dia.esHoy && (
                     <span
+                      className="cal-past-label"
                       style={{
                         fontSize: '0.58rem',
                         fontWeight: 600,
@@ -991,7 +992,7 @@ export const AdminCalendar: React.FC<AdminCalendarProps> = (props) => {
           })()}
         </div>
 
-        <div className="text-xs text-muted" style={{ padding: '0.75rem 1rem 0.25rem', borderTop: '1px solid var(--border)', fontStyle: 'italic', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+        <div className="text-xs text-muted" style={{ padding: '0.75rem 0.25rem 0.25rem', borderTop: '1px solid var(--border)', fontStyle: 'italic', lineHeight: 1.5 }}>
           ℹ️ <strong>Módulo de Disponibilidad:</strong> Vista de inspección y ocupación en vivo. Para registrar abonos, emitir PDFs de contratos o liquidar reservas, accede al módulo principal de <strong>Reservas</strong>.
         </div>
       </div>
@@ -1031,7 +1032,7 @@ export const AdminCalendar: React.FC<AdminCalendarProps> = (props) => {
                   placeholder="Ej: Transferencia Bancolombia #12345"
                 />
               </div>
-              <div style={{ display: 'flex', gap: '0.6rem', justifyContent: 'flex-end', marginTop: '0.5rem' }}>
+              <div style={{ display: 'flex', gap: '0.6rem', justifyContent: 'flex-end', marginTop: '0.5rem', flexWrap: 'wrap' }}>
                 <button type="button" className="btn" onClick={() => setPagoReservaId(null)}>Cancelar</button>
                 <button type="submit" className="btn btn-primary" disabled={guardandoPago}>
                   <Save size={14} /> {guardandoPago ? 'Registrando…' : 'Registrar pago'}

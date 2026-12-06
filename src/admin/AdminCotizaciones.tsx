@@ -312,7 +312,7 @@ export const AdminCotizaciones: React.FC<AdminCotizacionesProps> = (props) => {
                 <textarea rows={2} value={form.notas || ''} onChange={e => updateField('notas', e.target.value)} placeholder="Observaciones de la cotización…" />
               </div>
 
-              <div style={{ display: 'flex', gap: '0.6rem', justifyContent: 'flex-end' }}>
+              <div style={{ display: 'flex', gap: '0.6rem', justifyContent: 'flex-end', flexWrap: 'wrap' }}>
                 <button type="button" className="btn" onClick={cerrar}>Cancelar</button>
                 <button type="submit" className="btn btn-primary" disabled={guardando}>
                   <Save size={14} /> {guardando ? 'Guardando…' : 'Guardar'}
@@ -366,7 +366,7 @@ export const AdminCotizaciones: React.FC<AdminCotizacionesProps> = (props) => {
                   transition: 'border-color 0.2s ease, box-shadow 0.2s ease',
                 }}
               >
-                <div style={{ flex: '1 1 340px', minWidth: 0 }}>
+                <div style={{ flex: '1 1 min(100%, 300px)', minWidth: 0 }}>
                   <div style={{ fontWeight: 600, display: 'flex', gap: '0.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
                     <Tag size={13} style={{ color: 'var(--primary)' }} />
                     <span style={{ fontSize: '0.95rem', fontWeight: 700 }}>{fincaNombre}</span>
@@ -661,14 +661,14 @@ export const AdminCotizaciones: React.FC<AdminCotizacionesProps> = (props) => {
 
                 {/* Resumen de la Cotización */}
                 <div style={{ display: 'grid', gap: '0.45rem', fontSize: '0.85rem', background: 'var(--surface-sunken)', padding: '0.85rem', borderRadius: '8px' }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.35rem' }}>
                     <span className="text-muted">Finca:</span>
-                    <strong style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                    <strong style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flexWrap: 'wrap' }}>
                       {cModal.fincas?.nombre || 'Finca Campestre'}
                       {cModal.consecutivo && <ConsecutivoBadge consecutivo={cModal.consecutivo} />}
                     </strong>
                   </div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.35rem' }}>
                     <span className="text-muted">Cliente:</span>
                     <strong>
                       {cModal.clientes?.nombre
@@ -676,7 +676,7 @@ export const AdminCotizaciones: React.FC<AdminCotizacionesProps> = (props) => {
                         : 'Cliente Particular'}
                     </strong>
                   </div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.35rem' }}>
                     <span className="text-muted">Fechas:</span>
                     <span>
                       {formatFecha(cModal.fecha_inicio)} → {formatFecha(cModal.fecha_fin)} ({cModal.personas} personas
@@ -685,29 +685,29 @@ export const AdminCotizaciones: React.FC<AdminCotizacionesProps> = (props) => {
                   </div>
                   {finCotModal.costoMascotas > 0 && (
                     <>
-                      <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.35rem' }}>
                         <span className="text-muted">Alojamiento Base:</span>
                         <span>{formatCOP(finCotModal.subtotalAlojamientoBase)}</span>
                       </div>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', color: 'var(--primary)' }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.35rem', color: 'var(--primary)' }}>
                         <span>🐾 Mascotas ({finCotModal.cantidadMascotas} · Pago al Propietario):</span>
                         <strong>+{formatCOP(finCotModal.costoMascotas)}</strong>
                       </div>
                     </>
                   )}
-                  <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.35rem' }}>
                     <span className="text-muted">
                       {finCotModal.costoMascotas > 0 ? 'Total Finca (Alojamiento + Mascotas · Dueño):' : 'Valor Finca (Alojamiento):'}
                     </span>
                     <strong>{formatCOP(valorAlojamientoModal)}</strong>
                   </div>
                   {tieneAlimModal && (
-                    <div style={{ display: 'flex', justifyContent: 'space-between', color: 'var(--accent, #ea580c)' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.35rem', color: 'var(--accent, #ea580c)' }}>
                       <span>Planes de Alimentación (Admin):</span>
                       <strong>{formatCOP(costoAlimModal)}</strong>
                     </div>
                   )}
-                  <div style={{ display: 'flex', justifyContent: 'space-between', borderTop: '1px solid var(--border)', paddingTop: '0.35rem', fontWeight: 700 }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.35rem', borderTop: '1px solid var(--border)', paddingTop: '0.35rem', fontWeight: 700 }}>
                     <span>Total Cotización:</span>
                     <span style={{ color: 'var(--primary)' }}>{formatCOP(totalCotizacionModal)}</span>
                   </div>
@@ -715,7 +715,7 @@ export const AdminCotizaciones: React.FC<AdminCotizacionesProps> = (props) => {
 
                 {/* BLOQUE 1: ALOJAMIENTO / FINCA (CUENTA PROPIETARIO) */}
                 <div style={{ padding: '0.9rem', background: 'var(--surface)', borderRadius: '8px', border: '1px solid var(--border)', display: 'grid', gap: '0.65rem' }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.35rem' }}>
                     <span style={{ fontWeight: 700, fontSize: '0.86rem', color: 'var(--text)' }}>
                       🏡 1. Alojamiento (Cuenta del Propietario)
                     </span>
@@ -734,7 +734,7 @@ export const AdminCotizaciones: React.FC<AdminCotizacionesProps> = (props) => {
                     />
                   </div>
 
-                  <div style={{ fontSize: '0.78rem', background: 'var(--surface-sunken)', padding: '0.5rem 0.75rem', borderRadius: '6px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <div style={{ fontSize: '0.78rem', background: 'var(--surface-sunken)', padding: '0.5rem 0.75rem', borderRadius: '6px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.35rem' }}>
                     <span className="text-muted">Saldo Finca pendiente al check-in (para el dueño):</span>
                     <strong style={{ color: saldoFincaCheckIn > 0 ? '#b45309' : '#16a34a' }}>
                       {formatCOP(saldoFincaCheckIn)}
@@ -745,7 +745,7 @@ export const AdminCotizaciones: React.FC<AdminCotizacionesProps> = (props) => {
                 {/* BLOQUE 2: SERVICIO DE ALIMENTACIÓN (CUENTA ADMINISTRACIÓN) */}
                 {tieneAlimModal && (
                   <div style={{ padding: '0.9rem', background: 'var(--surface)', borderRadius: '8px', border: '1px solid var(--border)', display: 'grid', gap: '0.75rem' }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.35rem' }}>
                       <span style={{ fontWeight: 700, fontSize: '0.86rem', color: 'var(--accent, #ea580c)' }}>
                         🍽️ 2. Servicio de Alimentación (Cuenta Administración)
                       </span>
@@ -767,14 +767,14 @@ export const AdminCotizaciones: React.FC<AdminCotizacionesProps> = (props) => {
                             abonoAlimentacion: pagado ? costoAlimModal : 0,
                           }));
                         }}
-                        style={{ width: '16px', height: '16px', cursor: 'pointer' }}
+                        style={{ width: '16px', height: '16px', cursor: 'pointer', flexShrink: 0 }}
                       />
                       <span>¿El cliente canceló la totalidad de la alimentación ({formatCOP(costoAlimModal)})?</span>
                     </label>
 
                     {/* Casilla numérica para permitir abonos parciales */}
                     <div className="field">
-                      <label style={{ fontSize: '0.78rem', fontWeight: 600, display: 'flex', justifyContent: 'space-between' }}>
+                      <label style={{ fontSize: '0.78rem', fontWeight: 600, display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.25rem' }}>
                         <span>Monto recibido / abonado para alimentación ($):</span>
                         <span className="text-xs text-muted">
                           {modalConfirmarReserva.abonoAlimentacion >= costoAlimModal
@@ -826,15 +826,15 @@ export const AdminCotizaciones: React.FC<AdminCotizacionesProps> = (props) => {
                   <div style={{ fontWeight: 700, fontSize: '0.88rem', color: 'var(--primary)', borderBottom: '1px solid var(--border)', paddingBottom: '0.35rem' }}>
                     📊 Resumen Consolidado de la Operación
                   </div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.35rem' }}>
                     <span className="text-muted">Total General Contratado:</span>
                     <strong>{formatCOP(totalCotizacionModal)}</strong>
                   </div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', color: '#16a34a' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.35rem', color: '#16a34a' }}>
                     <span>Total Recaudado Hoy (Abonos Recibidos):</span>
                     <strong>+{formatCOP(totalRecibidoHoy)}</strong>
                   </div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', borderTop: '1px dashed var(--border)', paddingTop: '0.35rem', fontWeight: 700 }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.35rem', borderTop: '1px dashed var(--border)', paddingTop: '0.35rem', fontWeight: 700 }}>
                     <span style={{ color: saldoTotalPendiente > 0 ? 'var(--danger)' : '#16a34a' }}>
                       Saldo Pendiente Total:
                     </span>
@@ -852,7 +852,7 @@ export const AdminCotizaciones: React.FC<AdminCotizacionesProps> = (props) => {
                   )}
                 </div>
 
-                <div style={{ display: 'flex', gap: '0.65rem', justifyContent: 'flex-end', marginTop: '0.5rem' }}>
+                <div style={{ display: 'flex', gap: '0.65rem', justifyContent: 'flex-end', marginTop: '0.5rem', flexWrap: 'wrap' }}>
                   <button
                     type="button"
                     className="btn"

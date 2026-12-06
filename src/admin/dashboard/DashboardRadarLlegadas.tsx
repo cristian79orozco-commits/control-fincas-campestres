@@ -99,6 +99,8 @@ export const DashboardRadarLlegadas: React.FC<DashboardRadarLlegadasProps> = ({
           <div
             style={{
               display: 'inline-flex',
+              flexWrap: 'wrap',
+              maxWidth: '100%',
               background: 'var(--surface-2)',
               padding: '0.2rem',
               borderRadius: '8px',
@@ -113,7 +115,8 @@ export const DashboardRadarLlegadas: React.FC<DashboardRadarLlegadasProps> = ({
                 color: filtro === 'todas' ? 'var(--primary)' : 'var(--text-muted)',
                 fontWeight: filtro === 'todas' ? 700 : 500,
                 fontSize: '0.74rem',
-                padding: '0.3rem 0.6rem',
+                padding: '0.35rem 0.65rem',
+                minHeight: '38px',
                 border: 'none',
                 borderRadius: '6px',
                 cursor: 'pointer',
@@ -129,7 +132,8 @@ export const DashboardRadarLlegadas: React.FC<DashboardRadarLlegadasProps> = ({
                 color: filtro === 'urgentes' ? '#ea580c' : 'var(--text-muted)',
                 fontWeight: filtro === 'urgentes' ? 700 : 500,
                 fontSize: '0.74rem',
-                padding: '0.3rem 0.6rem',
+                padding: '0.35rem 0.65rem',
+                minHeight: '38px',
                 border: 'none',
                 borderRadius: '6px',
                 cursor: 'pointer',
@@ -145,7 +149,8 @@ export const DashboardRadarLlegadas: React.FC<DashboardRadarLlegadasProps> = ({
                 color: filtro === 'con_menu' ? 'var(--accent)' : 'var(--text-muted)',
                 fontWeight: filtro === 'con_menu' ? 700 : 500,
                 fontSize: '0.74rem',
-                padding: '0.3rem 0.6rem',
+                padding: '0.35rem 0.65rem',
+                minHeight: '38px',
                 border: 'none',
                 borderRadius: '6px',
                 cursor: 'pointer',
@@ -234,7 +239,7 @@ export const DashboardRadarLlegadas: React.FC<DashboardRadarLlegadasProps> = ({
                 }}
               >
                 {/* Badge de Cuenta Regresiva & Finca */}
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flex: '1 1 240px', minWidth: 0 }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', flex: '1 1 min(100%, 240px)', minWidth: 0, flexWrap: 'wrap' }}>
                   <div
                     style={{
                       padding: '0.35rem 0.65rem',

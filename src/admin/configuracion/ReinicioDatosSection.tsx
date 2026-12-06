@@ -100,7 +100,7 @@ export const ReinicioDatosSection: React.FC<ReinicioDatosSectionProps> = ({
               <Database size={24} />
             </div>
             <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap' }}>
                 <h2 style={{ margin: 0, fontSize: '1.25rem', fontWeight: 700, color: 'var(--text)' }}>
                   Reinicio y Depuración de Datos
                 </h2>
@@ -351,6 +351,8 @@ export const ReinicioDatosSection: React.FC<ReinicioDatosSectionProps> = ({
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
+                flexWrap: 'wrap',
+                gap: '0.65rem',
                 padding: '0.75rem 1rem',
                 borderRadius: '8px',
                 background: opciones.disponibilidad ? 'rgba(212, 146, 74, 0.08)' : 'var(--surface-2)',
@@ -359,7 +361,7 @@ export const ReinicioDatosSection: React.FC<ReinicioDatosSectionProps> = ({
                 transition: 'all 0.2s ease',
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', minWidth: 0, flex: '1 1 min(100%, 200px)' }}>
                 <div
                   style={{
                     width: '18px',
@@ -396,6 +398,8 @@ export const ReinicioDatosSection: React.FC<ReinicioDatosSectionProps> = ({
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
+                flexWrap: 'wrap',
+                gap: '0.65rem',
                 padding: '0.75rem 1rem',
                 borderRadius: '8px',
                 background: opciones.reservasYPagos ? 'rgba(239, 68, 68, 0.08)' : 'var(--surface-2)',
@@ -404,7 +408,7 @@ export const ReinicioDatosSection: React.FC<ReinicioDatosSectionProps> = ({
                 transition: 'all 0.2s ease',
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', minWidth: 0, flex: '1 1 min(100%, 200px)' }}>
                 <div
                   style={{
                     width: '18px',
@@ -441,6 +445,8 @@ export const ReinicioDatosSection: React.FC<ReinicioDatosSectionProps> = ({
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
+                flexWrap: 'wrap',
+                gap: '0.65rem',
                 padding: '0.75rem 1rem',
                 borderRadius: '8px',
                 background: opciones.cotizaciones ? 'rgba(212, 146, 74, 0.08)' : 'var(--surface-2)',
@@ -449,7 +455,7 @@ export const ReinicioDatosSection: React.FC<ReinicioDatosSectionProps> = ({
                 transition: 'all 0.2s ease',
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', minWidth: 0, flex: '1 1 min(100%, 200px)' }}>
                 <div
                   style={{
                     width: '18px',
@@ -486,6 +492,8 @@ export const ReinicioDatosSection: React.FC<ReinicioDatosSectionProps> = ({
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
+                flexWrap: 'wrap',
+                gap: '0.65rem',
                 padding: '0.75rem 1rem',
                 borderRadius: '8px',
                 background: opciones.clientes ? 'rgba(212, 146, 74, 0.08)' : 'var(--surface-2)',
@@ -494,7 +502,7 @@ export const ReinicioDatosSection: React.FC<ReinicioDatosSectionProps> = ({
                 transition: 'all 0.2s ease',
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', minWidth: 0, flex: '1 1 min(100%, 200px)' }}>
                 <div
                   style={{
                     width: '18px',
@@ -531,6 +539,8 @@ export const ReinicioDatosSection: React.FC<ReinicioDatosSectionProps> = ({
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
+                flexWrap: 'wrap',
+                gap: '0.65rem',
                 padding: '0.75rem 1rem',
                 borderRadius: '8px',
                 background: opciones.comunicaciones ? 'rgba(212, 146, 74, 0.08)' : 'var(--surface-2)',
@@ -539,7 +549,7 @@ export const ReinicioDatosSection: React.FC<ReinicioDatosSectionProps> = ({
                 transition: 'all 0.2s ease',
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', minWidth: 0, flex: '1 1 min(100%, 200px)' }}>
                 <div
                   style={{
                     width: '18px',
@@ -576,6 +586,8 @@ export const ReinicioDatosSection: React.FC<ReinicioDatosSectionProps> = ({
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
+                flexWrap: 'wrap',
+                gap: '0.65rem',
                 padding: '0.75rem 1rem',
                 borderRadius: '8px',
                 background: opciones.reiniciarConsecutivos ? 'rgba(26, 107, 94, 0.08)' : 'var(--surface-2)',
@@ -584,7 +596,7 @@ export const ReinicioDatosSection: React.FC<ReinicioDatosSectionProps> = ({
                 transition: 'all 0.2s ease',
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', minWidth: 0, flex: '1 1 min(100%, 200px)' }}>
                 <div
                   style={{
                     width: '18px',
@@ -769,8 +781,8 @@ export const ReinicioDatosSection: React.FC<ReinicioDatosSectionProps> = ({
               }}
             >
               {/* Encabezado del Modal */}
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '1.25rem' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '0.65rem', marginBottom: '1.25rem' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', minWidth: 0, flex: '1 1 min(100%, 200px)' }}>
                   <div
                     style={{
                       width: '42px',

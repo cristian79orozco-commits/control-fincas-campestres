@@ -36,7 +36,7 @@ export const DashboardBrokerComisiones: React.FC<DashboardBrokerComisionesProps>
       <div
         style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 210px), 1fr))',
           gap: '0.85rem',
         }}
       >
@@ -261,7 +261,7 @@ export const DashboardBrokerComisiones: React.FC<DashboardBrokerComisionesProps>
                       }}
                     >
                       {/* Información de la finca, propietario y huésped */}
-                      <div style={{ flex: '1 1 240px', minWidth: 0 }}>
+                      <div style={{ flex: '1 1 min(100%, 240px)', minWidth: 0 }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', flexWrap: 'wrap' }}>
                           <span style={{ fontWeight: 800, fontSize: '0.88rem', color: 'var(--text)' }}>
                             {alerta.fincaNombre}
@@ -309,8 +309,8 @@ export const DashboardBrokerComisiones: React.FC<DashboardBrokerComisionesProps>
                       </div>
 
                       {/* Monto de la comisión & Botones de Acción */}
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', flexWrap: 'wrap' }}>
-                        <div style={{ textAlign: 'right', minWidth: '105px' }}>
+                      <div className="admin-row-actions" style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', flexWrap: 'wrap' }}>
+                        <div style={{ textAlign: 'left', minWidth: '105px' }}>
                           <div className="font-dashboard tabular-nums" style={{ fontSize: '1.15rem', fontWeight: 800, color: '#16a34a' }}>
                             {alerta.montoComisionFormateado}
                           </div>

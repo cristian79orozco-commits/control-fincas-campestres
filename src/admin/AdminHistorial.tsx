@@ -88,7 +88,7 @@ export const AdminHistorial: React.FC<AdminHistorialProps> = (props) => {
           }}
         >
           <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', flexWrap: 'wrap' }}>
               <span style={{ fontSize: '1.25rem', fontWeight: 800, letterSpacing: '-0.02em', color: 'var(--text)' }}>
                 Archivo Histórico & Auditoría
               </span>
@@ -165,7 +165,7 @@ export const AdminHistorial: React.FC<AdminHistorialProps> = (props) => {
           transition={{ duration: 0.35, staggerChildren: 0.05 }}
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))',
             gap: '1.1rem',
           }}
         >
@@ -374,7 +374,7 @@ export const AdminHistorial: React.FC<AdminHistorialProps> = (props) => {
 
         {/* ===== 4. FILTROS DE AUDITORÍA HISTÓRICA ===== */}
         <div className="panel dashboard-glass-panel" style={{ padding: '1.25rem' }}>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem', borderBottom: '1px solid var(--border)', paddingBottom: '0.65rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '1rem', borderBottom: '1px solid var(--border)', paddingBottom: '0.65rem' }}>
             <div style={{ fontWeight: 700, fontSize: '0.92rem', display: 'flex', alignItems: 'center', gap: '0.45rem', color: 'var(--text)' }}>
               <Filter size={16} style={{ color: 'var(--primary)' }} />
               Filtros Avanzados de Búsqueda y Auditoría
@@ -393,7 +393,7 @@ export const AdminHistorial: React.FC<AdminHistorialProps> = (props) => {
             )}
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: '0.85rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 160px), 1fr))', gap: '0.85rem' }}>
             {/* Buscador */}
             <div className="field">
               <label style={{ fontSize: '0.72rem', fontWeight: 600 }}>Búsqueda libre</label>
@@ -517,6 +517,8 @@ export const AdminHistorial: React.FC<AdminHistorialProps> = (props) => {
               display: 'flex',
               justifyContent: 'space-between',
               alignItems: 'center',
+              flexWrap: 'wrap',
+              gap: '0.4rem',
               background: 'var(--surface-2)',
             }}
           >
@@ -599,7 +601,7 @@ export const AdminHistorial: React.FC<AdminHistorialProps> = (props) => {
                     </div>
 
                     {/* Balance Económico */}
-                    <div style={{ flex: '1 1 180px', minWidth: '160px', fontSize: '0.82rem' }}>
+                    <div style={{ flex: '1 1 min(100%, 160px)', minWidth: 'min(100%, 160px)', fontSize: '0.82rem' }}>
                       <div>Total: <strong className="font-dashboard tabular-nums">{formatCOP(r.valor_total || 0)}</strong></div>
                       <div>Pagado: <strong className="font-dashboard tabular-nums" style={{ color: '#16a34a' }}>{formatCOP(totalPagado)}</strong></div>
                       <div style={{ color: saldo > 0 ? '#dc2626' : '#16a34a' }}>
@@ -608,7 +610,7 @@ export const AdminHistorial: React.FC<AdminHistorialProps> = (props) => {
                     </div>
 
                     {/* Auditoría de Cierre Inmutable */}
-                    <div style={{ flex: '1 1 180px', minWidth: '160px', fontSize: '0.76rem', color: 'var(--text-muted)' }}>
+                    <div style={{ flex: '1 1 min(100%, 160px)', minWidth: 'min(100%, 160px)', fontSize: '0.76rem', color: 'var(--text-muted)' }}>
                       {r.fecha_cierre ? (
                         <>
                           <div>Cierre: <strong>{formatFecha(r.fecha_cierre)}</strong></div>

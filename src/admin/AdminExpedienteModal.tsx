@@ -155,7 +155,7 @@ export const AdminExpedienteModal: React.FC<AdminExpedienteModalProps> = ({
             </div>
           </div>
 
-          <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+          <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
             <button
               className="btn btn-primary btn-sm"
               onClick={() => ejecutarDescarga('expediente', () => generarExpedienteCompleto(reserva, cierre, configuracion))}
@@ -250,7 +250,7 @@ export const AdminExpedienteModal: React.FC<AdminExpedienteModalProps> = ({
                 <div style={{ fontWeight: 600, fontSize: '0.86rem', display: 'flex', alignItems: 'center', gap: '0.45rem', marginBottom: '0.6rem', color: 'var(--primary)' }}>
                   <Calendar size={15} /> Detalle de la Estancia y Alojamiento
                 </div>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: '0.6rem', fontSize: '0.8rem' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 140px), 1fr))', gap: '0.6rem', fontSize: '0.8rem' }}>
                   <div><span className="text-muted">Llegada:</span> <br /><strong>{formatFecha(reserva.fecha_inicio)}</strong></div>
                   <div><span className="text-muted">Salida:</span> <br /><strong>{formatFecha(reserva.fecha_fin)}</strong></div>
                   <div><span className="text-muted">Duración:</span> <br /><strong>{nochesCalc} noche(s)</strong></div>
@@ -299,7 +299,7 @@ export const AdminExpedienteModal: React.FC<AdminExpedienteModalProps> = ({
           {/* ===== TAB 2: HISTORIAL DE PAGOS ===== */}
           {tabActiva === 'pagos' && (
             <div style={{ display: 'grid', gap: '0.85rem' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.35rem' }}>
                 <div style={{ fontWeight: 600, fontSize: '0.88rem' }}>Movimientos financieros y comprobantes</div>
                 <div className="text-xs text-muted">Total: {pagos.length} movimiento(s)</div>
               </div>
@@ -312,8 +312,8 @@ export const AdminExpedienteModal: React.FC<AdminExpedienteModalProps> = ({
                 <div className="avail-table">
                   {pagos.map((p, idx) => (
                     <div key={p.id || idx} className="avail-row" style={{ flexWrap: 'wrap', gap: '0.6rem' }}>
-                      <div style={{ flex: 1, minWidth: '160px' }}>
-                        <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+                      <div style={{ flex: 1, minWidth: 'min(100%, 160px)' }}>
+                        <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
                           <span className="status-badge" style={{ fontSize: '0.68rem', textTransform: 'uppercase' }}>{p.tipo}</span>
                           <span style={{ fontWeight: 600, fontSize: '0.85rem', color: p.tipo === 'devolucion' ? 'var(--danger)' : 'var(--success)' }}>
                             {p.tipo === 'devolucion' ? '-' : '+'}{formatCOP(p.valor)}
@@ -343,6 +343,8 @@ export const AdminExpedienteModal: React.FC<AdminExpedienteModalProps> = ({
                 style={{
                   display: 'flex',
                   justifyContent: 'space-between',
+                  flexWrap: 'wrap',
+                  gap: '0.35rem',
                   padding: '0.75rem 1rem',
                   background: 'var(--surface-alt, #fafafa)',
                   border: '1px solid var(--border)',
@@ -506,7 +508,7 @@ export const AdminExpedienteModal: React.FC<AdminExpedienteModalProps> = ({
                   <Award size={16} /> Acta de Cierre Operativo
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '0.75rem', fontSize: '0.8rem' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 180px), 1fr))', gap: '0.75rem', fontSize: '0.8rem' }}>
                   <div>
                     <span className="text-muted">Fecha y hora de Cierre:</span>
                     <br />

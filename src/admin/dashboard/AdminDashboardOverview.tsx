@@ -95,7 +95,7 @@ export const AdminDashboardOverview: React.FC<AdminDashboardOverviewProps> = (pr
         }}
       >
         <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', flexWrap: 'wrap' }}>
             <span style={{ fontSize: '1.22rem', fontWeight: 800, letterSpacing: '-0.02em', color: 'var(--text)' }}>
               Consola del Administrador
             </span>
@@ -117,7 +117,7 @@ export const AdminDashboardOverview: React.FC<AdminDashboardOverviewProps> = (pr
         </div>
 
         {/* Botón Maestro Unificado de Alertas PC + Filtros */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', flexWrap: 'wrap' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', flexWrap: 'wrap', width: '100%', maxWidth: '100%' }}>
           {/* BOTÓN MAESTRO UNIFICADO DE ALERTAS & SONIDO NATIVO EN PC */}
           <motion.button
             type="button"
@@ -206,7 +206,8 @@ export const AdminDashboardOverview: React.FC<AdminDashboardOverviewProps> = (pr
                     color: isActive ? 'var(--primary)' : 'var(--text-muted)',
                     fontWeight: isActive ? 700 : 500,
                     fontSize: '0.76rem',
-                    padding: '0.35rem 0.6rem',
+                    padding: '0.35rem 0.65rem',
+                    minHeight: '38px',
                     border: 'none',
                     borderRadius: '6px',
                     cursor: 'pointer',
@@ -223,17 +224,18 @@ export const AdminDashboardOverview: React.FC<AdminDashboardOverviewProps> = (pr
           <select
             value={fincaId}
             onChange={(e) => handleCambiarFinca(e.target.value)}
+            className="text-base md:text-sm"
             style={{
               padding: '0.45rem 0.75rem',
               borderRadius: '8px',
               border: '1px solid var(--border)',
               background: 'var(--surface)',
               color: 'var(--text)',
-              fontSize: '0.8rem',
               fontWeight: 500,
               cursor: 'pointer',
               outline: 'none',
               maxWidth: '100%',
+              flex: '1 1 min(100%, 200px)',
               minHeight: '44px',
             }}
           >
@@ -288,7 +290,7 @@ export const AdminDashboardOverview: React.FC<AdminDashboardOverviewProps> = (pr
         transition={{ duration: 0.35 }}
         style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(215px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 215px), 1fr))',
           gap: '1rem',
         }}
       >
@@ -481,7 +483,7 @@ export const AdminDashboardOverview: React.FC<AdminDashboardOverviewProps> = (pr
           </motion.button>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(215px, 1fr))', gap: '0.85rem' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 215px), 1fr))', gap: '0.85rem' }}>
           <div style={{ background: 'var(--surface-2)', padding: '0.9rem', borderRadius: '10px', border: '1px solid var(--border)' }}>
             <div className="text-xs text-muted">Menús Cobrados & Recaudados</div>
             <div className="font-dashboard tabular-nums" style={{ fontSize: '1.25rem', fontWeight: 800, color: '#16a34a', marginTop: '0.25rem' }}>

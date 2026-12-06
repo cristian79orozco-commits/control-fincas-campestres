@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Chart as ChartJS,
   registerables,
@@ -37,6 +37,18 @@ export const HistorialCharts: React.FC<HistorialChartsProps> = ({
   tabActiva,
   onCambiarTab,
 }) => {
+  const [isCompactViewport, setIsCompactViewport] = useState(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(max-width: 639px)').matches : false
+  );
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const mq = window.matchMedia('(max-width: 639px)');
+    const onChange = (e: MediaQueryListEvent) => setIsCompactViewport(e.matches);
+    setIsCompactViewport(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
   // 1. Gráfico de Evolución Temporal (Ingresos + Operaciones)
   const dataEvolucion = {
     labels: serieTiempo?.labels || [],
@@ -185,7 +197,7 @@ export const HistorialCharts: React.FC<HistorialChartsProps> = ({
     maintainAspectRatio: false,
     plugins: {
       legend: {
-        position: 'right',
+        position: isCompactViewport ? ('bottom' as const) : ('right' as const),
         labels: {
           boxWidth: 12,
           padding: 12,
@@ -301,7 +313,7 @@ export const HistorialCharts: React.FC<HistorialChartsProps> = ({
             transition={{ duration: 0.2 }}
             style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '1.25rem', alignItems: 'center' }}
           >
-            <div style={{ height: '250px' }}>
+            <div style={{ height: isCompactViewport ? '270px' : '250px' }}>
               <Doughnut data={dataEstados} options={optionsEstados} />
             </div>
 

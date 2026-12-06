@@ -116,10 +116,10 @@ export const WhatsAppModal: React.FC<WhatsAppModalProps> = ({
         </div>
 
         {/* Cuerpo con scroll */}
-        <div style={{ padding: '1.25rem', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+        <div style={{ padding: '1.25rem', overflowY: 'auto', flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', gap: '1rem' }}>
           {/* Fila destinatario y teléfono */}
           <div style={{ background: 'var(--surface-alt, #f7f9f8)', padding: '0.85rem', borderRadius: 'var(--rad-sm)', border: '1px solid var(--border)' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem', flexWrap: 'wrap', gap: '0.35rem' }}>
               <span style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-muted)' }}>Destinatario:</span>
               <strong style={{ fontSize: '0.85rem' }}>{destinatarioNombre || 'Cliente sin nombre'}</strong>
             </div>
@@ -157,7 +157,7 @@ export const WhatsAppModal: React.FC<WhatsAppModalProps> = ({
                 flexWrap: 'wrap',
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
                 <FileDown size={18} style={{ color: 'var(--primary)' }} />
                 <div>
                   <strong style={{ color: 'var(--primary)', display: 'block' }}>{nombreDocumento}</strong>
@@ -167,7 +167,7 @@ export const WhatsAppModal: React.FC<WhatsAppModalProps> = ({
                 </div>
               </div>
 
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
                 <button
                   type="button"
                   className="btn btn-sm"
@@ -192,7 +192,7 @@ export const WhatsAppModal: React.FC<WhatsAppModalProps> = ({
 
           {/* Editor / Vista previa del mensaje */}
           <div className="field" style={{ margin: 0 }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.35rem' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.35rem', flexWrap: 'wrap', gap: '0.35rem' }}>
               <label style={{ fontSize: '0.78rem', display: 'flex', alignItems: 'center', gap: '0.3rem', margin: 0 }}>
                 <Edit2 size={12} /> Mensaje a enviar por WhatsApp:
               </label>
@@ -245,7 +245,7 @@ export const WhatsAppModal: React.FC<WhatsAppModalProps> = ({
               <span style={{ fontWeight: 600 }}>Modo de apertura:</span>
             </div>
 
-            <div style={{ display: 'flex', gap: '0.35rem', alignItems: 'center' }}>
+            <div style={{ display: 'flex', gap: '0.35rem', alignItems: 'center', flexWrap: 'wrap' }}>
               <button
                 type="button"
                 className={`btn btn-sm ${metodo === 'desktop' ? 'btn-primary' : ''}`}
@@ -318,7 +318,7 @@ export const WhatsAppModal: React.FC<WhatsAppModalProps> = ({
             Cancelar
           </button>
 
-          <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+          <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', flexWrap: 'wrap', justifyContent: 'flex-end' }}>
             {metodo === 'desktop' && (
               <button
                 type="button"

@@ -229,6 +229,7 @@ export const AdminComunicaciones: React.FC<AdminComunicacionesProps> = (props) =
                             display: 'flex',
                             alignItems: 'center',
                             justifyContent: 'space-between',
+                            flexWrap: 'wrap',
                             gap: '0.5rem',
                             fontSize: '0.8rem',
                             transition: 'background 0.15s ease',
@@ -236,7 +237,7 @@ export const AdminComunicaciones: React.FC<AdminComunicacionesProps> = (props) =
                           onMouseEnter={e => (e.currentTarget.style.background = 'color-mix(in srgb, var(--primary) 10%, transparent)')}
                           onMouseLeave={e => (e.currentTarget.style.background = 'transparent')}
                         >
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap', minWidth: 0 }}>
                             <span
                               style={{
                                 fontFamily: 'monospace',
@@ -345,7 +346,7 @@ export const AdminComunicaciones: React.FC<AdminComunicacionesProps> = (props) =
                     position: 'relative',
                   }}
                 >
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.4rem' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', color: '#15803d', fontWeight: 700, fontSize: '0.82rem' }}>
                       <Home size={16} />
                       <span>1. ALOJAMIENTO (PROPIETARIO DE LA FINCA)</span>
@@ -451,7 +452,7 @@ export const AdminComunicaciones: React.FC<AdminComunicacionesProps> = (props) =
                       gap: '0.5rem',
                     }}
                   >
-                    <div style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                    <div style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', minWidth: 0, flex: 1 }}>
                       <span className="text-muted">Cuenta Dueño: </span>
                       <strong>{(fincaActual as any)?.banco_cuenta ? `${(fincaActual as any)?.banco_nombre || 'Bancolombia'} (${(fincaActual as any)?.banco_cuenta})` : 'Sin cuenta registrada'}</strong>
                     </div>
@@ -481,7 +482,7 @@ export const AdminComunicaciones: React.FC<AdminComunicacionesProps> = (props) =
                     position: 'relative',
                   }}
                 >
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.4rem' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', color: '#c2410c', fontWeight: 700, fontSize: '0.82rem' }}>
                       <Utensils size={16} />
                       <span>2. MENÚS / ALIMENTACIÓN (PARAÍSO TERRENAL)</span>
@@ -559,7 +560,7 @@ export const AdminComunicaciones: React.FC<AdminComunicacionesProps> = (props) =
                       gap: '0.5rem',
                     }}
                   >
-                    <div style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                    <div style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', minWidth: 0, flex: 1 }}>
                       <span className="text-muted">Cuenta Paraíso: </span>
                       <strong>{configuracion?.banco_cuenta ? `${configuracion.banco_nombre || 'Bancolombia'} (${configuracion.banco_cuenta})` : 'Por definir'}</strong>
                     </div>
@@ -649,7 +650,7 @@ export const AdminComunicaciones: React.FC<AdminComunicacionesProps> = (props) =
                       transition: 'border 0.2s ease, box-shadow 0.2s ease',
                     }}
                   >
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.4rem' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', fontWeight: 700, fontSize: '0.82rem', color: esActivo ? 'var(--primary)' : 'var(--text)' }}>
                         {tarjeta.icono}
                         <span>{tarjeta.titulo}</span>
@@ -768,7 +769,7 @@ export const AdminComunicaciones: React.FC<AdminComunicacionesProps> = (props) =
 
               {/* Editor del mensaje editable con inserción de tokens */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.4rem' }}>
                   <label style={{ fontSize: '0.8rem', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
                     <Edit3 size={13} style={{ color: 'var(--primary)' }} />
                     <span>Contenido del mensaje (editable):</span>
@@ -990,7 +991,7 @@ export const AdminComunicaciones: React.FC<AdminComunicacionesProps> = (props) =
                     </div>
                   )}
 
-                  <div style={{ display: 'flex', gap: '0.45rem', alignItems: 'stretch' }}>
+                  <div style={{ display: 'flex', gap: '0.45rem', alignItems: 'stretch', flexWrap: 'wrap' }}>
                     <button
                       type="button"
                       onClick={() => handleEnviarWhatsApp()}
@@ -1181,7 +1182,7 @@ export const AdminComunicaciones: React.FC<AdminComunicacionesProps> = (props) =
           PESTAÑA 5: CONFIGURACIÓN CORPORATIVA
           ===================================================================== */}
       {tabActiva === 'config' && (
-        <div style={{ maxWidth: '560px', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+        <div style={{ width: '100%', maxWidth: '560px', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
           <div className="wa-config-row">
             <div className="field" style={{ flex: 1 }}>
               <label>Número WhatsApp Corporativo (Predeterminado)</label>

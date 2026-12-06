@@ -97,7 +97,7 @@ export const PdfSignatureMapper: React.FC<PdfSignatureMapperProps> = ({
               'items-center text-center'
             }`}
           >
-            <div style={{ transform: `scale(${escala})`, transformOrigin: posicion === 'izquierda' ? 'left bottom' : posicion === 'derecha' ? 'right bottom' : 'center bottom' }}>
+            <div style={{ maxWidth: '100%', transform: `scale(${escala})`, transformOrigin: posicion === 'izquierda' ? 'left bottom' : posicion === 'derecha' ? 'right bottom' : 'center bottom' }}>
               <img
                 src={firmaUrl}
                 alt="Firma Manuscrita Transparente"
@@ -113,7 +113,7 @@ export const PdfSignatureMapper: React.FC<PdfSignatureMapperProps> = ({
             {mostrarLinea && (
               <div
                 style={{
-                  width: `${Math.max(160, anchoMm * 3.5 * escala)}px`,
+                  width: `min(100%, ${Math.max(160, anchoMm * 3.5 * escala)}px)`,
                   borderBottom: '1.5px solid #1e1b13',
                   marginTop: '4px',
                   marginBottom: '3px'
@@ -200,7 +200,7 @@ export const PdfSignatureMapper: React.FC<PdfSignatureMapperProps> = ({
           <label className="text-xs font-semibold text-[var(--text)] mb-1 block">
             Alineación Horizontal de la Firma:
           </label>
-          <div className="grid grid-cols-3 gap-1.5 p-1 bg-[var(--surface-2)] rounded-lg border border-[var(--border)]">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-1.5 p-1 bg-[var(--surface-2)] rounded-lg border border-[var(--border)]">
             <button
               type="button"
               onClick={() => onChangePlantilla('firma_posicion', 'izquierda')}

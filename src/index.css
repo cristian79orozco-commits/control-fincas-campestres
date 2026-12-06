@@ -2537,6 +2537,10 @@ ul, ol {
 
 @media(max-width: 899px) {
   .desktop-only { display: none !important; }
+  /* Retirar barra flotante rápida del Hero en dispositivos móviles para liberar espacio vertical */
+  .hero-quick-dock {
+    display: none !important;
+  }
   .main-content {
     padding: 0 0.85rem;
     gap: 1rem;
@@ -2602,7 +2606,7 @@ ul, ol {
   }
   .hero-card--style-inmersiva {
     min-height: auto;
-    padding: 1.65rem 1rem 2.75rem;
+    padding: 1.65rem 1rem 1.75rem;
   }
   .hero-card--style-inmersiva .hero-media-fade {
     background: linear-gradient(
@@ -4475,6 +4479,24 @@ textarea:focus {
 }
 
 /* ==========================================================================
+   CONFIGURACIÓN WHATSAPP ROW
+   ========================================================================== */
+.wa-config-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.wa-config-row .field {
+  flex: 1 1 min(100%, 240px);
+  min-width: 0;
+}
+
+/* ==========================================================================
    RESTRUCTURA RESPONSIVE MÓVIL — PANEL DE ADMINISTRACIÓN (FINCAS UI/UX PRO)
    100% Aislado en breakpoints móviles (<= 860px / 640px / 480px).
    Preserva intacta la visualización en PC (> 860px).
@@ -4516,19 +4538,54 @@ textarea:focus {
   }
 
   /* 2. Topbar del Panel de Administración en móvil */
+  .admin-dashboard-topbar {
+    position: relative !important;
+    top: 0 !important;
+    padding: 0.65rem 0.75rem !important;
+    margin-bottom: 0.65rem !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+  }
+
   .admin-topbar {
     flex-direction: column !important;
     align-items: stretch !important;
-    gap: 0.65rem !important;
-    margin-bottom: 0.85rem !important;
+    gap: 0.6rem !important;
+    margin-bottom: 0 !important;
   }
 
   .admin-topbar-actions {
     display: flex !important;
     flex-wrap: wrap !important;
-    justify-content: space-between !important;
-    gap: 0.45rem !important;
+    justify-content: flex-start !important;
+    gap: 0.4rem !important;
     width: 100% !important;
+  }
+
+  /* Permitir wrap de botones y badges largos en móvil para evitar desbordamiento horizontal */
+  .admin-shell .btn,
+  .admin-shell .btn-sm,
+  .modal-box .btn,
+  .modal-box .btn-sm,
+  .admin-modal-box .btn,
+  .admin-modal-box .btn-sm {
+    white-space: normal !important;
+    text-align: center;
+    max-width: 100%;
+    height: auto;
+    line-height: 1.25;
+  }
+
+  .admin-shell .status-badge,
+  .modal-box .status-badge {
+    max-width: 100%;
+    flex-wrap: wrap;
+    white-space: normal;
+    text-align: left;
+    word-break: break-word;
+    line-height: 1.3;
   }
 
   /* 3. Cinta horizontal táctil de los 11 módulos del Administrador (Solo Móvil) */
@@ -4881,6 +4938,44 @@ textarea:focus {
     min-height: 64px !important;
     padding: 0.2rem !important;
     overflow: hidden !important;
+  }
+
+  .cal-today-badge {
+    font-size: 0.52rem !important;
+    padding: 0.06rem 0.22rem !important;
+    gap: 0.1rem !important;
+  }
+
+  .cal-today-badge svg {
+    display: none !important;
+  }
+
+  .cal-past-label {
+    display: none !important;
+  }
+
+  .cal-day-num {
+    font-size: 0.78rem !important;
+  }
+
+  .toast-container {
+    left: 0.75rem !important;
+    right: 0.75rem !important;
+    top: 0.75rem !important;
+    max-width: calc(100vw - 1.5rem) !important;
+  }
+
+  .toast-pro {
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .login-box {
+    margin: 1rem auto !important;
+    padding: 1.25rem !important;
+    width: calc(100% - 1rem) !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
   }
 
   .admin-day-num {

@@ -427,7 +427,7 @@ export const AdminMenus: React.FC<AdminMenusProps> = ({
       </div>
 
       {/* ===== MÉTRICAS RÁPIDAS ===== */}
-      <div className="admin-stats-row" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))' }}>
+      <div className="admin-stats-row" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 140px), 1fr))' }}>
         <div className="stat-card">
           <div className="stat-val">{menus.length}</div>
           <div className="stat-lbl">Total menús</div>
@@ -472,7 +472,7 @@ export const AdminMenus: React.FC<AdminMenusProps> = ({
             </div>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
             <span className={`status-badge ${reglaActiva ? 's-avail' : 's-busy'}`} style={{ fontSize: '0.72rem' }}>
               {reglaActiva ? 'Regla activa' : 'Desactivada'}
             </span>
@@ -497,7 +497,7 @@ export const AdminMenus: React.FC<AdminMenusProps> = ({
               animation: 'fadeIn 0.15s ease',
             }}
           >
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '0.75rem' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))', gap: '0.75rem' }}>
               {/* Activar/Desactivar */}
               <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer', fontSize: '0.8rem', userSelect: 'none' }}>
                 <input
@@ -625,7 +625,7 @@ export const AdminMenus: React.FC<AdminMenusProps> = ({
             </div>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
             <span className={`status-badge ${bancoCuenta ? 's-avail' : 's-busy'}`} style={{ fontSize: '0.72rem' }}>
               {bancoCuenta ? `${bancoNombre} (${bancoCuenta})` : 'Sin cuenta registrada'}
             </span>
@@ -878,7 +878,7 @@ export const AdminMenus: React.FC<AdminMenusProps> = ({
       {/* ===== BARRA DE BÚSQUEDA Y CATEGORÍAS ===== */}
       <div style={{ display: 'grid', gap: '0.75rem' }}>
         <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
-          <div style={{ position: 'relative', flex: 1, minWidth: '220px' }}>
+          <div style={{ position: 'relative', flex: 1, minWidth: 'min(100%, 220px)' }}>
             <Search size={14} style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }} />
             <input
               type="text"
@@ -1220,7 +1220,7 @@ export const AdminMenus: React.FC<AdminMenusProps> = ({
                 </label>
 
                 {/* Botones para subir imagen o url */}
-                <div style={{ display: 'flex', gap: '0.5rem', marginTop: '0.25rem' }}>
+                <div style={{ display: 'flex', gap: '0.5rem', marginTop: '0.25rem', flexWrap: 'wrap' }}>
                   <label className="btn btn-sm" style={{ cursor: subiendoImg ? 'not-allowed' : 'pointer' }}>
                     <Upload size={13} /> {subiendoImg ? 'Subiendo…' : 'Subir archivo'}
                     <input
@@ -1318,7 +1318,7 @@ export const AdminMenus: React.FC<AdminMenusProps> = ({
               </div>
 
               {/* Botones de acción */}
-              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.5rem', marginTop: '0.5rem' }}>
+              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.5rem', marginTop: '0.5rem', flexWrap: 'wrap' }}>
                 <button type="button" className="btn btn-sm" onClick={cerrarModal}>
                   Cancelar
                 </button>
@@ -1346,7 +1346,7 @@ export const AdminMenus: React.FC<AdminMenusProps> = ({
             <div style={{ padding: '1.25rem', display: 'grid', gap: '0.85rem' }}>
               <div style={{ background: 'var(--surface-sunken)', padding: '0.75rem 1rem', borderRadius: 'var(--rad-xs)' }}>
                 <div style={{ fontWeight: 700, fontSize: '0.92rem' }}>{menuParaPdf.nombre}</div>
-                <div className="text-xs text-muted" style={{ display: 'flex', gap: '0.5rem', marginTop: '0.2rem' }}>
+                <div className="text-xs text-muted" style={{ display: 'flex', gap: '0.5rem', marginTop: '0.2rem', flexWrap: 'wrap' }}>
                   <span>Categoría: <strong>{menuParaPdf.categoria}</strong></span>
                   <span>•</span>
                   <span>Tarifa: <strong>{formatCOP(menuParaPdf.precio_pp)} /pp</strong></span>
@@ -1446,7 +1446,7 @@ export const AdminMenus: React.FC<AdminMenusProps> = ({
               </div>
 
               {/* Botón descarga */}
-              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.5rem', marginTop: '0.5rem' }}>
+              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.5rem', marginTop: '0.5rem', flexWrap: 'wrap' }}>
                 <button className="btn btn-sm" onClick={() => setModalPdfAbierto(false)}>
                   Cancelar
                 </button>

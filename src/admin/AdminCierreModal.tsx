@@ -149,7 +149,7 @@ export const AdminCierreModal: React.FC<AdminCierreModalProps> = ({
             <div className="text-muted">
               Estancia: {formatFecha(reserva.fecha_inicio)} → {formatFecha(reserva.fecha_fin)}
             </div>
-            <div style={{ display: 'flex', gap: '1rem', marginTop: '0.2rem', paddingTop: '0.4rem', borderTop: '1px solid var(--border)' }}>
+            <div style={{ display: 'flex', gap: '0.5rem 1rem', flexWrap: 'wrap', marginTop: '0.2rem', paddingTop: '0.4rem', borderTop: '1px solid var(--border)' }}>
               <span>Total contratado: <strong>{formatCOP(reserva.valor_total)}</strong></span>
               <span style={{ color: saldo > 0 ? 'var(--danger)' : 'var(--success)' }}>
                 Saldo actual: <strong>{formatCOP(saldo)}</strong>
@@ -185,7 +185,7 @@ export const AdminCierreModal: React.FC<AdminCierreModalProps> = ({
                 Registrar pago total de liquidación ahora ({formatCOP(saldo)})
               </label>
               {liquidarSaldo && (
-                <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center', marginTop: '0.25rem' }}>
+                <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center', marginTop: '0.25rem', flexWrap: 'wrap' }}>
                   <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Tipo de pago:</span>
                   <select
                     value={tipoPagoLiquidacion}
@@ -340,7 +340,7 @@ export const AdminCierreModal: React.FC<AdminCierreModalProps> = ({
               <ShieldCheck size={14} style={{ color: 'var(--primary)' }} />
               Snapshot inmutable blindado en Supabase
             </div>
-            <div style={{ display: 'flex', gap: '0.5rem' }}>
+            <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
               <button type="button" className="btn" onClick={onClose} disabled={guardando}>
                 Cancelar
               </button>

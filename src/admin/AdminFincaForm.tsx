@@ -195,7 +195,7 @@ export const AdminFincaForm: React.FC<AdminFincaFormProps> = ({
             className="flex items-center justify-between gap-3 cursor-pointer select-none"
             title="Haz clic para desplegar o contraer el catálogo de fincas"
           >
-            <div className="flex items-center gap-3.5 min-w-0">
+            <div className="flex items-center gap-3.5 min-w-0 flex-1">
               {fotoPortadaActual ? (
                 <img
                   src={fotoPortadaActual}
@@ -208,9 +208,9 @@ export const AdminFincaForm: React.FC<AdminFincaFormProps> = ({
                 </div>
               )}
 
-              <div className="min-w-0">
+              <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <span className="font-bold text-sm text-[var(--text,#f0eae0)] truncate max-w-[280px] sm:max-w-md">
+                  <span className="font-bold text-sm text-[var(--text,#f0eae0)] truncate block max-w-full">
                     {isNew ? '✨ Creando Nueva Finca' : nombre || 'Finca sin nombre'}
                   </span>
 
@@ -237,7 +237,7 @@ export const AdminFincaForm: React.FC<AdminFincaFormProps> = ({
                   )}
                 </div>
 
-                <div className="text-xs text-[var(--text-muted,#a8a097)] flex items-center gap-2 mt-0.5">
+                <div className="text-xs text-[var(--text-muted,#a8a097)] flex flex-wrap items-center gap-x-2 gap-y-0.5 mt-0.5">
                   <span>{zona || 'Ubicación no especificada'}</span>
                   <span>•</span>
                   <span>
@@ -414,8 +414,8 @@ export const AdminFincaForm: React.FC<AdminFincaFormProps> = ({
             </div>
 
             {/* Switch elegante de estado Activa / Inactiva */}
-            <div className="md:col-span-2 flex items-center justify-between p-3.5 rounded-[var(--rad-xs,10px)] bg-[var(--surface-2,#201e19)] border border-[var(--border,#312e28)]">
-              <label className="flex items-center gap-3 cursor-pointer select-none">
+            <div className="md:col-span-2 flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-[var(--rad-xs,10px)] bg-[var(--surface-2,#201e19)] border border-[var(--border,#312e28)]">
+              <label className="flex items-center gap-3 cursor-pointer select-none min-w-0 flex-1">
                 <input
                   type="checkbox"
                   checked={activo}
@@ -433,7 +433,7 @@ export const AdminFincaForm: React.FC<AdminFincaFormProps> = ({
               </label>
 
               <span
-                className={`px-3 py-1 rounded-full text-xs font-bold ${
+                className={`px-3 py-1 rounded-full text-xs font-bold shrink-0 ${
                   activo
                     ? 'bg-[var(--success,#22c55e)]/10 text-[var(--success,#22c55e)] border border-[var(--success,#22c55e)]/20'
                     : 'bg-red-500/10 text-red-400 border border-red-500/20'
@@ -801,7 +801,7 @@ export const AdminFincaForm: React.FC<AdminFincaFormProps> = ({
 
             {/* Live Preview de WhatsApp */}
             <div className="rounded-[var(--rad-xs,10px)] bg-[var(--surface-2,#201e19)] border border-[var(--border,#312e28)] p-3.5 mt-2">
-              <div className="flex items-center justify-between mb-2">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                 <div className="flex items-center gap-1.5 text-xs font-bold text-[var(--text,#f0eae0)]">
                   <span>📲</span>
                   <span>Previsualización en mensaje oficial de WhatsApp:</span>
@@ -900,7 +900,7 @@ export const AdminFincaForm: React.FC<AdminFincaFormProps> = ({
           <div className="flex flex-col gap-5">
             {/* 1. SECCIÓN: COMODIDADES ACTIVAS EN TIEMPO REAL */}
             <div>
-              <div className="flex items-center justify-between mb-1">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
                 <div className="font-bold text-xs text-[var(--text,#f0eae0)] flex items-center gap-2">
                   <span>Comodidades activas en esta finca</span>
                   <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[var(--accent,#d4924a)]/20 text-[var(--accent,#d4924a)] border border-[var(--accent,#d4924a)]/30">
@@ -1072,7 +1072,7 @@ export const AdminFincaForm: React.FC<AdminFincaFormProps> = ({
 
               {/* Fila del input con selector de emoji y botón de agregar */}
               <div className="flex flex-col sm:flex-row gap-2 max-w-2xl">
-                <div className="flex gap-1.5 flex-1 items-center">
+                <div className="flex gap-1.5 flex-1 items-center min-w-0">
                   {/* Selector visual rápido del emoji actual */}
                   <button
                     type="button"
@@ -1095,7 +1095,7 @@ export const AdminFincaForm: React.FC<AdminFincaFormProps> = ({
                         handleAgregarAmenidadPersonalizada();
                       }
                     }}
-                    className="flex-1 min-h-[44px] px-3.5 rounded-[var(--rad-xs,8px)] bg-[var(--surface,#1a1814)] text-[var(--text,#f0eae0)] text-base md:text-xs border border-[var(--border,#312e28)] outline-none focus:border-[var(--accent,#d4924a)] focus:ring-1 focus:ring-[var(--accent,#d4924a)] shadow-inner transition-all"
+                    className="flex-1 min-w-0 min-h-[44px] px-3.5 rounded-[var(--rad-xs,8px)] bg-[var(--surface,#1a1814)] text-[var(--text,#f0eae0)] text-base md:text-xs border border-[var(--border,#312e28)] outline-none focus:border-[var(--accent,#d4924a)] focus:ring-1 focus:ring-[var(--accent,#d4924a)] shadow-inner transition-all"
                   />
                 </div>
 
@@ -1249,7 +1249,7 @@ export const AdminFincaForm: React.FC<AdminFincaFormProps> = ({
                 })}
               </div>
 
-              <div className="flex gap-2 max-w-sm">
+              <div className="flex gap-2 w-full max-w-sm min-w-0">
                 <input
                   type="text"
                   placeholder="Añadir otro plan…"
@@ -1261,7 +1261,7 @@ export const AdminFincaForm: React.FC<AdminFincaFormProps> = ({
                       handleAgregarPlanPersonalizado();
                     }
                   }}
-                  className="flex-1 min-h-[44px] px-3 py-1.5 rounded-[var(--rad-xs,6px)] bg-[var(--surface-2,#201e19)] text-[var(--text,#f0eae0)] text-base md:text-xs border border-[var(--border,#312e28)] outline-none"
+                  className="flex-1 min-w-0 min-h-[44px] px-3 py-1.5 rounded-[var(--rad-xs,6px)] bg-[var(--surface-2,#201e19)] text-[var(--text,#f0eae0)] text-base md:text-xs border border-[var(--border,#312e28)] outline-none"
                 />
                 <button
                   type="button"
@@ -1371,7 +1371,7 @@ export const AdminFincaForm: React.FC<AdminFincaFormProps> = ({
                             e.stopPropagation();
                             handleMarcarComoPrincipal(idx);
                           }}
-                          className="opacity-0 group-hover:opacity-100 absolute bottom-2 right-2 px-2 py-1 rounded bg-black/80 hover:bg-[var(--accent,#d4924a)] hover:text-[#141210] text-white text-[10px] font-bold transition-all shadow"
+                          className="opacity-100 sm:opacity-0 sm:group-hover:opacity-100 absolute bottom-2 right-2 px-2 py-1 rounded bg-black/80 hover:bg-[var(--accent,#d4924a)] hover:text-[#141210] text-white text-[10px] font-bold transition-all shadow"
                         >
                           Hacer portada
                         </button>

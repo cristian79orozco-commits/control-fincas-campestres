@@ -304,7 +304,7 @@ export const AdminReservas: React.FC<AdminReservasProps> = (props) => {
                 </div>
               </div>
 
-              <div style={{ display: 'flex', gap: '0.6rem', justifyContent: 'flex-end' }}>
+              <div style={{ display: 'flex', gap: '0.6rem', justifyContent: 'flex-end', flexWrap: 'wrap' }}>
                 <button type="button" className="btn" onClick={cerrar}>Cancelar</button>
                 <button type="submit" className="btn btn-primary" disabled={guardando}>
                   <Save size={14} /> {guardando ? 'Guardando…' : 'Guardar reserva'}
@@ -366,6 +366,8 @@ export const AdminReservas: React.FC<AdminReservasProps> = (props) => {
                   flexDirection: 'column',
                   gap: '0.9rem',
                   padding: '1.2rem',
+                  flex: 1,
+                  minHeight: 0,
                   overflowY: 'auto',
                   boxSizing: 'border-box',
                   width: '100%',
@@ -411,7 +413,7 @@ export const AdminReservas: React.FC<AdminReservasProps> = (props) => {
                     <label style={{ fontSize: '0.74rem', fontWeight: 700, color: 'var(--text-muted)', display: 'block', marginBottom: '0.4rem', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                       Concepto del abono a registrar:
                     </label>
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: '0.55rem', width: '100%', boxSizing: 'border-box' }}>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 155px), 1fr))', gap: '0.55rem', width: '100%', boxSizing: 'border-box' }}>
                       {/* Opción Alojamiento */}
                       <button
                         type="button"
@@ -746,7 +748,7 @@ export const AdminReservas: React.FC<AdminReservasProps> = (props) => {
                     padding: '0.95rem 1.15rem',
                   }}
                 >
-                  <div style={{ flex: '1 1 340px', minWidth: 0 }}>
+                  <div style={{ flex: '1 1 min(100%, 300px)', minWidth: 0 }}>
                     <div style={{ fontWeight: 600, display: 'flex', gap: '0.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
                       {fincaNombre}
                       {r.estado === 'activa' ? (
@@ -892,6 +894,7 @@ export const AdminReservas: React.FC<AdminReservasProps> = (props) => {
 
                   {/* BOTONERA AUTOMATIZADA SEGÚN ESTADO Y SALDO */}
                   <div
+                    className="admin-row-actions"
                     style={{
                       flex: '0 0 auto',
                       display: 'flex',
@@ -1087,7 +1090,7 @@ export const AdminReservas: React.FC<AdminReservasProps> = (props) => {
                       </div>
                     )}
 
-                    <div style={{ marginTop: '0.6rem', paddingTop: '0.5rem', borderTop: '1px solid var(--border)', display: 'flex', justifyContent: 'space-between' }}>
+                    <div style={{ marginTop: '0.6rem', paddingTop: '0.5rem', borderTop: '1px solid var(--border)', display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.35rem' }}>
                       <span className="text-muted">Saldo restante:</span>
                       <strong style={{ color: saldo > 0 ? 'var(--danger)' : 'var(--success)' }}>{formatCOP(saldo)}</strong>
                     </div>

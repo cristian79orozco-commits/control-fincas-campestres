@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Chart as ChartJS,
   registerables,
@@ -49,6 +49,18 @@ export const ComunicacionesCharts: React.FC<ComunicacionesChartsProps> = ({
 }) => {
   const { obtenerEstadisticasHistorial } = useComunicacionesStore();
   const stats = obtenerEstadisticasHistorial(comunicaciones);
+  const [isCompactViewport, setIsCompactViewport] = useState(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(max-width: 639px)').matches : false
+  );
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const mq = window.matchMedia('(max-width: 639px)');
+    const onChange = (e: MediaQueryListEvent) => setIsCompactViewport(e.matches);
+    setIsCompactViewport(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
 
   // 1. Datos para la Gráfica de Distribución de Tipos de Comunicaciones (Doughnut)
   const tiposLabels = [
@@ -112,7 +124,7 @@ export const ComunicacionesCharts: React.FC<ComunicacionesChartsProps> = ({
     maintainAspectRatio: false,
     plugins: {
       legend: {
-        position: 'right' as const,
+        position: isCompactViewport ? ('bottom' as const) : ('right' as const),
         labels: {
           color: 'var(--text)',
           boxWidth: 12,
@@ -204,7 +216,7 @@ export const ComunicacionesCharts: React.FC<ComunicacionesChartsProps> = ({
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
       {/* Tarjetas KPI Superiores con Diseño Nativo */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: '0.85rem' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 210px), 1fr))', gap: '0.85rem' }}>
         {[
           {
             label: 'Total Envíos WhatsApp',
@@ -284,7 +296,7 @@ export const ComunicacionesCharts: React.FC<ComunicacionesChartsProps> = ({
             boxShadow: '0 2px 10px rgba(0,0,0,0.02)',
           }}
         >
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.4rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontWeight: 700, fontSize: '0.86rem', color: 'var(--text)' }}>
               <PieIcon size={17} style={{ color: '#16a34a' }} />
               <span>Distribución de Mensajes por Etapa Comercial</span>
@@ -292,7 +304,7 @@ export const ComunicacionesCharts: React.FC<ComunicacionesChartsProps> = ({
             <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>Historial Total</span>
           </div>
 
-          <div style={{ height: '240px', position: 'relative' }}>
+          <div style={{ height: isCompactViewport ? '270px' : '240px', position: 'relative' }}>
             {stats.total > 0 ? (
               <Doughnut data={dataDistribucion} options={optionsDoughnut} />
             ) : (
@@ -316,7 +328,7 @@ export const ComunicacionesCharts: React.FC<ComunicacionesChartsProps> = ({
             boxShadow: '0 2px 10px rgba(0,0,0,0.02)',
           }}
         >
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.4rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontWeight: 700, fontSize: '0.86rem', color: 'var(--text)' }}>
               <TrendingUp size={17} style={{ color: '#ea580c' }} />
               <span>Radiografía del Doble Balance: #{expedienteConsecutivo}</span>
@@ -368,7 +380,7 @@ export const ComunicacionesCharts: React.FC<ComunicacionesChartsProps> = ({
           <div style={{ fontSize: '0.74rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
             Huéspedes con Mayor Interacción en WhatsApp
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '0.65rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 160px), 1fr))', gap: '0.65rem' }}>
             {stats.destinatariosFrecuentes.map((item, idx) => (
               <div
                 key={idx}

@@ -77,6 +77,8 @@ export const AdminSectionSkeleton: React.FC<AdminSectionSkeletonProps> = ({
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
+          flexWrap: 'wrap',
+          gap: '0.75rem',
           padding: '1rem 1.25rem',
           background: 'var(--surface)',
           border: '1px solid var(--border)',
@@ -189,7 +191,7 @@ export const AdminSectionSkeleton: React.FC<AdminSectionSkeletonProps> = ({
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(7, 1fr)',
+              gridTemplateColumns: 'repeat(7, minmax(0, 1fr))',
               gap: '6px',
             }}
           >
@@ -272,6 +274,7 @@ export const AdminSectionSkeleton: React.FC<AdminSectionSkeletonProps> = ({
             className="panel"
             style={{
               display: 'flex',
+              flexWrap: 'wrap',
               gap: '0.75rem',
               padding: '0.75rem 1rem',
               background: 'var(--surface)',
@@ -289,7 +292,7 @@ export const AdminSectionSkeleton: React.FC<AdminSectionSkeletonProps> = ({
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
               gap: '1rem',
             }}
           >
@@ -369,6 +372,7 @@ export const AdminSectionSkeleton: React.FC<AdminSectionSkeletonProps> = ({
             className="panel"
             style={{
               display: 'flex',
+              flexWrap: 'wrap',
               gap: '0.75rem',
               padding: '0.75rem 1rem',
               background: 'var(--surface)',
@@ -395,12 +399,12 @@ export const AdminSectionSkeleton: React.FC<AdminSectionSkeletonProps> = ({
             }}
           >
             <div className="admin-skel-pulse" style={{ width: '220px', height: '24px' }} />
-            <div className="admin-skel-pulse" style={{ width: '340px', height: '16px' }} />
+            <div className="admin-skel-pulse" style={{ width: '340px', maxWidth: '100%', height: '16px' }} />
 
             <div
               style={{
                 display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
                 gap: '1.25rem',
                 marginTop: '0.5rem',
               }}
@@ -444,7 +448,7 @@ export const AdminSectionSkeleton: React.FC<AdminSectionSkeletonProps> = ({
           }}
         >
           <div className="admin-skel-pulse" style={{ width: '240px', height: '28px' }} />
-          <div className="admin-skel-pulse" style={{ width: '380px', height: '16px' }} />
+          <div className="admin-skel-pulse" style={{ width: '380px', maxWidth: '100%', height: '16px' }} />
           <div
             style={{
               display: 'grid',

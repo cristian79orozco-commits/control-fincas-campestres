@@ -547,7 +547,7 @@ export const AdminConfiguracion: React.FC<AdminConfiguracionProps> = ({
               <Building2 size={24} />
             </div>
             <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
                 <h1 style={{ fontSize: '1.25rem', fontWeight: 700, margin: 0, color: 'var(--text)' }}>
                   Configuración Centralizada
                 </h1>
@@ -751,7 +751,7 @@ export const AdminConfiguracion: React.FC<AdminConfiguracionProps> = ({
                       onError={(e) => { (e.currentTarget as HTMLImageElement).src = LOGO_OFICIAL_PATH; }}
                     />
                   </div>
-                  <div style={{ flex: 1 }}>
+                  <div style={{ flex: '1 1 min(100%, 200px)', minWidth: 0 }}>
                     <div style={{ fontWeight: 600, fontSize: '0.9rem', color: 'var(--text)' }}>
                       Logo Oficial — Paraíso Terrenal (Transparente HD)
                     </div>
@@ -1325,7 +1325,7 @@ export const AdminConfiguracion: React.FC<AdminConfiguracionProps> = ({
                           onError={(e) => { (e.currentTarget as HTMLImageElement).src = LOGO_OFICIAL_PATH; }}
                         />
                       </div>
-                      <div style={{ flex: 1 }}>
+                      <div style={{ flex: '1 1 min(100%, 200px)', minWidth: 0 }}>
                         <div style={{ fontWeight: 700, fontSize: '0.84rem', color: 'var(--text)' }}>
                           Emblema Corporativo Activo en Membrete PDF
                         </div>
@@ -1582,7 +1582,7 @@ export const AdminConfiguracion: React.FC<AdminConfiguracionProps> = ({
                 paddingTop: '1rem',
                 borderTop: '1px solid var(--border)'
               }}>
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.65rem' }}>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.4rem', marginBottom: '0.65rem' }}>
                   <div style={{ fontWeight: 600, fontSize: '0.85rem', display: 'flex', alignItems: 'center', gap: '0.4rem', color: 'var(--primary)' }}>
                     <Sliders size={15} /> Regla Operativa de Alimentación Mínima
                   </div>
@@ -1670,7 +1670,7 @@ export const AdminConfiguracion: React.FC<AdminConfiguracionProps> = ({
               Tus cambios se sincronizan en Supabase y se aplican al instante en el portal del cliente y documentos PDF.
             </div>
 
-            <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center' }}>
+            <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center', flexWrap: 'wrap' }}>
               {hayCambios && (
                 <span className="text-xs" style={{ color: '#b45309', fontWeight: 600 }}>
                   ● Cambios sin guardar

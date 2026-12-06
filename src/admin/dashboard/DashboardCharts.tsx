@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Chart as ChartJS,
   registerables,
@@ -38,6 +38,19 @@ export const DashboardCharts: React.FC<DashboardChartsProps> = ({
   tabActiva,
   onCambiarTab,
 }) => {
+  const [isCompactViewport, setIsCompactViewport] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.innerWidth < 640 : false
+  );
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const mq = window.matchMedia('(max-width: 639px)');
+    const sync = () => setIsCompactViewport(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
+
   // ---- 1. CONFIGURACIÓN DEL GRÁFICO FINANCIERO (BAR/LINE COMBO) ----
   const dataFinanzas = {
     labels: serieFinanzas?.labels || [],
@@ -253,7 +266,7 @@ export const DashboardCharts: React.FC<DashboardChartsProps> = ({
     maintainAspectRatio: false,
     plugins: {
       legend: {
-        position: 'right',
+        position: isCompactViewport ? 'bottom' : 'right',
         labels: {
           boxWidth: 12,
           padding: 12,
@@ -340,19 +353,19 @@ export const DashboardCharts: React.FC<DashboardChartsProps> = ({
             style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: '1.35rem', alignItems: 'center' }}
           >
             {/* Gráfico 1: Evolución Mensual */}
-            <div style={{ height: '280px', position: 'relative', minWidth: 0 }}>
+            <div style={{ minHeight: '280px', position: 'relative', minWidth: 0 }}>
               <div className="text-xs text-muted" style={{ fontWeight: 600, marginBottom: '0.5rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.25rem' }}>
                 <span>Evolución Histórica (Últimos 6 Meses)</span>
                 <span className="text-xs" style={{ color: 'var(--primary)', fontWeight: 600 }}>Alojamiento + Menús</span>
               </div>
-              <div style={{ height: '250px' }}>
+              <div style={{ height: '240px' }}>
                 {/* Usamos Chart genérico para compatibilidad perfecta con combo bar y line */}
                 <Chart type="bar" data={dataFinanzas as any} options={optionsFinanzas} />
               </div>
             </div>
 
             {/* Gráfico 2: Composición del Negocio */}
-            <div className="admin-chart-col-divider" style={{ height: '280px', position: 'relative', borderLeft: '1px solid var(--border)', paddingLeft: '1.25rem', minWidth: 0 }}>
+            <div className="admin-chart-col-divider" style={{ minHeight: '280px', position: 'relative', borderLeft: '1px solid var(--border)', paddingLeft: '1.25rem', minWidth: 0 }}>
               <div className="text-xs text-muted" style={{ fontWeight: 600, marginBottom: '0.5rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                 <PieIcon size={14} /> Composición de Cartera y Cobros
               </div>
@@ -398,11 +411,11 @@ export const DashboardCharts: React.FC<DashboardChartsProps> = ({
             transition={{ duration: 0.22, ease: 'easeOut' }}
             style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '1.35rem', alignItems: 'center' }}
           >
-            <div style={{ height: '260px' }}>
+            <div style={{ minHeight: '260px', minWidth: 0 }}>
               <div className="text-xs text-muted" style={{ fontWeight: 600, marginBottom: '0.5rem' }}>
                 Distribución de Estados en el Embudo de Ventas
               </div>
-              <div style={{ height: '230px' }}>
+              <div style={{ height: isCompactViewport ? '260px' : '230px' }}>
                 <Doughnut data={dataEmbudo} options={optionsEmbudo} />
               </div>
             </div>

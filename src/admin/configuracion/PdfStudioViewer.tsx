@@ -249,7 +249,7 @@ export const PdfStudioViewer: React.FC<PdfStudioViewerProps> = ({
                   position: 'relative',
                 }}
               >
-                <div className="flex justify-between items-center gap-3">
+                <div className="flex justify-between items-center gap-3 flex-wrap">
                   <div className="flex items-center gap-2.5">
                     <div className="w-12 h-12 rounded-lg bg-[#FDFBF6] border border-[#d4ac3f] overflow-hidden flex items-center justify-center shrink-0 shadow-sm p-0.5">
                       <img
@@ -294,7 +294,7 @@ export const PdfStudioViewer: React.FC<PdfStudioViewerProps> = ({
               </div>
 
               {/* Franja de Cliente y Finca */}
-              <div className="bg-[#f4f1ea] px-4 py-2.5 flex justify-between border-b border-[#dbd4c3] text-xs">
+              <div className="bg-[#f4f1ea] px-4 py-2.5 flex justify-between flex-wrap gap-2 border-b border-[#dbd4c3] text-xs">
                 <div>
                   <strong>Cliente:</strong> Carlos Rodríguez <br />
                   <strong>Contacto:</strong> +57 317 682 7093
@@ -317,7 +317,7 @@ export const PdfStudioViewer: React.FC<PdfStudioViewerProps> = ({
                 {/* Cotización */}
                 {docSubTab === 'cotizacion' && (
                   <>
-                    <div className="bg-[#fef9c3] border border-[#ca8a04] text-[#a16207] p-2 rounded font-bold flex justify-between text-xs">
+                    <div className="bg-[#fef9c3] border border-[#ca8a04] text-[#a16207] p-2 rounded font-bold flex justify-between flex-wrap gap-1 text-xs">
                       <span>{plantillas.instruccion_abono_cotizacion || 'ABONO REQUERIDO (50% ALOJAMIENTO):'}</span>
                       <span>$900.000 COP</span>
                     </div>
@@ -339,11 +339,11 @@ export const PdfStudioViewer: React.FC<PdfStudioViewerProps> = ({
                 {/* Separación */}
                 {docSubTab === 'separacion' && (
                   <div className="flex flex-col gap-1.5 text-xs">
-                    <div className="flex justify-between border-b border-dashed border-gray-300 pb-1">
+                    <div className="flex justify-between flex-wrap gap-1 border-b border-dashed border-gray-300 pb-1">
                       <span>1. Alojamiento Finca (Total: $1.800.000):</span>
                       <span><strong>Saldo Check-in: $900.000 COP</strong></span>
                     </div>
-                    <div className="flex justify-between border-b border-dashed border-gray-300 pb-1">
+                    <div className="flex justify-between flex-wrap gap-1 border-b border-dashed border-gray-300 pb-1">
                       <span>2. Alimentación Paraíso Terrenal ($480.000):</span>
                       <span><strong>Saldo Comida: $480.000 COP</strong></span>
                     </div>
@@ -352,7 +352,7 @@ export const PdfStudioViewer: React.FC<PdfStudioViewerProps> = ({
 
                 {/* Abono */}
                 {docSubTab === 'abono' && (
-                  <div className="bg-[#f8f9fa] border border-[#e2e8f0] p-2.5 rounded text-xs flex justify-between items-center">
+                  <div className="bg-[#f8f9fa] border border-[#e2e8f0] p-2.5 rounded text-xs flex justify-between items-center flex-wrap gap-1.5">
                     <div>
                       <strong>Abono Recibido:</strong> $900.000 COP <br />
                       <span className="text-[10px] text-gray-500">Fecha: {new Date().toLocaleDateString('es-CO')} · Transferencia</span>
@@ -458,7 +458,7 @@ export const PdfStudioViewer: React.FC<PdfStudioViewerProps> = ({
 
           {/* MODO 2: VISOR PDF REAL NATIVO (IFRAME CON BLOB REAL GENERADO POR PDF-LIB / JSPDF) */}
           {viewerMode === 'real_pdf' && (
-            <div className="w-full h-[580px] flex items-center justify-center relative">
+            <div className="w-full h-[420px] sm:h-[580px] flex items-center justify-center relative">
               {generandoPreviewPdf ? (
                 <div className="flex flex-col items-center gap-2 text-[var(--text-muted)]">
                   <div className="w-8 h-8 rounded-full border-2 border-[var(--accent)] border-t-transparent animate-spin" />

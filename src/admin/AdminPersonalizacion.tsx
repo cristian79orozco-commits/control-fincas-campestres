@@ -133,7 +133,7 @@ export const AdminPersonalizacion: React.FC<AdminPersonalizacionProps> = (props)
         }}
       >
         <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap' }}>
             <Palette size={22} style={{ color: 'var(--primary)' }} />
             <h2 className="panel-title" style={{ margin: 0 }}>
               Personalización del Sitio Público & Panel del Cliente
@@ -626,7 +626,7 @@ export const AdminPersonalizacion: React.FC<AdminPersonalizacionProps> = (props)
             <div
               style={{
                 background: 'var(--surface-2)',
-                padding: '1rem',
+                padding: '0.65rem',
                 borderRadius: 'var(--rad-sm, 12px)',
                 border: '1px solid var(--border)',
                 fontSize: '0.82rem',
@@ -1183,7 +1183,7 @@ export const AdminPersonalizacion: React.FC<AdminPersonalizacionProps> = (props)
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
-            padding: '1rem',
+            padding: '0.65rem',
           }}
           onClick={() => setModalPreviewOpen(false)}
         >
@@ -1450,6 +1450,8 @@ export const AdminPersonalizacion: React.FC<AdminPersonalizacionProps> = (props)
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'space-between',
+                          flexWrap: 'wrap',
+                          gap: '0.5rem',
                         }}
                       >
                         <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>

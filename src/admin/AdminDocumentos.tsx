@@ -172,7 +172,7 @@ export const AdminDocumentos: React.FC<AdminDocumentosProps> = ({
       {/* Grid de documentos con descarga y envío por WhatsApp */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '0.6rem' }}>
         {/* 1. Separación */}
-        <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 'var(--rad-xs)', padding: '0.55rem 0.7rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+        <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 'var(--rad-xs)', padding: '0.55rem 0.7rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem' }}>
           <span style={{ fontSize: '0.8rem', fontWeight: 500 }}>Separación</span>
           <div style={{ display: 'flex', gap: '0.3rem' }}>
             <button
@@ -196,7 +196,7 @@ export const AdminDocumentos: React.FC<AdminDocumentosProps> = ({
         </div>
 
         {/* 2. Estado de cuenta */}
-        <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 'var(--rad-xs)', padding: '0.55rem 0.7rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+        <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 'var(--rad-xs)', padding: '0.55rem 0.7rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem' }}>
           <span style={{ fontSize: '0.8rem', fontWeight: 500 }}>Estado de cuenta</span>
           <div style={{ display: 'flex', gap: '0.3rem' }}>
             <button
@@ -228,6 +228,8 @@ export const AdminDocumentos: React.FC<AdminDocumentosProps> = ({
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
+          flexWrap: 'wrap',
+          gap: '0.5rem',
           opacity: pazYSalvoDisponible ? 1 : 0.6,
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
@@ -271,7 +273,7 @@ export const AdminDocumentos: React.FC<AdminDocumentosProps> = ({
             value={pagoSeleccionado}
             onChange={e => setPagoSeleccionado(e.target.value)}
             className="btn btn-sm"
-            style={{ flex: 1, fontSize: '0.75rem', minWidth: '170px' }}
+            style={{ flex: 1, fontSize: '0.75rem', minWidth: 'min(100%, 170px)' }}
           >
             <option value="">— Seleccionar pago registrado —</option>
             {pagos.map(p => {

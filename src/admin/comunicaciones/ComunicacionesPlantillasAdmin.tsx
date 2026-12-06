@@ -556,7 +556,7 @@ export const ComunicacionesPlantillasAdmin: React.FC<ComunicacionesPlantillasAdm
               </span>
 
               {/* Pestañas de categorías de variables */}
-              <div className="flex items-center gap-1">
+              <div className="flex items-center gap-1 flex-wrap">
                 {[
                   { id: 'general', label: 'Cliente' },
                   { id: 'estancia', label: 'Estancia' },

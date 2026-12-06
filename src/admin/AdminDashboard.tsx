@@ -256,7 +256,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
     return (
       <div className="login-box">
         {/* Cabecera de navegación pública / tema en login */}
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem', width: '100%' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem', width: '100%', flexWrap: 'wrap', gap: '0.5rem' }}>
           <button
             type="button"
             className="btn btn-sm"
@@ -637,7 +637,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
         </aside>
 
         {/* CONTENIDO PRINCIPAL */}
-        <div style={{ minWidth: 0 }}>
+        <div style={{ minWidth: 0, maxWidth: '100%', overflowX: 'clip' }}>
 
           {/* ===== SECCIÓN: DASHBOARD REESTRUCTURADO UI/UX ===== */}
           {activeSection === 'dashboard' && (
