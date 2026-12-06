@@ -103,13 +103,13 @@ export const DashboardCharts: React.FC<DashboardChartsProps> = ({
         style={{ background: 'color-mix(in srgb, var(--primary) 7%, transparent)' }}
       />
 
-      <div className="relative z-10 flex flex-col gap-5 w-full min-w-0">
+      <div className="relative z-10 grid grid-cols-1 gap-5 w-full min-w-0">
         {/* Cabecera Ejecutiva + Selector Segmentado Responsive (sin borde lateral/superior accidental) */}
         <div
-          className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4"
+          className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 w-full"
           style={{ borderBottom: '1px solid var(--border)' }}
         >
-          <div className="flex items-start sm:items-center gap-3 min-w-0">
+          <div className="flex items-start sm:items-center gap-3 min-w-0 w-full lg:w-auto">
             <div
               className="h-10 w-10 shrink-0 rounded-xl flex items-center justify-center border border-solid"
               style={{

@@ -74,10 +74,10 @@ export const EmbudoCotizacionesTab: React.FC<EmbudoCotizacionesTabProps> = ({
   ];
 
   return (
-    <div className="flex flex-col gap-4 w-full min-w-0">
+    <div className="grid grid-cols-1 gap-4 w-full min-w-0">
       {/* Cabecera resumida del Embudo */}
-      <div className="rounded-[var(--rad-sm)] border border-solid border-[var(--border)] bg-[var(--surface-2)] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="flex items-center gap-3 min-w-0">
+      <div className="w-full rounded-[var(--rad-sm)] border border-solid border-[var(--border)] bg-[var(--surface-2)] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="flex items-center gap-3 min-w-0 w-full sm:w-auto">
           <div
             className="h-11 w-11 shrink-0 rounded-xl flex items-center justify-center"
             style={{
@@ -120,11 +120,11 @@ export const EmbudoCotizacionesTab: React.FC<EmbudoCotizacionesTabProps> = ({
           No hay cotizaciones registradas para "{fincaActivaNombre}" en "{periodoLabel}".
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 w-full">
           {bloques.map((b, idx) => (
             <div
               key={b.id}
-              className="rounded-[var(--rad-sm)] border border-solid border-[var(--border)] bg-[var(--surface-2)] p-4 flex flex-col justify-between gap-3 min-w-0"
+              className="w-full rounded-[var(--rad-sm)] border border-solid border-[var(--border)] bg-[var(--surface-2)] p-4 grid grid-cols-1 content-between gap-3 min-w-0"
             >
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">

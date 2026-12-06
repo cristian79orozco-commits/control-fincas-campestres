@@ -88,10 +88,10 @@ export const DemandaFincasTab: React.FC<DemandaFincasTabProps> = ({
   }
 
   return (
-    <div className="flex flex-col gap-4 w-full min-w-0">
+    <div className="grid grid-cols-1 gap-4 w-full min-w-0">
       {/* 1. Resumen Rápido (Solo 2 cifras esenciales) */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <div className="rounded-[var(--rad-sm)] border border-solid border-[var(--border)] bg-[var(--surface-2)] px-4 py-3 flex items-center justify-between gap-3 min-w-0">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full">
+        <div className="w-full rounded-[var(--rad-sm)] border border-solid border-[var(--border)] bg-[var(--surface-2)] px-4 py-3 flex items-center justify-between gap-3 min-w-0">
           <div className="min-w-0">
             <div className="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)] truncate">
               Finca #1 en Ingresos ({periodoLabel})
@@ -114,7 +114,7 @@ export const DemandaFincasTab: React.FC<DemandaFincasTabProps> = ({
           </div>
         </div>
 
-        <div className="rounded-[var(--rad-sm)] border border-solid border-[var(--border)] bg-[var(--surface-2)] px-4 py-3 flex items-center justify-between gap-3 min-w-0">
+        <div className="w-full rounded-[var(--rad-sm)] border border-solid border-[var(--border)] bg-[var(--surface-2)] px-4 py-3 flex items-center justify-between gap-3 min-w-0">
           <div className="min-w-0">
             <div className="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)] truncate">
               Volumen Total de Estadías
@@ -139,8 +139,8 @@ export const DemandaFincasTab: React.FC<DemandaFincasTabProps> = ({
       </div>
 
       {/* 2. Ranking Unificado PC & Móvil (claro, sin duplicar tabla + gráfico) */}
-      <div className="rounded-[var(--rad-sm)] border border-solid border-[var(--border)] bg-[var(--surface-2)] p-4 sm:p-5 flex flex-col gap-3 min-w-0">
-        <div className="flex flex-wrap items-center justify-between gap-2">
+      <div className="rounded-[var(--rad-sm)] border border-solid border-[var(--border)] bg-[var(--surface-2)] p-4 sm:p-5 grid grid-cols-1 gap-3 w-full min-w-0">
+        <div className="flex flex-wrap items-center justify-between gap-2 w-full">
           <div className="text-sm font-bold text-[var(--text)]">
             Rendimiento por Propiedad
           </div>
@@ -149,7 +149,7 @@ export const DemandaFincasTab: React.FC<DemandaFincasTabProps> = ({
           </span>
         </div>
 
-        <div className="flex flex-col gap-2.5">
+        <div className="grid grid-cols-1 gap-2.5 w-full">
           {topFincas.map((finca, idx) => {
             const sharePct =
               totalIngresosGlobal > 0
@@ -162,10 +162,10 @@ export const DemandaFincasTab: React.FC<DemandaFincasTabProps> = ({
             return (
               <div
                 key={finca.id}
-                className="rounded-xl border border-solid border-[var(--border)] bg-[var(--surface)] p-3.5 sm:px-4 sm:py-3 flex flex-col gap-2.5"
+                className="w-full rounded-xl border border-solid border-[var(--border)] bg-[var(--surface)] p-3.5 sm:px-4 sm:py-3 grid grid-cols-1 gap-2.5"
               >
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3">
-                  <div className="flex items-start sm:items-center gap-2.5 min-w-0">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3 w-full">
+                  <div className="flex items-start sm:items-center gap-2.5 min-w-0 w-full sm:w-auto">
                     <span
                       className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-bold mt-0.5 sm:mt-0"
                       style={{

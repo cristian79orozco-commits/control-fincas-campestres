@@ -51,7 +51,7 @@ export const ChartGlassTooltip: React.FC<ChartGlassTooltipProps> = ({
         </div>
       )}
 
-      <div className="flex flex-col gap-1.5">
+      <div className="grid grid-cols-1 gap-1.5 w-full">
         {visibleItems.map((entry, idx) => {
           const val = Number(entry.value) || 0;
           return (

@@ -113,13 +113,13 @@ export const FinanzasFlujoTab: React.FC<FinanzasFlujoTabProps> = ({
   }, [breakdownItems, activeTotal]);
 
   return (
-    <div className="rounded-[var(--rad-sm)] border border-solid border-[var(--border)] bg-[var(--surface-2)] p-4 sm:p-5 flex flex-col gap-5 w-full min-w-0">
+    <div className="rounded-[var(--rad-sm)] border border-solid border-[var(--border)] bg-[var(--surface-2)] p-4 sm:p-5 grid grid-cols-1 gap-5 w-full min-w-0">
       {/* Cabecera Unificada + Switch Flujo Total / Mi Ganancia */}
       <div
-        className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3.5"
+        className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3.5 w-full"
         style={{ borderBottom: '1px solid var(--border)' }}
       >
-        <div className="flex items-start sm:items-center gap-2.5 min-w-0">
+        <div className="flex items-start sm:items-center gap-2.5 min-w-0 w-full sm:w-auto">
           <div
             className="h-9 w-9 shrink-0 rounded-xl flex items-center justify-center"
             style={{
@@ -168,9 +168,9 @@ export const FinanzasFlujoTab: React.FC<FinanzasFlujoTabProps> = ({
       </div>
 
       {/* Cuerpo Unificado: Donut Protagonista (Izquierda) + Resumen & Desglose (Derecha) */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-center">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-stretch w-full">
         {/* Columna Izquierda: Donut Protagonista sin traslape en el centro */}
-        <div className="lg:col-span-5 flex flex-col items-center justify-center rounded-2xl border border-solid border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5 min-w-0">
+        <div className="lg:col-span-5 flex items-center justify-center rounded-2xl border border-solid border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5 w-full min-w-0">
           <div className="relative h-[220px] sm:h-[245px] w-full flex items-center justify-center">
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>
@@ -215,10 +215,10 @@ export const FinanzasFlujoTab: React.FC<FinanzasFlujoTabProps> = ({
         </div>
 
         {/* Columna Derecha: Cifras Clave + Desglose Proporcional */}
-        <div className="lg:col-span-7 flex flex-col gap-3.5 min-w-0">
+        <div className="lg:col-span-7 grid grid-cols-1 gap-3.5 content-center w-full min-w-0">
           {/* 2 Tarjetas de Estado (Recaudado + Pendiente/Efectividad) */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div className="rounded-xl border border-solid border-[var(--border)] bg-[var(--surface)] px-3.5 py-3 flex items-center justify-between gap-3 min-w-0">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full">
+            <div className="w-full rounded-xl border border-solid border-[var(--border)] bg-[var(--surface)] px-3.5 py-3 flex items-center justify-between gap-3 min-w-0">
               <div className="min-w-0">
                 <div className="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)] truncate">
                   {modo === 'bruto' ? 'Recaudado en Periodo' : 'Tu Ganancia Estimada'}
@@ -241,7 +241,7 @@ export const FinanzasFlujoTab: React.FC<FinanzasFlujoTabProps> = ({
               </div>
             </div>
 
-            <div className="rounded-xl border border-solid border-[var(--border)] bg-[var(--surface)] px-3.5 py-3 flex items-center justify-between gap-3 min-w-0">
+            <div className="w-full rounded-xl border border-solid border-[var(--border)] bg-[var(--surface)] px-3.5 py-3 flex items-center justify-between gap-3 min-w-0">
               <div className="min-w-0 flex-1">
                 <div className="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)] truncate">
                   Pendiente · Efectividad
@@ -282,11 +282,11 @@ export const FinanzasFlujoTab: React.FC<FinanzasFlujoTabProps> = ({
           </div>
 
           {/* Desglose del Donut con barras y wrap seguro en móvil */}
-          <div className="flex flex-col gap-2.5">
+          <div className="grid grid-cols-1 gap-2.5 w-full">
             {breakdownItems.map((item) => (
               <div
                 key={item.id}
-                className="rounded-xl border border-solid border-[var(--border)] bg-[var(--surface)] px-3.5 py-3 transition-colors"
+                className="w-full rounded-xl border border-solid border-[var(--border)] bg-[var(--surface)] px-3.5 py-3 transition-colors"
               >
                 <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs">
                   <div className="flex items-center gap-2 min-w-0">
