@@ -39,11 +39,14 @@ export const ChartGlassTooltip: React.FC<ChartGlassTooltipProps> = ({
 
   return (
     <div
-      className="rounded-xl border border-solid border-[var(--border)] bg-[var(--surface)]/95 px-3.5 py-2.5 shadow-[var(--sh-lg)] backdrop-blur-md"
-      style={{ minWidth: '190px', maxWidth: '280px' }}
+      className="rounded-xl border border-solid border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 shadow-[var(--sh-lg)]"
+      style={{ minWidth: '195px', maxWidth: '280px' }}
     >
       {label && (
-        <div className="mb-1.5 border-b border-solid border-[var(--border)] pb-1 text-xs font-bold tracking-wide text-[var(--text)]">
+        <div
+          className="mb-1.5 pb-1 text-xs font-bold tracking-wide text-[var(--text)]"
+          style={{ borderBottom: '1px solid var(--border)' }}
+        >
           {label}
         </div>
       )}
@@ -69,7 +72,10 @@ export const ChartGlassTooltip: React.FC<ChartGlassTooltipProps> = ({
       </div>
 
       {showTotal && visibleItems.length > 1 && (
-        <div className="mt-2 flex items-center justify-between border-t border-solid border-[var(--border)] pt-1.5 text-xs">
+        <div
+          className="mt-2 flex items-center justify-between pt-1.5 text-xs"
+          style={{ borderTop: '1px solid var(--border)' }}
+        >
           <span className="font-semibold text-[var(--text-muted)]">{totalLabel}</span>
           <span className="font-dashboard font-extrabold tabular-nums text-[var(--primary)]">
             {formatValue(sum)}
@@ -78,7 +84,10 @@ export const ChartGlassTooltip: React.FC<ChartGlassTooltipProps> = ({
       )}
 
       {extraMetaRenderer && firstPayload && (
-        <div className="mt-1.5 border-t border-solid border-[var(--border)] pt-1.5 text-[11px] text-[var(--text-muted)]">
+        <div
+          className="mt-1.5 pt-1.5 text-[11px] text-[var(--text-muted)]"
+          style={{ borderTop: '1px solid var(--border)' }}
+        >
           {extraMetaRenderer(firstPayload)}
         </div>
       )}
