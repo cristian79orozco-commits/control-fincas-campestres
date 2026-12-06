@@ -53,6 +53,9 @@ export const AdminDashboardOverview: React.FC<AdminDashboardOverviewProps> = (pr
     serieFinanzas,
     rendimientoFincas,
     embudoCotizaciones,
+    comisionBrokerFiltrada,
+    fincaActivaNombre,
+    periodoLabel,
 
     // Flujo especializado del Broker
     resumenComisiones,
@@ -452,6 +455,11 @@ export const AdminDashboardOverview: React.FC<AdminDashboardOverviewProps> = (pr
         saldoPendiente={metricas.totalSaldoPendiente}
         tabActiva={tabActiva}
         onCambiarTab={handleCambiarTab}
+        comisionBroker={comisionBrokerFiltrada}
+        fincaActivaNombre={fincaActivaNombre}
+        periodoLabel={periodoLabel}
+        onVerHistoricoCompleto={() => handleCambiarPeriodo('todos')}
+        onIrACotizaciones={() => navigateTo('cotizaciones')}
       />
 
       {/* ===== 7. SECCIÓN ESPECIALIZADA: RENDIMIENTO GASTRONÓMICO & MENÚS (ADMIN) ===== */}

@@ -237,21 +237,55 @@ export function useAdminOverviewController({
     );
   }, [reservasFiltradas, cotizacionesFiltradas, metricasReservas]);
 
-  // 3. Series estadísticas memoizadas para Chart.js
+  // 3. Series estadísticas memoizadas y reactivas al filtro de finca/periodo
   const serieFinanzas: SerieMensualFinanzas = useMemo(() => {
-    return generarSerieMensualFinanzas(Array.isArray(reservas) ? reservas : []);
-  }, [reservas]);
+    return generarSerieMensualFinanzas(
+      Array.isArray(reservas) ? reservas : [],
+      fincaId
+    );
+  }, [reservas, fincaId]);
 
   const rendimientoFincas: RendimientoFincaItem[] = useMemo(() => {
     return calcularRendimientoFincas(
       Array.isArray(fincas) ? fincas : [],
-      Array.isArray(reservas) ? reservas : []
+      reservasFiltradas || [],
+      fincaId
     );
-  }, [fincas, reservas]);
+  }, [fincas, reservasFiltradas, fincaId]);
 
   const embudoCotizaciones: EmbudoCotizacionesData = useMemo(() => {
-    return calcularEmbudoCotizaciones(Array.isArray(cotizaciones) ? cotizaciones : []);
-  }, [cotizaciones]);
+    return calcularEmbudoCotizaciones(cotizacionesFiltradas || []);
+  }, [cotizacionesFiltradas]);
+
+  // Comisión broker calculada sobre el subconjunto filtrado actual
+  const comisionBrokerFiltrada = useMemo(() => {
+    let totalComision = 0;
+    (reservasFiltradas || []).forEach((r) => {
+      if (!r || r.estado === 'cancelada') return;
+      try {
+        const fincaMeta = resolverMetadatosFinca(r.fincas || r.finca_snapshot, r.finca_id);
+        const fin = desglosarFinanzasReserva(r, fincaMeta);
+        const pct = typeof r.comision_porcentaje === 'number'
+          ? r.comision_porcentaje
+          : (fincaMeta.porcentaje_comision ?? 10);
+        const monto = typeof r.comision_monto === 'number'
+          ? r.comision_monto
+          : Math.round((fin.subtotalAlojamiento || 0) * (pct / 100));
+        totalComision += monto;
+      } catch {}
+    });
+    return totalComision;
+  }, [reservasFiltradas]);
+
+  const fincaActivaNombre = useMemo(() => {
+    if (fincaId === 'todas') return 'Todas las fincas';
+    const found = (Array.isArray(fincas) ? fincas : []).find((f) => f && f.id === fincaId);
+    return found?.nombre || 'Finca seleccionada';
+  }, [fincas, fincaId]);
+
+  const periodoLabel = useMemo(() => {
+    return PERIODOS_OPCIONES.find((p) => p.id === periodo)?.label || 'Este Mes';
+  }, [periodo]);
 
   // 4. Próximas llegadas históricas (compatibilidad)
   const proximasLlegadas: ProximaLlegadaItem[] = useMemo(() => {
@@ -614,6 +648,9 @@ export function useAdminOverviewController({
     serieFinanzas,
     rendimientoFincas,
     embudoCotizaciones,
+    comisionBrokerFiltrada,
+    fincaActivaNombre,
+    periodoLabel,
 
     // ===== NUEVAS HERRAMIENTAS DEL BROKER / PROMOTOR COMERCIAL =====
     resumenComisiones,

@@ -1,18 +1,16 @@
-import React, { useEffect, useState } from 'react';
-import {
-  Chart as ChartJS,
-  registerables,
-  ChartOptions
-} from 'chart.js';
-import { Chart, Bar, Doughnut } from 'react-chartjs-2';
+import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { TrendingUp, PieChart as PieIcon, Building2, Target, Layers } from 'lucide-react';
-import type { SerieMensualFinanzas, RendimientoFincaItem, EmbudoCotizacionesData } from '../../utils/dashboardMetrics';
+import { TrendingUp, Building2, Target, Layers, Filter } from 'lucide-react';
+import type {
+  SerieMensualFinanzas,
+  RendimientoFincaItem,
+  EmbudoCotizacionesData,
+} from '../../utils/dashboardMetrics';
+import { FinanzasFlujoTab } from './charts/FinanzasFlujoTab';
+import { DemandaFincasTab } from './charts/DemandaFincasTab';
+import { EmbudoCotizacionesTab } from './charts/EmbudoCotizacionesTab';
 
-// Registro 100% completo y seguro de todos los controladores (Bar, Line, Doughnut), escalas y plugins
-ChartJS.register(...registerables);
-
-interface DashboardChartsProps {
+export interface DashboardChartsProps {
   serieFinanzas?: SerieMensualFinanzas;
   rendimientoFincas?: RendimientoFincaItem[];
   embudoCotizaciones?: EmbudoCotizacionesData;
@@ -21,6 +19,12 @@ interface DashboardChartsProps {
   saldoPendiente?: number;
   tabActiva: 'finanzas' | 'ocupacion' | 'embudo';
   onCambiarTab: (tab: 'finanzas' | 'ocupacion' | 'embudo') => void;
+  // Props opcionales para enriquecimiento contextual (100% retrocompatibles)
+  comisionBroker?: number;
+  fincaActivaNombre?: string;
+  periodoLabel?: string;
+  onVerHistoricoCompleto?: () => void;
+  onIrACotizaciones?: () => void;
 }
 
 function formatCOP(v: number): string {
@@ -28,6 +32,47 @@ function formatCOP(v: number): string {
   return '$' + Math.round(num).toLocaleString('es-CO');
 }
 
+function formatCompactCOP(v: number): string {
+  const num = typeof v === 'number' && !isNaN(v) ? v : 0;
+  const abs = Math.abs(num);
+  if (abs >= 1_000_000_000) return `$${(num / 1_000_000_000).toFixed(1)}B`;
+  if (abs >= 1_000_000) return `$${(num / 1_000_000).toFixed(1)}M`;
+  if (abs >= 1_000) return `$${Math.round(num / 1_000)}k`;
+  return `$${Math.round(num)}`;
+}
+
+const TABS: {
+  id: 'finanzas' | 'ocupacion' | 'embudo';
+  label: string;
+  shortLabel: string;
+  icon: React.ReactNode;
+}[] = [
+  {
+    id: 'finanzas',
+    label: 'Finanzas & Flujo',
+    shortLabel: 'Finanzas',
+    icon: <TrendingUp size={15} />,
+  },
+  {
+    id: 'ocupacion',
+    label: 'Demanda por Finca',
+    shortLabel: 'Fincas',
+    icon: <Building2 size={15} />,
+  },
+  {
+    id: 'embudo',
+    label: 'Embudo Comercial',
+    shortLabel: 'Embudo',
+    icon: <Target size={15} />,
+  },
+];
+
+/**
+ * Módulo de Análisis Estadístico & Visualización del Negocio (Capa Visual / Dumb UI)
+ * - Utiliza Recharts (SVG nativo responsive) + Framer Motion a 60 FPS
+ * - Estética Card Pro alineada a fincas-ui-ux (Dark & Light theme tokens)
+ * - Paridad dual PC (panorámico) & Móvil (táctil >= 44px, cero overflow horizontal)
+ */
 export const DashboardCharts: React.FC<DashboardChartsProps> = ({
   serieFinanzas = { labels: [], alojamiento: [], alimentacion: [], saldosPendientes: [] },
   rendimientoFincas = [],
@@ -37,421 +82,137 @@ export const DashboardCharts: React.FC<DashboardChartsProps> = ({
   saldoPendiente = 0,
   tabActiva,
   onCambiarTab,
+  comisionBroker = 0,
+  fincaActivaNombre = 'Todas las fincas',
+  periodoLabel = 'Este Mes',
+  onVerHistoricoCompleto,
+  onIrACotizaciones,
 }) => {
-  const [isCompactViewport, setIsCompactViewport] = useState<boolean>(() =>
-    typeof window !== 'undefined' ? window.innerWidth < 640 : false
-  );
-
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    const mq = window.matchMedia('(max-width: 639px)');
-    const sync = () => setIsCompactViewport(mq.matches);
-    sync();
-    mq.addEventListener('change', sync);
-    return () => mq.removeEventListener('change', sync);
-  }, []);
-
-  // ---- 1. CONFIGURACIÓN DEL GRÁFICO FINANCIERO (BAR/LINE COMBO) ----
-  const dataFinanzas = {
-    labels: serieFinanzas?.labels || [],
-    datasets: [
-      {
-        type: 'bar' as const,
-        label: 'Alojamiento (Fincas)',
-        data: serieFinanzas?.alojamiento || [],
-        backgroundColor: 'rgba(26, 107, 94, 0.78)',
-        hoverBackgroundColor: 'rgba(26, 107, 94, 0.95)',
-        borderRadius: 6,
-        borderSkipped: false,
-        yAxisID: 'y',
-      },
-      {
-        type: 'bar' as const,
-        label: 'Alimentación (Admin)',
-        data: serieFinanzas?.alimentacion || [],
-        backgroundColor: 'rgba(196, 122, 40, 0.82)',
-        hoverBackgroundColor: 'rgba(196, 122, 40, 1)',
-        borderRadius: 6,
-        borderSkipped: false,
-        yAxisID: 'y',
-      },
-      {
-        type: 'line' as const,
-        label: 'Saldo Pendiente por Cobrar',
-        data: serieFinanzas?.saldosPendientes || [],
-        borderColor: '#dc2626',
-        backgroundColor: 'rgba(220, 38, 38, 0.08)',
-        borderWidth: 2.5,
-        pointBackgroundColor: '#dc2626',
-        pointRadius: 4,
-        pointHoverRadius: 6,
-        tension: 0.35,
-        fill: true,
-        yAxisID: 'y',
-      },
-    ],
-  };
-
-  const optionsFinanzas: ChartOptions<'bar' | 'line'> = {
-    responsive: true,
-    maintainAspectRatio: false,
-    interaction: {
-      mode: 'index',
-      intersect: false,
-    },
-    plugins: {
-      legend: {
-        position: 'top',
-        labels: {
-          boxWidth: 14,
-          padding: 16,
-          font: { family: 'Plus Jakarta Sans, Inter, sans-serif', size: 12 },
-        },
-      },
-      tooltip: {
-        backgroundColor: 'rgba(24, 23, 20, 0.94)',
-        titleFont: { family: 'Plus Jakarta Sans, sans-serif', size: 13, weight: 'bold' },
-        bodyFont: { family: 'Plus Jakarta Sans, sans-serif', size: 12 },
-        padding: 12,
-        cornerRadius: 8,
-        callbacks: {
-          label: (context) => {
-            const val = context.parsed.y ?? 0;
-            return ` ${context.dataset.label}: ${formatCOP(val)}`;
-          },
-        },
-      },
-    },
-    scales: {
-      x: {
-        grid: { display: false },
-        ticks: { font: { family: 'Plus Jakarta Sans, sans-serif', size: 11 } },
-      },
-      y: {
-        beginAtZero: true,
-        grid: { color: 'rgba(200, 190, 175, 0.25)' },
-        ticks: {
-          callback: (value) => {
-            const num = Number(value);
-            if (num >= 1000000) return `$${(num / 1000000).toFixed(1)}M`;
-            if (num >= 1000) return `$${(num / 1000).toFixed(0)}k`;
-            return `$${num}`;
-          },
-          font: { family: 'Plus Jakarta Sans, sans-serif', size: 11 },
-        },
-      },
-    },
-  };
-
-  // ---- 2. DONUT DE DISTRIBUCIÓN DE NEGOCIO ----
-  const dataDistribucion = {
-    labels: ['Alojamiento (Propietarios)', 'Menús & Gastronomía (Admin)', 'Saldos Pendientes'],
-    datasets: [
-      {
-        data: [
-          Math.max(0, ingresosHospedaje),
-          Math.max(0, ingresosAlimentacion),
-          Math.max(0, saldoPendiente),
-        ],
-        backgroundColor: [
-          '#1a6b5e',
-          '#c47a28',
-          '#dc2626',
-        ],
-        hoverBackgroundColor: [
-          '#13524a',
-          '#a3621d',
-          '#b91c1c',
-        ],
-        borderWidth: 2,
-        borderColor: '#ffffff',
-      },
-    ],
-  };
-
-  const optionsDistribucion: ChartOptions<'doughnut'> = {
-    responsive: true,
-    maintainAspectRatio: false,
-    plugins: {
-      legend: {
-        position: 'bottom',
-        labels: {
-          boxWidth: 12,
-          padding: 14,
-          font: { family: 'Plus Jakarta Sans, Inter, sans-serif', size: 11 },
-        },
-      },
-      tooltip: {
-        callbacks: {
-          label: (context) => {
-            const val = Number(context.raw) || 0;
-            const total = ingresosHospedaje + ingresosAlimentacion + saldoPendiente;
-            const pct = total > 0 ? ((val / total) * 100).toFixed(1) : '0';
-            return ` ${context.label}: ${formatCOP(val)} (${pct}%)`;
-          },
-        },
-      },
-    },
-    cutout: '68%',
-  };
-
-  // ---- 3. RANKING DE FINCAS (HORIZONTAL BAR) ----
-  const safeRendimiento = Array.isArray(rendimientoFincas) ? rendimientoFincas : [];
-  const topFincas = safeRendimiento.slice(0, 6);
-  const dataFincas = {
-    labels: topFincas.map((f) => f.nombre || 'Finca'),
-    datasets: [
-      {
-        label: 'Ingresos Totales',
-        data: topFincas.map((f) => f.totalIngresos || 0),
-        backgroundColor: 'rgba(26, 107, 94, 0.85)',
-        hoverBackgroundColor: '#1a6b5e',
-        borderRadius: 6,
-      },
-    ],
-  };
-
-  const optionsFincas: ChartOptions<'bar'> = {
-    indexAxis: 'y' as const,
-    responsive: true,
-    maintainAspectRatio: false,
-    plugins: {
-      legend: { display: false },
-      tooltip: {
-        callbacks: {
-          label: (context) => {
-            const val = Number(context.raw) || 0;
-            const finca = topFincas[context.dataIndex];
-            return ` Ingresos: ${formatCOP(val)} | ${finca?.reservasCount || 0} reservas (${finca?.nochesTotal || 0} noches)`;
-          },
-        },
-      },
-    },
-    scales: {
-      x: {
-        grid: { color: 'rgba(200, 190, 175, 0.25)' },
-        ticks: {
-          callback: (value) => `$${(Number(value) / 1000000).toFixed(1)}M`,
-          font: { family: 'Plus Jakarta Sans, sans-serif', size: 11 },
-        },
-      },
-      y: {
-        grid: { display: false },
-        ticks: { font: { family: 'Plus Jakarta Sans, sans-serif', size: 11, weight: 'bold' } },
-      },
-    },
-  };
-
-  // ---- 4. EMBUDO DE COTIZACIONES ----
-  const dataEmbudo = {
-    labels: embudoCotizaciones?.labels || ['Borrador', 'Cotizada', 'Pendiente', 'Confirmada', 'Rechazada'],
-    datasets: [
-      {
-        data: embudoCotizaciones?.data || [0, 0, 0, 0, 0],
-        backgroundColor: [
-          '#94a3b8',
-          '#38bdf8',
-          '#f59e0b',
-          '#16a34a',
-          '#ef4444',
-        ],
-        borderWidth: 2,
-        borderColor: '#ffffff',
-      },
-    ],
-  };
-
-  const optionsEmbudo: ChartOptions<'doughnut'> = {
-    responsive: true,
-    maintainAspectRatio: false,
-    plugins: {
-      legend: {
-        position: isCompactViewport ? 'bottom' : 'right',
-        labels: {
-          boxWidth: 12,
-          padding: 12,
-          font: { family: 'Plus Jakarta Sans, Inter, sans-serif', size: 11 },
-        },
-      },
-      tooltip: {
-        callbacks: {
-          label: (context) => {
-            const val = Number(context.raw) || 0;
-            const pct = (embudoCotizaciones?.porcentajes && embudoCotizaciones.porcentajes[context.dataIndex]) || 0;
-            return ` ${context.label}: ${val} cotizaciones (${pct}%)`;
-          },
-        },
-      },
-    },
-    cutout: '62%',
-  };
-
-  const TABS: { id: 'finanzas' | 'ocupacion' | 'embudo'; label: string; icon: React.ReactNode }[] = [
-    { id: 'finanzas', label: 'Finanzas & Flujo', icon: <TrendingUp size={14} /> },
-    { id: 'ocupacion', label: 'Demanda por Finca', icon: <Building2 size={14} /> },
-    { id: 'embudo', label: 'Embudo Cotizaciones', icon: <Target size={14} /> },
-  ];
-
   return (
-    <div className="panel dashboard-glass-panel" style={{ padding: '1.35rem' }}>
-      {/* Selector de pestañas con transición suave */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '1.25rem', borderBottom: '1px solid var(--border)', paddingBottom: '0.85rem' }}>
-        <div>
-          <div style={{ fontSize: '1.05rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--text)' }}>
-            <Layers size={18} style={{ color: 'var(--primary)' }} />
-            Análisis Estadístico & Visualización del Negocio
-          </div>
-          <div className="text-xs text-muted" style={{ marginTop: '0.15rem' }}>
-            Gráficos interactivos en tiempo real con datos consolidados de Supabase
-          </div>
-        </div>
+    <section
+      aria-label="Análisis Estadístico y Visualización del Negocio"
+      className="relative w-full max-w-full overflow-hidden rounded-[var(--rad-md)] border border-solid border-[var(--border)] bg-[var(--surface)] p-4 sm:p-6 shadow-[var(--sh-md)] transition-colors duration-300"
+    >
+      {/* Luz ambiental sutil estilo Card Pro */}
+      <div className="pointer-events-none absolute -top-28 -right-28 h-56 w-56 rounded-full bg-[var(--accent)]/6 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-28 -left-28 h-56 w-56 rounded-full bg-[var(--primary)]/6 blur-3xl" />
 
-        {/* Pestañas con pills animadas */}
-        <div style={{ display: 'inline-flex', flexWrap: 'wrap', maxWidth: '100%', background: 'var(--surface-2)', padding: '0.25rem', borderRadius: '12px', gap: '0.25rem', position: 'relative' }}>
-          {TABS.map((tab) => {
-            const isActive = tabActiva === tab.id;
-            return (
-              <motion.button
-                key={tab.id}
-                type="button"
-                className="btn btn-sm"
-                onClick={() => onCambiarTab(tab.id)}
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                style={{
-                  position: 'relative',
-                  background: isActive ? 'var(--surface)' : 'transparent',
-                  color: isActive ? 'var(--primary)' : 'var(--text-muted)',
-                  fontWeight: isActive ? 700 : 500,
-                  boxShadow: isActive ? '0 2px 8px rgba(0,0,0,0.06)' : 'none',
-                  border: 'none',
-                  borderRadius: '8px',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '0.35rem',
-                  padding: '0.45rem 0.8rem',
-                  transition: 'background 0.2s ease, color 0.2s ease',
-                }}
-              >
-                {tab.icon}
-                <span>{tab.label}</span>
-              </motion.button>
-            );
-          })}
-        </div>
+      <div className="relative z-10 flex flex-col gap-5 w-full min-w-0">
+        {/* Cabecera Ejecutiva + Selector Segmentado Responsive */}
+        <header className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-solid border-[var(--border)] pb-4">
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <div className="h-9 w-9 shrink-0 rounded-xl bg-[var(--primary)]/12 text-[var(--primary)] flex items-center justify-center border border-solid border-[var(--primary)]/20">
+                <Layers size={18} />
+              </div>
+              <div className="min-w-0">
+                <h2 className="text-base sm:text-lg font-extrabold tracking-tight text-[var(--text)] leading-snug">
+                  Análisis Estadístico & Visualización del Negocio
+                </h2>
+                <div className="flex flex-wrap items-center gap-2 mt-0.5 text-xs text-[var(--text-muted)]">
+                  <span>Datos en tiempo real · Supabase</span>
+                  <span className="inline-flex items-center gap-1 rounded-full bg-[var(--surface-2)] border border-solid border-[var(--border)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--text)]">
+                    <Filter size={11} className="text-[var(--primary)]" />
+                    {fincaActivaNombre} · {periodoLabel}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Selector de Pestañas Táctil (min-h-[44px]) */}
+          <nav
+            aria-label="Vistas de análisis"
+            className="grid grid-cols-3 sm:inline-flex items-center gap-1 rounded-2xl border border-solid border-[var(--border)] bg-[var(--surface-2)] p-1 w-full lg:w-auto"
+          >
+            {TABS.map((tab) => {
+              const isActive = tabActiva === tab.id;
+              return (
+                <motion.button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => onCambiarTab(tab.id)}
+                  whileTap={{ scale: 0.98 }}
+                  aria-pressed={isActive}
+                  className={`relative min-h-[44px] px-2.5 sm:px-4 py-2 rounded-xl text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-all cursor-pointer select-none border-solid ${
+                    isActive
+                      ? 'bg-[var(--surface)] text-[var(--primary)] font-bold shadow-[var(--sh-sm)] border border-[var(--border)]'
+                      : 'text-[var(--text-muted)] hover:text-[var(--text)] border border-transparent'
+                  }`}
+                >
+                  <span className="shrink-0">{tab.icon}</span>
+                  <span className="hidden sm:inline whitespace-nowrap">{tab.label}</span>
+                  <span className="sm:hidden truncate">{tab.shortLabel}</span>
+                </motion.button>
+              );
+            })}
+          </nav>
+        </header>
+
+        {/* Contenido Animado por Pestaña */}
+        <AnimatePresence mode="wait">
+          {tabActiva === 'finanzas' && (
+            <motion.div
+              key="tab-finanzas"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.22, ease: 'easeOut' }}
+              className="w-full min-w-0"
+            >
+              <FinanzasFlujoTab
+                serieFinanzas={serieFinanzas}
+                ingresosHospedaje={ingresosHospedaje}
+                ingresosAlimentacion={ingresosAlimentacion}
+                saldoPendiente={saldoPendiente}
+                comisionBroker={comisionBroker}
+                fincaActivaNombre={fincaActivaNombre}
+                formatCOP={formatCOP}
+                formatCompactCOP={formatCompactCOP}
+              />
+            </motion.div>
+          )}
+
+          {tabActiva === 'ocupacion' && (
+            <motion.div
+              key="tab-ocupacion"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.22, ease: 'easeOut' }}
+              className="w-full min-w-0"
+            >
+              <DemandaFincasTab
+                rendimientoFincas={rendimientoFincas}
+                fincaActivaNombre={fincaActivaNombre}
+                periodoLabel={periodoLabel}
+                onVerHistoricoCompleto={onVerHistoricoCompleto}
+                formatCOP={formatCOP}
+                formatCompactCOP={formatCompactCOP}
+              />
+            </motion.div>
+          )}
+
+          {tabActiva === 'embudo' && (
+            <motion.div
+              key="tab-embudo"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.22, ease: 'easeOut' }}
+              className="w-full min-w-0"
+            >
+              <EmbudoCotizacionesTab
+                embudoCotizaciones={embudoCotizaciones}
+                fincaActivaNombre={fincaActivaNombre}
+                periodoLabel={periodoLabel}
+                onIrACotizaciones={onIrACotizaciones}
+                formatCOP={formatCOP}
+              />
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
-
-      {/* CONTENIDO ANIMADO CON TRANSICIÓN SUAVE (FRAMER MOTION) */}
-      <AnimatePresence mode="wait">
-        {tabActiva === 'finanzas' && (
-          <motion.div
-            key="tab-finanzas"
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.22, ease: 'easeOut' }}
-            style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: '1.35rem', alignItems: 'center' }}
-          >
-            {/* Gráfico 1: Evolución Mensual */}
-            <div style={{ minHeight: '280px', position: 'relative', minWidth: 0 }}>
-              <div className="text-xs text-muted" style={{ fontWeight: 600, marginBottom: '0.5rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.25rem' }}>
-                <span>Evolución Histórica (Últimos 6 Meses)</span>
-                <span className="text-xs" style={{ color: 'var(--primary)', fontWeight: 600 }}>Alojamiento + Menús</span>
-              </div>
-              <div style={{ height: '240px' }}>
-                {/* Usamos Chart genérico para compatibilidad perfecta con combo bar y line */}
-                <Chart type="bar" data={dataFinanzas as any} options={optionsFinanzas} />
-              </div>
-            </div>
-
-            {/* Gráfico 2: Composición del Negocio */}
-            <div className="admin-chart-col-divider" style={{ minHeight: '280px', position: 'relative', borderLeft: '1px solid var(--border)', paddingLeft: '1.25rem', minWidth: 0 }}>
-              <div className="text-xs text-muted" style={{ fontWeight: 600, marginBottom: '0.5rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                <PieIcon size={14} /> Composición de Cartera y Cobros
-              </div>
-              <div style={{ height: '230px', position: 'relative' }}>
-                <Doughnut data={dataDistribucion} options={optionsDistribucion} />
-              </div>
-              <div style={{ textAlign: 'center', fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: '0.2rem' }}>
-                Total Cartera: <strong className="tabular-nums font-dashboard">{formatCOP(ingresosHospedaje + ingresosAlimentacion + saldoPendiente)}</strong>
-              </div>
-            </div>
-          </motion.div>
-        )}
-
-        {tabActiva === 'ocupacion' && (
-          <motion.div
-            key="tab-ocupacion"
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.22, ease: 'easeOut' }}
-          >
-            <div className="text-xs text-muted" style={{ fontWeight: 600, marginBottom: '0.75rem' }}>
-              Ranking de Fincas por Ingresos Generados y Volumen de Reservas
-            </div>
-            {topFincas.length === 0 ? (
-              <div style={{ padding: '2rem', textAlign: 'center', color: 'var(--text-muted)' }}>
-                No hay suficientes datos de reservas para calcular el ranking de fincas.
-              </div>
-            ) : (
-              <div style={{ height: '280px' }}>
-                <Bar data={dataFincas} options={optionsFincas} />
-              </div>
-            )}
-          </motion.div>
-        )}
-
-        {tabActiva === 'embudo' && (
-          <motion.div
-            key="tab-embudo"
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.22, ease: 'easeOut' }}
-            style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '1.35rem', alignItems: 'center' }}
-          >
-            <div style={{ minHeight: '260px', minWidth: 0 }}>
-              <div className="text-xs text-muted" style={{ fontWeight: 600, marginBottom: '0.5rem' }}>
-                Distribución de Estados en el Embudo de Ventas
-              </div>
-              <div style={{ height: isCompactViewport ? '260px' : '230px' }}>
-                <Doughnut data={dataEmbudo} options={optionsEmbudo} />
-              </div>
-            </div>
-
-            <div style={{ background: 'var(--surface-2)', padding: '1.25rem', borderRadius: '12px', border: '1px solid var(--border)' }}>
-              <div style={{ fontSize: '0.88rem', fontWeight: 700, marginBottom: '0.85rem', color: 'var(--text)' }}>
-                Efectividad Comercial
-              </div>
-              <div style={{ display: 'grid', gap: '0.75rem' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span className="text-xs text-muted">Total Solicitudes Registradas:</span>
-                  <span className="tabular-nums font-dashboard" style={{ fontWeight: 700 }}>{embudoCotizaciones?.total || 0}</span>
-                </div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span className="text-xs text-muted">Cotizaciones Ganadas / Confirmadas:</span>
-                  <span className="tabular-nums font-dashboard" style={{ fontWeight: 700, color: '#16a34a' }}>
-                    {(embudoCotizaciones?.data && embudoCotizaciones.data[3]) || 0}
-                  </span>
-                </div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span className="text-xs text-muted">Tasa de Conversión a Reserva:</span>
-                  <span className="dashboard-glow-badge tabular-nums font-dashboard" style={{ background: 'color-mix(in srgb, #16a34a 15%, transparent)', color: '#16a34a' }}>
-                    {embudoCotizaciones?.tasaConversion || 0}% de éxito
-                  </span>
-                </div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span className="text-xs text-muted">En Negociación / Pendientes:</span>
-                  <span className="tabular-nums font-dashboard" style={{ fontWeight: 700, color: '#f59e0b' }}>
-                    {((embudoCotizaciones?.data && embudoCotizaciones.data[1]) || 0) + ((embudoCotizaciones?.data && embudoCotizaciones.data[2]) || 0)}
-                  </span>
-                </div>
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
+    </section>
   );
 };

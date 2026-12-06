@@ -4,7 +4,7 @@ import orderBy from 'lodash/orderBy';
 import countBy from 'lodash/countBy';
 import round from 'lodash/round';
 import type { Reserva, CotizacionDB, Finca } from '../types';
-import { desglosarFinanzasReserva, tienePlanAlimentacionActivo } from '../types';
+import { desglosarFinanzasReserva, tienePlanAlimentacionActivo, resolverMetadatosFinca } from '../types';
 import type { DashboardPeriodo } from '../store/useAdminDashboardStore';
 
 export interface MetricasKPIResumen {
@@ -34,6 +34,9 @@ export interface SerieMensualFinanzas {
   alojamiento: number[];
   alimentacion: number[];
   saldosPendientes: number[];
+  comisionesBroker?: number[];
+  ingresoNetoAlojamiento?: number[];
+  reservasCount?: number[];
 }
 
 export interface RendimientoFincaItem {
@@ -51,6 +54,8 @@ export interface EmbudoCotizacionesData {
   porcentajes: number[];
   total: number;
   tasaConversion: number;
+  valorNegociacion?: number;
+  valorConfirmado?: number;
 }
 
 /**
@@ -228,10 +233,16 @@ export function calcularMetricasDashboard(
 }
 
 /**
- * Genera la serie cronológica mensual para el gráfico combinado de Chart.js
+ * Genera la serie cronológica mensual para los gráficos financieros (6 últimos meses).
+ * Soporta filtrado opcional por fincaId manteniendo compatibilidad hacia atrás.
  */
-export function generarSerieMensualFinanzas(reservas: Reserva[] = []): SerieMensualFinanzas {
-  const safeReservas = Array.isArray(reservas) ? reservas : [];
+export function generarSerieMensualFinanzas(
+  reservas: Reserva[] = [],
+  fincaId: string = 'todas'
+): SerieMensualFinanzas {
+  const safeReservas = (Array.isArray(reservas) ? reservas : []).filter(
+    (r) => r && (fincaId === 'todas' || r.finca_id === fincaId)
+  );
   const mesesNombres = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
   const hoy = new Date();
   const mesesLabels: string[] = [];
@@ -256,12 +267,17 @@ export function generarSerieMensualFinanzas(reservas: Reserva[] = []): SerieMens
   const alojamiento: number[] = [];
   const alimentacion: number[] = [];
   const saldosPendientes: number[] = [];
+  const comisionesBroker: number[] = [];
+  const ingresoNetoAlojamiento: number[] = [];
+  const reservasCount: number[] = [];
 
   mesesClaves.forEach((clave) => {
     const lista = reservasPorMes[clave] || [];
     let pagadoAloja = 0;
     let pagadoAlim = 0;
     let saldoTotal = 0;
+    let comisionAlojaMes = 0;
+    let activasOCompletadas = 0;
 
     lista.forEach((r) => {
       if (!r) return;
@@ -272,6 +288,17 @@ export function generarSerieMensualFinanzas(reservas: Reserva[] = []): SerieMens
         if (r.estado === 'activa') {
           saldoTotal += (fin.saldoConsolidado || 0);
         }
+        if (r.estado !== 'cancelada') {
+          activasOCompletadas++;
+          const fincaMeta = resolverMetadatosFinca(r.fincas || r.finca_snapshot, r.finca_id);
+          const pct = typeof r.comision_porcentaje === 'number'
+            ? r.comision_porcentaje
+            : (fincaMeta.porcentaje_comision ?? 10);
+          const montoComision = typeof r.comision_monto === 'number'
+            ? r.comision_monto
+            : Math.round((fin.subtotalAlojamiento || 0) * (pct / 100));
+          comisionAlojaMes += montoComision;
+        }
       } catch (e) {
         // Ignorar reserva corrupta
       }
@@ -280,6 +307,9 @@ export function generarSerieMensualFinanzas(reservas: Reserva[] = []): SerieMens
     alojamiento.push(pagadoAloja);
     alimentacion.push(pagadoAlim);
     saldosPendientes.push(saldoTotal);
+    ingresoNetoAlojamiento.push(comisionAlojaMes);
+    comisionesBroker.push(comisionAlojaMes + pagadoAlim);
+    reservasCount.push(activasOCompletadas);
   });
 
   return {
@@ -287,14 +317,23 @@ export function generarSerieMensualFinanzas(reservas: Reserva[] = []): SerieMens
     alojamiento,
     alimentacion,
     saldosPendientes,
+    comisionesBroker,
+    ingresoNetoAlojamiento,
+    reservasCount,
   };
 }
 
 /**
- * Calcula el rendimiento comparativo por cada Finca
+ * Calcula el rendimiento comparativo por cada Finca (soporta filtrado opcional por fincaId)
  */
-export function calcularRendimientoFincas(fincas: Finca[] = [], reservas: Reserva[] = []): RendimientoFincaItem[] {
-  const safeFincas = Array.isArray(fincas) ? fincas : [];
+export function calcularRendimientoFincas(
+  fincas: Finca[] = [],
+  reservas: Reserva[] = [],
+  fincaId: string = 'todas'
+): RendimientoFincaItem[] {
+  const safeFincas = (Array.isArray(fincas) ? fincas : []).filter(
+    (f) => f && (fincaId === 'todas' || f.id === fincaId)
+  );
   const safeReservas = Array.isArray(reservas) ? reservas : [];
   const reservasPorFinca = groupBy(safeReservas, 'finca_id');
 
@@ -355,15 +394,25 @@ export function calcularEmbudoCotizaciones(cotizaciones: CotizacionDB[] = []): E
       porcentajes: [0, 0, 0, 0, 0],
       total: 0,
       tasaConversion: 0,
+      valorNegociacion: 0,
+      valorConfirmado: 0,
     };
   }
 
   const conteo = countBy(safeCotizaciones, 'estado');
   const borrador = conteo['borrador'] || 0;
-  const cotizada = conteo['cotizada'] || 0;
+  const cotizada = (conteo['cotizada'] || 0) + (conteo['enviada'] || 0);
   const pendiente = conteo['pendiente'] || 0;
   const confirmada = conteo['confirmada'] || 0;
-  const rechazada = conteo['rechazada'] || 0;
+  const rechazada = (conteo['rechazada'] || 0) + (conteo['cancelada'] || 0) + (conteo['vencida'] || 0);
+
+  const valorNegociacion = safeCotizaciones
+    .filter((c) => c && ['borrador', 'cotizada', 'enviada', 'pendiente'].includes(c.estado))
+    .reduce((acc, c) => acc + (Number(c.total) || 0), 0);
+
+  const valorConfirmado = safeCotizaciones
+    .filter((c) => c && c.estado === 'confirmada')
+    .reduce((acc, c) => acc + (Number(c.total) || 0), 0);
 
   const data = [borrador, cotizada, pendiente, confirmada, rechazada];
   const porcentajes = data.map((val) => round((val / total) * 100, 1));
@@ -375,5 +424,7 @@ export function calcularEmbudoCotizaciones(cotizaciones: CotizacionDB[] = []): E
     porcentajes,
     total,
     tasaConversion,
+    valorNegociacion,
+    valorConfirmado,
   };
 }
