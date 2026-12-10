@@ -935,9 +935,10 @@ export const AdminConfiguracion: React.FC<AdminConfiguracionProps> = ({
               onSubirImagen={heroImgCtrl.handleSubirImagen}
               onGuardarUrlManual={heroImgCtrl.handleGuardarUrlManual}
               onEliminarImagen={heroImgCtrl.handleEliminarImagen}
-              previewEyebrow={contenidoSitio?.hero_eyebrow}
-              previewTitulo={contenidoSitio?.hero_titulo}
-              previewUbicacion={contenidoSitio?.hero_badge_ubicacion || undefined}
+              previewEyebrow={contenidoSitio?.hero_eyebrow ?? ''}
+              previewTitulo={contenidoSitio?.hero_titulo ?? ''}
+              previewUbicacion={contenidoSitio?.hero_badge_ubicacion ?? ''}
+              previewCtaTexto={contenidoSitio?.hero_cta_texto ?? ''}
             />
           </motion.div>
         )}

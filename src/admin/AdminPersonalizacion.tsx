@@ -458,71 +458,147 @@ export const AdminPersonalizacion: React.FC<AdminPersonalizacionProps> = (props)
             </div>
 
             <div style={{ display: 'grid', gap: '0.85rem' }}>
-              <div className="field">
-                <label>Eyebrow / Sub-etiqueta superior</label>
-                <input
-                  type="text"
-                  value={form.hero_eyebrow}
-                  onChange={e => handleChange('hero_eyebrow', e.target.value)}
-                  placeholder="Reserva directa sin comisiones"
-                />
+              <div
+                style={{
+                  padding: '0.65rem 0.85rem',
+                  borderRadius: 'var(--rad-xs, 8px)',
+                  background: 'color-mix(in srgb, var(--primary-bg) 55%, var(--surface-2))',
+                  border: '1px solid color-mix(in srgb, var(--primary) 28%, var(--border))',
+                  fontSize: '0.78rem',
+                  color: 'var(--text)',
+                  lineHeight: 1.45,
+                }}
+              >
+                <strong style={{ color: 'var(--primary)' }}>Edición dinámica:</strong> Puedes modificar o dejar vacío cualquier campo o etiqueta (sub-etiqueta, ubicación, subtítulo o botones). Al dejarlo vacío y guardar, el elemento desaparece por completo de la portada para darte mayor espacio visual.
+              </div>
+
+              <div className="form-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
+                <div className="field">
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem' }}>
+                    <label>Eyebrow / Sub-etiqueta superior</label>
+                    {(form.hero_eyebrow ?? '').length > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => handleChange('hero_eyebrow', '')}
+                        style={{ fontSize: '0.7rem', fontWeight: 700, color: 'var(--danger)', cursor: 'pointer', padding: '0.1rem 0.35rem' }}
+                        title="Ocultar esta etiqueta"
+                      >
+                        Ocultar
+                      </button>
+                    )}
+                  </div>
+                  <input
+                    type="text"
+                    value={form.hero_eyebrow ?? ''}
+                    onChange={e => handleChange('hero_eyebrow', e.target.value)}
+                    placeholder="Dejar vacío para ocultar (ej: Reserva directa sin comisiones)"
+                    className="text-base md:text-sm min-h-[44px]"
+                  />
+                </div>
+
+                <div className="field">
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem' }}>
+                    <label>Etiqueta de ubicación (Badge sobre la portada)</label>
+                    {(form.hero_badge_ubicacion ?? '').length > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => handleChange('hero_badge_ubicacion', '')}
+                        style={{ fontSize: '0.7rem', fontWeight: 700, color: 'var(--danger)', cursor: 'pointer', padding: '0.1rem 0.35rem' }}
+                        title="Ocultar esta etiqueta"
+                      >
+                        Ocultar
+                      </button>
+                    )}
+                  </div>
+                  <input
+                    type="text"
+                    value={form.hero_badge_ubicacion ?? ''}
+                    onChange={e => handleChange('hero_badge_ubicacion', e.target.value)}
+                    placeholder="Dejar vacío para ocultar (ej: Santa Elena, El Cerrito, Valle)"
+                    className="text-base md:text-sm min-h-[44px]"
+                  />
+                </div>
               </div>
 
               <div className="field">
-                <label>Título Principal</label>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem' }}>
+                  <label>Título Principal</label>
+                  {(form.hero_titulo ?? '').length > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => handleChange('hero_titulo', '')}
+                      style={{ fontSize: '0.7rem', fontWeight: 700, color: 'var(--danger)', cursor: 'pointer', padding: '0.1rem 0.35rem' }}
+                    >
+                      Ocultar
+                    </button>
+                  )}
+                </div>
                 <input
                   type="text"
-                  value={form.hero_titulo}
+                  value={form.hero_titulo ?? ''}
                   onChange={e => handleChange('hero_titulo', e.target.value)}
-                  placeholder="Tu escapada campestre empieza aquí"
+                  placeholder="Dejar vacío para ocultar el título"
+                  className="text-base md:text-sm min-h-[44px]"
                 />
               </div>
 
               <div className="field">
-                <label>Subtítulo o descripción persuasiva</label>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem' }}>
+                  <label>Subtítulo o descripción persuasiva</label>
+                  {(form.hero_subtitulo ?? '').length > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => handleChange('hero_subtitulo', '')}
+                      style={{ fontSize: '0.7rem', fontWeight: 700, color: 'var(--danger)', cursor: 'pointer', padding: '0.1rem 0.35rem' }}
+                    >
+                      Ocultar
+                    </button>
+                  )}
+                </div>
                 <textarea
                   rows={2}
-                  value={form.hero_subtitulo}
+                  value={form.hero_subtitulo ?? ''}
                   onChange={e => handleChange('hero_subtitulo', e.target.value)}
-                  placeholder="Describe la experiencia campestre para tus clientes..."
+                  placeholder="Dejar vacío para ocultar el subtítulo y liberar espacio..."
                   className="text-base md:text-sm"
                 />
               </div>
 
-              <div className="field">
-                <label>Etiqueta de ubicación destacada (Badge sobre la imagen)</label>
-                <input
-                  type="text"
-                  value={form.hero_badge_ubicacion || ''}
-                  onChange={e => handleChange('hero_badge_ubicacion', e.target.value)}
-                  placeholder="Santa Elena, El Cerrito, Valle"
-                  className="text-base md:text-sm"
-                />
-              </div>
-
-              <div className="form-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
+              <div className="form-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: '0.75rem' }}>
                 <div className="field">
-                  <label>Texto Botón Primario</label>
+                  <label>Botón Primario (Explorar)</label>
                   <input
                     type="text"
-                    value={form.hero_cta_texto}
+                    value={form.hero_cta_texto ?? ''}
                     onChange={e => handleChange('hero_cta_texto', e.target.value)}
-                    placeholder="Explorar fincas disponibles"
+                    placeholder="Dejar vacío para ocultar"
+                    className="text-base md:text-sm min-h-[44px]"
                   />
                 </div>
                 <div className="field">
-                  <label>Texto Botón Secundario</label>
+                  <label>Botón Presupuesto / Gráficos</label>
                   <input
                     type="text"
-                    value={form.hero_cta_secundario_texto}
+                    value={form.hero_cta_presupuesto_texto ?? ''}
+                    onChange={e => handleChange('hero_cta_presupuesto_texto', e.target.value)}
+                    placeholder="Dejar vacío para ocultar"
+                    className="text-base md:text-sm min-h-[44px]"
+                  />
+                </div>
+                <div className="field">
+                  <label>Botón Secundario (Gastronomía)</label>
+                  <input
+                    type="text"
+                    value={form.hero_cta_secundario_texto ?? ''}
                     onChange={e => handleChange('hero_cta_secundario_texto', e.target.value)}
-                    placeholder="Conocer gastronomía"
+                    placeholder="Dejar vacío para ocultar"
+                    className="text-base md:text-sm min-h-[44px]"
                   />
                 </div>
               </div>
 
               <div className="form-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
-                <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer' }}>
+                <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer', minHeight: '44px' }}>
                   <input
                     type="checkbox"
                     checked={form.hero_mostrar_metricas}
@@ -531,7 +607,7 @@ export const AdminPersonalizacion: React.FC<AdminPersonalizacionProps> = (props)
                   <span style={{ fontSize: 'var(--text-sm)', fontWeight: 600 }}>Mostrar métricas en vivo (fincas disponibles / ocupación)</span>
                 </label>
 
-                <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer' }}>
+                <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer', minHeight: '44px' }}>
                   <input
                     type="checkbox"
                     checked={form.hero_mostrar_pasos}
@@ -540,6 +616,41 @@ export const AdminPersonalizacion: React.FC<AdminPersonalizacionProps> = (props)
                   <span style={{ fontSize: 'var(--text-sm)', fontWeight: 600 }}>Mostrar los 3 pasos de reserva fácil</span>
                 </label>
               </div>
+
+              {form.hero_mostrar_metricas && form.hero_mostrar_pasos && (
+                <div className="form-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '0.75rem' }}>
+                  <div className="field">
+                    <label>Paso 1 (Métricas)</label>
+                    <input
+                      type="text"
+                      value={form.hero_paso_1 ?? ''}
+                      onChange={e => handleChange('hero_paso_1', e.target.value)}
+                      placeholder="Dejar vacío para ocultar"
+                      className="text-base md:text-sm min-h-[44px]"
+                    />
+                  </div>
+                  <div className="field">
+                    <label>Paso 2 (Métricas)</label>
+                    <input
+                      type="text"
+                      value={form.hero_paso_2 ?? ''}
+                      onChange={e => handleChange('hero_paso_2', e.target.value)}
+                      placeholder="Dejar vacío para ocultar"
+                      className="text-base md:text-sm min-h-[44px]"
+                    />
+                  </div>
+                  <div className="field">
+                    <label>Paso 3 (Métricas)</label>
+                    <input
+                      type="text"
+                      value={form.hero_paso_3 ?? ''}
+                      onChange={e => handleChange('hero_paso_3', e.target.value)}
+                      placeholder="Dejar vacío para ocultar"
+                      className="text-base md:text-sm min-h-[44px]"
+                    />
+                  </div>
+                </div>
+              )}
             </div>
           </div>
 
@@ -560,9 +671,10 @@ export const AdminPersonalizacion: React.FC<AdminPersonalizacionProps> = (props)
             onSubirImagen={heroImgCtrl.handleSubirImagen}
             onGuardarUrlManual={heroImgCtrl.handleGuardarUrlManual}
             onEliminarImagen={heroImgCtrl.handleEliminarImagen}
-            previewEyebrow={form.hero_eyebrow}
-            previewTitulo={form.hero_titulo}
-            previewUbicacion={form.hero_badge_ubicacion || undefined}
+            previewEyebrow={form.hero_eyebrow ?? ''}
+            previewTitulo={form.hero_titulo ?? ''}
+            previewUbicacion={form.hero_badge_ubicacion ?? ''}
+            previewCtaTexto={form.hero_cta_texto ?? ''}
           />
         </div>
       )}
@@ -657,9 +769,10 @@ export const AdminPersonalizacion: React.FC<AdminPersonalizacionProps> = (props)
             onSubirImagen={heroImgCtrl.handleSubirImagen}
             onGuardarUrlManual={heroImgCtrl.handleGuardarUrlManual}
             onEliminarImagen={heroImgCtrl.handleEliminarImagen}
-            previewEyebrow={form.hero_eyebrow}
-            previewTitulo={form.hero_titulo}
-            previewUbicacion={form.hero_badge_ubicacion || undefined}
+            previewEyebrow={form.hero_eyebrow ?? ''}
+            previewTitulo={form.hero_titulo ?? ''}
+            previewUbicacion={form.hero_badge_ubicacion ?? ''}
+            previewCtaTexto={form.hero_cta_texto ?? ''}
           />
         </div>
       )}
@@ -706,12 +819,37 @@ export const AdminPersonalizacion: React.FC<AdminPersonalizacionProps> = (props)
                 </div>
               </div>
 
+              <div className="form-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
+                <div className="field">
+                  <label>Título del Buscador / Filtros</label>
+                  <input
+                    type="text"
+                    value={form.filtros_titulo ?? ''}
+                    onChange={e => handleChange('filtros_titulo', e.target.value)}
+                    placeholder="Dejar vacío para ocultar"
+                    className="text-base md:text-sm min-h-[44px]"
+                  />
+                </div>
+                <div className="field">
+                  <label>Subtítulo del Buscador / Filtros</label>
+                  <input
+                    type="text"
+                    value={form.filtros_subtitulo ?? ''}
+                    onChange={e => handleChange('filtros_subtitulo', e.target.value)}
+                    placeholder="Dejar vacío para ocultar"
+                    className="text-base md:text-sm min-h-[44px]"
+                  />
+                </div>
+              </div>
+
               <div className="field">
                 <label>Subtítulo del Catálogo</label>
                 <input
                   type="text"
-                  value={form.catalogo_subtitulo}
+                  value={form.catalogo_subtitulo ?? ''}
                   onChange={e => handleChange('catalogo_subtitulo', e.target.value)}
+                  placeholder="Dejar vacío para ocultar"
+                  className="text-base md:text-sm min-h-[44px]"
                 />
               </div>
 
@@ -796,9 +934,10 @@ export const AdminPersonalizacion: React.FC<AdminPersonalizacionProps> = (props)
             onSubirImagen={heroImgCtrl.handleSubirImagen}
             onGuardarUrlManual={heroImgCtrl.handleGuardarUrlManual}
             onEliminarImagen={heroImgCtrl.handleEliminarImagen}
-            previewEyebrow={form.hero_eyebrow}
-            previewTitulo={form.hero_titulo}
-            previewUbicacion={form.hero_badge_ubicacion || undefined}
+            previewEyebrow={form.hero_eyebrow ?? ''}
+            previewTitulo={form.hero_titulo ?? ''}
+            previewUbicacion={form.hero_badge_ubicacion ?? ''}
+            previewCtaTexto={form.hero_cta_texto ?? ''}
           />
         </div>
       )}
@@ -912,9 +1051,10 @@ export const AdminPersonalizacion: React.FC<AdminPersonalizacionProps> = (props)
             onSubirImagen={heroImgCtrl.handleSubirImagen}
             onGuardarUrlManual={heroImgCtrl.handleGuardarUrlManual}
             onEliminarImagen={heroImgCtrl.handleEliminarImagen}
-            previewEyebrow={form.hero_eyebrow}
-            previewTitulo={form.hero_titulo}
-            previewUbicacion={form.hero_badge_ubicacion || undefined}
+            previewEyebrow={form.hero_eyebrow ?? ''}
+            previewTitulo={form.hero_titulo ?? ''}
+            previewUbicacion={form.hero_badge_ubicacion ?? ''}
+            previewCtaTexto={form.hero_cta_texto ?? ''}
           />
         </div>
       )}
@@ -984,9 +1124,10 @@ export const AdminPersonalizacion: React.FC<AdminPersonalizacionProps> = (props)
             onSubirImagen={heroImgCtrl.handleSubirImagen}
             onGuardarUrlManual={heroImgCtrl.handleGuardarUrlManual}
             onEliminarImagen={heroImgCtrl.handleEliminarImagen}
-            previewEyebrow={form.hero_eyebrow}
-            previewTitulo={form.hero_titulo}
-            previewUbicacion={form.hero_badge_ubicacion || undefined}
+            previewEyebrow={form.hero_eyebrow ?? ''}
+            previewTitulo={form.hero_titulo ?? ''}
+            previewUbicacion={form.hero_badge_ubicacion ?? ''}
+            previewCtaTexto={form.hero_cta_texto ?? ''}
           />
         </div>
       )}
@@ -1095,9 +1236,10 @@ export const AdminPersonalizacion: React.FC<AdminPersonalizacionProps> = (props)
             onSubirImagen={heroImgCtrl.handleSubirImagen}
             onGuardarUrlManual={heroImgCtrl.handleGuardarUrlManual}
             onEliminarImagen={heroImgCtrl.handleEliminarImagen}
-            previewEyebrow={form.hero_eyebrow}
-            previewTitulo={form.hero_titulo}
-            previewUbicacion={form.hero_badge_ubicacion || undefined}
+            previewEyebrow={form.hero_eyebrow ?? ''}
+            previewTitulo={form.hero_titulo ?? ''}
+            previewUbicacion={form.hero_badge_ubicacion ?? ''}
+            previewCtaTexto={form.hero_cta_texto ?? ''}
           />
         </div>
       )}
@@ -1164,9 +1306,10 @@ export const AdminPersonalizacion: React.FC<AdminPersonalizacionProps> = (props)
             onSubirImagen={heroImgCtrl.handleSubirImagen}
             onGuardarUrlManual={heroImgCtrl.handleGuardarUrlManual}
             onEliminarImagen={heroImgCtrl.handleEliminarImagen}
-            previewEyebrow={form.hero_eyebrow}
-            previewTitulo={form.hero_titulo}
-            previewUbicacion={form.hero_badge_ubicacion || undefined}
+            previewEyebrow={form.hero_eyebrow ?? ''}
+            previewTitulo={form.hero_titulo ?? ''}
+            previewUbicacion={form.hero_badge_ubicacion ?? ''}
+            previewCtaTexto={form.hero_cta_texto ?? ''}
           />
         </div>
       )}
@@ -1354,57 +1497,93 @@ export const AdminPersonalizacion: React.FC<AdminPersonalizacionProps> = (props)
                       />
                     </>
                   )}
-                  <div
-                    style={{
-                      position: 'relative',
-                      zIndex: 2,
-                      textAlign: form.hero_imagen_url ? 'left' : 'center',
-                    }}
-                  >
-                    <span
-                      style={{
-                        fontSize: '0.72rem',
-                        fontWeight: 700,
-                        color: previewIsInmersiva ? '#fdfcf8' : 'var(--primary)',
-                        textTransform: 'uppercase',
-                      }}
-                    >
-                      {form.hero_eyebrow}
-                    </span>
-                    <h1
-                      style={{
-                        fontSize: previewDevice === 'mobile' ? '1.45rem' : '2rem',
-                        margin: '0.45rem 0',
-                        fontWeight: 800,
-                        color: previewIsInmersiva ? '#fdfcf8' : 'var(--text)',
-                      }}
-                    >
-                      {form.hero_titulo}
-                    </h1>
-                    <p
-                      style={{
-                        fontSize: '0.86rem',
-                        color: previewIsInmersiva
-                          ? 'rgba(245,242,235,0.88)'
-                          : 'var(--text-muted)',
-                        maxWidth: '580px',
-                        margin: form.hero_imagen_url ? '0 0 1rem 0' : '0 auto 1.15rem auto',
-                      }}
-                    >
-                      {form.hero_subtitulo}
-                    </p>
                     <div
                       style={{
-                        display: 'flex',
-                        gap: '0.5rem',
-                        flexWrap: 'wrap',
-                        justifyContent: form.hero_imagen_url ? 'flex-start' : 'center',
+                        position: 'relative',
+                        zIndex: 2,
+                        textAlign: form.hero_imagen_url ? 'left' : 'center',
                       }}
                     >
-                      <button className="btn btn-primary btn-sm">{form.hero_cta_texto}</button>
-                      <button className="btn btn-outline btn-sm">{form.hero_cta_secundario_texto}</button>
+                      {((form.hero_eyebrow ?? '').trim() || (form.hero_badge_ubicacion ?? '').trim()) && (
+                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', alignItems: 'center', justifyContent: form.hero_imagen_url ? 'flex-start' : 'center' }}>
+                          {(form.hero_eyebrow ?? '').trim() && (
+                            <span
+                              style={{
+                                fontSize: '0.72rem',
+                                fontWeight: 700,
+                                color: previewIsInmersiva ? '#fdfcf8' : 'var(--primary)',
+                                textTransform: 'uppercase',
+                              }}
+                            >
+                              {form.hero_eyebrow}
+                            </span>
+                          )}
+                          {(form.hero_badge_ubicacion ?? '').trim() && (
+                            <span
+                              style={{
+                                fontSize: '0.68rem',
+                                fontWeight: 600,
+                                padding: '0.15rem 0.5rem',
+                                borderRadius: '999px',
+                                background: previewIsInmersiva ? 'rgba(20,18,16,0.48)' : 'var(--surface-2)',
+                                border: '1px solid var(--border)',
+                                color: previewIsInmersiva ? '#fdfcf8' : 'var(--text-muted)',
+                              }}
+                            >
+                              {form.hero_badge_ubicacion}
+                            </span>
+                          )}
+                        </div>
+                      )}
+                      {(form.hero_titulo ?? '').trim() && (
+                        <h1
+                          style={{
+                            fontSize: previewDevice === 'mobile' ? '1.45rem' : '2rem',
+                            margin: ((form.hero_eyebrow ?? '').trim() || (form.hero_badge_ubicacion ?? '').trim()) ? '0.45rem 0' : '0 0 0.45rem 0',
+                            fontWeight: 800,
+                            color: previewIsInmersiva ? '#fdfcf8' : 'var(--text)',
+                          }}
+                        >
+                          {form.hero_titulo}
+                        </h1>
+                      )}
+                      {(form.hero_subtitulo ?? '').trim() && (
+                        <p
+                          style={{
+                            fontSize: '0.86rem',
+                            color: previewIsInmersiva
+                              ? 'rgba(245,242,235,0.88)'
+                              : 'var(--text-muted)',
+                            maxWidth: '580px',
+                            margin: form.hero_imagen_url ? '0 0 1rem 0' : '0 auto 1.15rem auto',
+                          }}
+                        >
+                          {form.hero_subtitulo}
+                        </p>
+                      )}
+                      {((form.hero_cta_texto ?? '').trim() ||
+                        (form.hero_cta_presupuesto_texto ?? '').trim() ||
+                        (form.hero_cta_secundario_texto ?? '').trim()) && (
+                        <div
+                          style={{
+                            display: 'flex',
+                            gap: '0.5rem',
+                            flexWrap: 'wrap',
+                            justifyContent: form.hero_imagen_url ? 'flex-start' : 'center',
+                          }}
+                        >
+                          {(form.hero_cta_texto ?? '').trim() && (
+                            <button type="button" className="btn btn-primary btn-sm">{form.hero_cta_texto}</button>
+                          )}
+                          {(form.hero_cta_presupuesto_texto ?? '').trim() && (
+                            <button type="button" className="btn btn-outline btn-sm">{form.hero_cta_presupuesto_texto}</button>
+                          )}
+                          {(form.hero_cta_secundario_texto ?? '').trim() && (
+                            <button type="button" className="btn btn-outline btn-sm">{form.hero_cta_secundario_texto}</button>
+                          )}
+                        </div>
+                      )}
                     </div>
-                  </div>
                   {form.hero_imagen_url && !previewIsInmersiva && (
                     <div
                       style={{
@@ -1492,9 +1671,10 @@ export const AdminPersonalizacion: React.FC<AdminPersonalizacionProps> = (props)
             onSubirImagen={heroImgCtrl.handleSubirImagen}
             onGuardarUrlManual={heroImgCtrl.handleGuardarUrlManual}
             onEliminarImagen={heroImgCtrl.handleEliminarImagen}
-            previewEyebrow={form.hero_eyebrow}
-            previewTitulo={form.hero_titulo}
-            previewUbicacion={form.hero_badge_ubicacion || undefined}
+            previewEyebrow={form.hero_eyebrow ?? ''}
+            previewTitulo={form.hero_titulo ?? ''}
+            previewUbicacion={form.hero_badge_ubicacion ?? ''}
+            previewCtaTexto={form.hero_cta_texto ?? ''}
           />
         </div>
       )}

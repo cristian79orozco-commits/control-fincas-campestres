@@ -39,6 +39,7 @@ interface HeroImageConfigCardProps {
   previewEyebrow?: string;
   previewTitulo?: string;
   previewUbicacion?: string;
+  previewCtaTexto?: string;
 }
 
 const ESTILOS_OPCIONES: {
@@ -100,11 +101,16 @@ export const HeroImageConfigCard: React.FC<HeroImageConfigCardProps> = ({
   previewEyebrow = 'RESERVA DIRECTA',
   previewTitulo = 'Encuentra tu finca ideal aquí',
   previewUbicacion = 'Santa Elena, El Cerrito, Valle',
+  previewCtaTexto = 'Explorar fincas disponibles',
 }) => {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [previewMode, setPreviewMode] = useState<'desktop' | 'mobile'>('desktop');
   const ocupado = subiendo || guardandoUrl;
   const objectPosition = resolveHeroObjectPosition(posicion);
+  const eyebrowText = previewEyebrow.trim();
+  const tituloText = previewTitulo.trim();
+  const ubicacionText = previewUbicacion.trim();
+  const ctaText = previewCtaTexto.trim();
 
   const renderPreviewContent = () => {
     const isMobile = previewMode === 'mobile';
@@ -125,20 +131,31 @@ export const HeroImageConfigCard: React.FC<HeroImageConfigCardProps> = ({
           ? 'linear-gradient(90deg, var(--surface-2) 0%, color-mix(in srgb, var(--surface-2) 90%, transparent) 24%, color-mix(in srgb, var(--surface-2) 30%, transparent) 52%, transparent 76%)'
           : 'linear-gradient(90deg, var(--surface-2) 0%, color-mix(in srgb, var(--surface-2) 76%, transparent) 18%, transparent 48%)';
 
+    const scrimMovilInmersivo =
+      contraste === 'suave'
+        ? 'linear-gradient(180deg, rgba(14,13,11,0.08) 0%, rgba(14,13,11,0.22) 45%, rgba(14,13,11,0.72) 100%)'
+        : contraste === 'intenso'
+          ? 'linear-gradient(180deg, rgba(14,13,11,0.34) 0%, rgba(14,13,11,0.58) 46%, rgba(14,13,11,0.92) 100%)'
+          : 'linear-gradient(180deg, rgba(14,13,11,0.16) 0%, rgba(14,13,11,0.36) 44%, rgba(14,13,11,0.84) 100%)';
+
     if (isMobile) {
       return (
         <div
           style={{
             width: '100%',
             maxWidth: '280px',
+            minHeight: isInmersiva ? '215px' : 'auto',
             margin: '0 auto',
-            borderRadius: '18px',
+            borderRadius: isInmersiva ? '16px 16px 22px 22px' : '18px',
             border: '1.5px solid var(--border)',
             background: 'var(--surface)',
             overflow: 'hidden',
             position: 'relative',
             padding: isVitrina ? '0.65rem' : '0',
-            boxShadow: 'var(--sh-sm)',
+            boxShadow: 'var(--sh-md)',
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: isInmersiva ? 'flex-end' : 'flex-start',
           }}
         >
           {imagenUrl && estilo !== 'inmersiva' && (
@@ -178,7 +195,7 @@ export const HeroImageConfigCard: React.FC<HeroImageConfigCardProps> = ({
                   }}
                 />
               )}
-              {isVitrina && previewUbicacion && (
+              {isVitrina && ubicacionText && (
                 <span
                   style={{
                     position: 'absolute',
@@ -195,7 +212,7 @@ export const HeroImageConfigCard: React.FC<HeroImageConfigCardProps> = ({
                     color: 'var(--text)',
                   }}
                 >
-                  <MapPinned size={9} style={{ color: 'var(--primary)' }} /> {previewUbicacion}
+                  <MapPinned size={9} style={{ color: 'var(--primary)' }} /> {ubicacionText}
                 </span>
               )}
             </div>
@@ -219,66 +236,95 @@ export const HeroImageConfigCard: React.FC<HeroImageConfigCardProps> = ({
                 style={{
                   position: 'absolute',
                   inset: 0,
-                  background:
-                    'linear-gradient(180deg, rgba(16,15,13,0.48) 0%, rgba(16,15,13,0.82) 100%)',
+                  background: scrimMovilInmersivo,
                 }}
               />
             </>
           )}
 
-          <div
-            style={{
-              position: 'relative',
-              zIndex: 2,
-              padding: isVitrina ? '0 0.2rem 0.2rem' : '0.85rem',
-            }}
-          >
-            <span
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.25rem',
-                padding: '0.16rem 0.48rem',
-                borderRadius: '999px',
-                background: isInmersiva ? 'rgba(255,255,255,0.16)' : 'var(--primary-bg)',
-                color: isInmersiva ? '#fdfcf8' : 'var(--primary)',
-                fontSize: '0.56rem',
-                fontWeight: 800,
-                textTransform: 'uppercase',
-              }}
-            >
-              <Sparkles size={9} /> {previewEyebrow}
-            </span>
+          {(eyebrowText || ubicacionText || tituloText || ctaText) && (
             <div
               style={{
-                marginTop: '0.35rem',
-                fontFamily: 'var(--font-display)',
-                fontSize: '1.08rem',
-                fontWeight: 700,
-                lineHeight: 1.12,
-                color: isInmersiva ? '#fdfcf8' : 'var(--text)',
+                position: 'relative',
+                zIndex: 2,
+                padding: isVitrina ? '0 0.2rem 0.2rem' : '0.85rem',
               }}
             >
-              {previewTitulo}
+              {(eyebrowText || ubicacionText) && (
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.28rem', alignItems: 'center' }}>
+                  {eyebrowText && (
+                    <span
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '0.25rem',
+                        padding: '0.16rem 0.48rem',
+                        borderRadius: '999px',
+                        background: isInmersiva ? 'rgba(255,255,255,0.16)' : 'var(--primary-bg)',
+                        color: isInmersiva ? '#fdfcf8' : 'var(--primary)',
+                        fontSize: '0.54rem',
+                        fontWeight: 800,
+                        textTransform: 'uppercase',
+                      }}
+                    >
+                      <Sparkles size={9} /> {eyebrowText}
+                    </span>
+                  )}
+                  {ubicacionText && (
+                    <span
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '0.22rem',
+                        padding: '0.16rem 0.45rem',
+                        borderRadius: '999px',
+                        background: isInmersiva ? 'rgba(20,18,16,0.48)' : 'var(--surface-2)',
+                        border: isInmersiva ? '1px solid rgba(255,255,255,0.2)' : '1px solid var(--border)',
+                        color: isInmersiva ? '#fdfcf8' : 'var(--text)',
+                        fontSize: '0.52rem',
+                        fontWeight: 700,
+                      }}
+                    >
+                      <MapPinned size={8} style={{ color: 'var(--accent)' }} /> {ubicacionText}
+                    </span>
+                  )}
+                </div>
+              )}
+              {tituloText && (
+                <div
+                  style={{
+                    marginTop: eyebrowText || ubicacionText ? '0.35rem' : 0,
+                    fontFamily: 'var(--font-display)',
+                    fontSize: '1.06rem',
+                    fontWeight: 700,
+                    lineHeight: 1.12,
+                    color: isInmersiva ? '#fdfcf8' : 'var(--text)',
+                  }}
+                >
+                  {tituloText}
+                </div>
+              )}
+              {ctaText && (
+                <div
+                  style={{
+                    marginTop: '0.48rem',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    width: '100%',
+                    padding: '0.38rem 0.6rem',
+                    borderRadius: '8px',
+                    background: 'var(--primary)',
+                    color: '#fff',
+                    fontSize: '0.62rem',
+                    fontWeight: 700,
+                  }}
+                >
+                  {ctaText}
+                </div>
+              )}
             </div>
-            <div
-              style={{
-                marginTop: '0.5rem',
-                display: 'inline-flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                width: '100%',
-                padding: '0.38rem 0.6rem',
-                borderRadius: '8px',
-                background: 'var(--primary)',
-                color: '#fff',
-                fontSize: '0.64rem',
-                fontWeight: 700,
-              }}
-            >
-              Explorar fincas disponibles
-            </div>
-          </div>
+          )}
         </div>
       );
     }
@@ -365,35 +411,61 @@ export const HeroImageConfigCard: React.FC<HeroImageConfigCardProps> = ({
             maxWidth: isVitrina ? '100%' : '58%',
           }}
         >
-          <span
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '0.3rem',
-              padding: '0.22rem 0.58rem',
-              borderRadius: '999px',
-              background: isInmersiva ? 'rgba(255,255,255,0.16)' : 'var(--primary-bg)',
-              color: isInmersiva ? '#fdfcf8' : 'var(--primary)',
-              fontSize: '0.62rem',
-              fontWeight: 800,
-              textTransform: 'uppercase',
-              letterSpacing: '0.03em',
-            }}
-          >
-            <Sparkles size={10} /> {previewEyebrow}
-          </span>
-          <div
-            style={{
-              marginTop: '0.45rem',
-              fontFamily: 'var(--font-display)',
-              fontSize: '1.3rem',
-              fontWeight: 700,
-              lineHeight: 1.12,
-              color: isInmersiva ? '#fdfcf8' : 'var(--text)',
-            }}
-          >
-            {previewTitulo}
-          </div>
+          {(eyebrowText || ubicacionText) && (
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem', alignItems: 'center' }}>
+              {eyebrowText && (
+                <span
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '0.3rem',
+                    padding: '0.22rem 0.58rem',
+                    borderRadius: '999px',
+                    background: isInmersiva ? 'rgba(255,255,255,0.16)' : 'var(--primary-bg)',
+                    color: isInmersiva ? '#fdfcf8' : 'var(--primary)',
+                    fontSize: '0.62rem',
+                    fontWeight: 800,
+                    textTransform: 'uppercase',
+                    letterSpacing: '0.03em',
+                  }}
+                >
+                  <Sparkles size={10} /> {eyebrowText}
+                </span>
+              )}
+              {ubicacionText && (
+                <span
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '0.26rem',
+                    padding: '0.22rem 0.55rem',
+                    borderRadius: '999px',
+                    background: isInmersiva ? 'rgba(20,18,16,0.48)' : 'var(--surface)',
+                    border: isInmersiva ? '1px solid rgba(255,255,255,0.22)' : '1px solid var(--border)',
+                    color: isInmersiva ? '#fdfcf8' : 'var(--text)',
+                    fontSize: '0.6rem',
+                    fontWeight: 700,
+                  }}
+                >
+                  <MapPinned size={10} style={{ color: 'var(--accent)' }} /> {ubicacionText}
+                </span>
+              )}
+            </div>
+          )}
+          {tituloText && (
+            <div
+              style={{
+                marginTop: eyebrowText || ubicacionText ? '0.45rem' : 0,
+                fontFamily: 'var(--font-display)',
+                fontSize: '1.3rem',
+                fontWeight: 700,
+                lineHeight: 1.12,
+                color: isInmersiva ? '#fdfcf8' : 'var(--text)',
+              }}
+            >
+              {tituloText}
+            </div>
+          )}
           <div
             style={{
               marginTop: '0.32rem',
@@ -404,33 +476,22 @@ export const HeroImageConfigCard: React.FC<HeroImageConfigCardProps> = ({
           >
             Así lucirá tu fotografía en el encabezado principal del cliente.
           </div>
-          <div style={{ marginTop: '0.65rem', display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
-            <span
-              style={{
-                padding: '0.3rem 0.65rem',
-                borderRadius: '8px',
-                background: 'var(--primary)',
-                color: '#fff',
-                fontSize: '0.64rem',
-                fontWeight: 700,
-              }}
-            >
-              Explorar fincas
-            </span>
-            <span
-              style={{
-                padding: '0.3rem 0.6rem',
-                borderRadius: '8px',
-                border: isInmersiva ? '1px solid rgba(255,255,255,0.3)' : '1px solid var(--border)',
-                color: isInmersiva ? '#fdfcf8' : 'var(--text)',
-                background: isInmersiva ? 'rgba(20,18,16,0.45)' : 'var(--surface)',
-                fontSize: '0.64rem',
-                fontWeight: 600,
-              }}
-            >
-              Presupuesto
-            </span>
-          </div>
+          {ctaText && (
+            <div style={{ marginTop: '0.65rem', display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
+              <span
+                style={{
+                  padding: '0.3rem 0.65rem',
+                  borderRadius: '8px',
+                  background: 'var(--primary)',
+                  color: '#fff',
+                  fontSize: '0.64rem',
+                  fontWeight: 700,
+                }}
+              >
+                {ctaText}
+              </span>
+            </div>
+          )}
         </div>
 
         {/* Columna derecha Vitrina Editorial o Estado vacío */}
@@ -469,7 +530,7 @@ export const HeroImageConfigCard: React.FC<HeroImageConfigCardProps> = ({
                       : 'linear-gradient(to top, rgba(16,15,13,0.58) 0%, transparent 100%)',
               }}
             />
-            {previewUbicacion && (
+            {ubicacionText && (
               <span
                 style={{
                   position: 'absolute',
@@ -486,7 +547,7 @@ export const HeroImageConfigCard: React.FC<HeroImageConfigCardProps> = ({
                   color: 'var(--text)',
                 }}
               >
-                <MapPinned size={10} style={{ color: 'var(--primary)' }} /> {previewUbicacion}
+                <MapPinned size={10} style={{ color: 'var(--primary)' }} /> {ubicacionText}
               </span>
             )}
           </div>

@@ -198,14 +198,22 @@ export const App: React.FC = () => {
                 const el = document.getElementById('catalogo');
                 if (el) el.scrollIntoView({ behavior: 'smooth' });
               }}
-              onMenusClick={() => {
-                const el = document.getElementById('seccion-menus');
-                if (el) el.scrollIntoView({ behavior: 'smooth' });
-              }}
-              onVisualClick={() => {
-                const el = document.getElementById('graficos');
-                if (el) el.scrollIntoView({ behavior: 'smooth' });
-              }}
+              onMenusClick={
+                contenidoSitio.menus_visible !== false
+                  ? () => {
+                      const el = document.getElementById('seccion-menus');
+                      if (el) el.scrollIntoView({ behavior: 'smooth' });
+                    }
+                  : undefined
+              }
+              onVisualClick={
+                contenidoSitio.graficos_visible !== false
+                  ? () => {
+                      const el = document.getElementById('graficos');
+                      if (el) el.scrollIntoView({ behavior: 'smooth' });
+                    }
+                  : undefined
+              }
               onPortalClick={() => setModalConsultaOpen(true)}
             />
           );

@@ -336,14 +336,24 @@ const CatalogComponent: React.FC<CatalogProps> = ({
     ordenPor !== 'recomendado'
   );
 
-  // Textos y visibilidad configurables
+  // Textos y visibilidad configurables (respeta cadenas vacías "" para permitir ocultar etiquetas)
   const filtrosVisible = contenido?.filtros_visible ?? true;
-  const filtrosTitulo = contenido?.filtros_titulo || 'Buscar disponibilidad y fincas';
-  const filtrosSubtitulo = contenido?.filtros_subtitulo || 'Filtra por fechas de entrada, capacidad y comodidades para tu estancia';
+  const filtrosTitulo = (contenido && contenido.filtros_titulo !== undefined)
+    ? (contenido.filtros_titulo ?? '').trim()
+    : 'Buscar disponibilidad y fincas';
+  const filtrosSubtitulo = (contenido && contenido.filtros_subtitulo !== undefined)
+    ? (contenido.filtros_subtitulo ?? '').trim()
+    : 'Filtra por fechas de entrada, capacidad y comodidades para tu estancia';
   const catalogoVisible = contenido?.catalogo_visible ?? true;
-  const catalogoTitulo = contenido?.catalogo_titulo || 'Fincas campestres disponibles';
-  const catalogoSubtitulo = contenido?.catalogo_subtitulo || 'Explora nuestras propiedades campestres con información y fotos de primera mano';
-  const catalogoVacioTexto = contenido?.catalogo_vacio_texto || 'No se encontraron fincas disponibles para los criterios seleccionados.';
+  const catalogoTitulo = (contenido && contenido.catalogo_titulo !== undefined)
+    ? (contenido.catalogo_titulo ?? '').trim()
+    : 'Fincas campestres disponibles';
+  const catalogoSubtitulo = (contenido && contenido.catalogo_subtitulo !== undefined)
+    ? (contenido.catalogo_subtitulo ?? '').trim()
+    : 'Explora nuestras propiedades campestres con información y fotos de primera mano';
+  const catalogoVacioTexto = (contenido && contenido.catalogo_vacio_texto !== undefined)
+    ? (contenido.catalogo_vacio_texto ?? '').trim()
+    : 'No se encontraron fincas disponibles para los criterios seleccionados.';
   const mostrarBadges = contenido?.catalogo_mostrar_badges ?? true;
   const mostrarPrecioTotal = contenido?.catalogo_mostrar_precio_total ?? true;
 
@@ -395,12 +405,16 @@ const CatalogComponent: React.FC<CatalogProps> = ({
                   <Filter size={18} />
                 </span>
                 <div>
-                  <h2 style={{ fontSize: '1.15rem', fontWeight: 800, margin: 0, color: 'var(--text)', letterSpacing: '-0.01em' }}>
-                    {filtrosTitulo}
-                  </h2>
-                  <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', margin: '0.15rem 0 0 0' }}>
-                    {filtrosSubtitulo}
-                  </p>
+                  {filtrosTitulo && (
+                    <h2 style={{ fontSize: '1.15rem', fontWeight: 800, margin: 0, color: 'var(--text)', letterSpacing: '-0.01em' }}>
+                      {filtrosTitulo}
+                    </h2>
+                  )}
+                  {filtrosSubtitulo && (
+                    <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', margin: filtrosTitulo ? '0.15rem 0 0 0' : 0 }}>
+                      {filtrosSubtitulo}
+                    </p>
+                  )}
                 </div>
               </div>
             </div>
@@ -701,17 +715,21 @@ const CatalogComponent: React.FC<CatalogProps> = ({
                 >
                   <Home size={18} />
                 </span>
-                <h2 style={{ fontSize: '1.3rem', fontWeight: 800, margin: 0, color: 'var(--text)', letterSpacing: '-0.02em' }}>
-                  {catalogoTitulo}
-                </h2>
+                {catalogoTitulo && (
+                  <h2 style={{ fontSize: '1.3rem', fontWeight: 800, margin: 0, color: 'var(--text)', letterSpacing: '-0.02em' }}>
+                    {catalogoTitulo}
+                  </h2>
+                )}
                 <span className="badge-pro-avail" style={{ fontSize: '0.7rem' }}>
                   <span className="pulse-dot" />
                   {fincasFiltradas.length} disponible{fincasFiltradas.length !== 1 ? 's' : ''}
                 </span>
               </div>
-              <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', margin: '0.25rem 0 0 0', lineHeight: 1.5 }}>
-                {catalogoSubtitulo}
-              </p>
+              {catalogoSubtitulo && (
+                <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', margin: '0.25rem 0 0 0', lineHeight: 1.5 }}>
+                  {catalogoSubtitulo}
+                </p>
+              )}
             </div>
 
             {/* Selector de Modo de Vista High-End (Grid 3D vs Lista) */}

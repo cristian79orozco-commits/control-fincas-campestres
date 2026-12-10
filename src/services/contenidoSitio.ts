@@ -30,6 +30,7 @@ export const CONTENIDO_SITIO_DEFAULT: ContenidoSitio = {
   hero_titulo: 'Tu escapada campestre empieza aquí',
   hero_subtitulo: 'Elige la finca ideal en Santa Elena, consulta la disponibilidad en tiempo real en nuestro calendario y cotiza tu reserva instantáneamente por WhatsApp.',
   hero_cta_texto: 'Explorar fincas disponibles',
+  hero_cta_presupuesto_texto: 'Presupuesto',
   hero_cta_secundario_texto: 'Conocer gastronomía',
   hero_mostrar_metricas: true,
   hero_mostrar_pasos: true,
@@ -183,6 +184,7 @@ export const CAMPOS_EXTENDIDOS_PERSONALIZACION = [
   'hero_imagen_estilo',
   'hero_imagen_posicion',
   'hero_imagen_contraste',
+  'hero_cta_presupuesto_texto',
 ] as const;
 
 export function extraerCamposExtendidos(datos: Partial<ContenidoSitio>): Record<string, any> {
@@ -225,16 +227,18 @@ export function normalizeContenidoSitio(raw: any, backupExtra?: any): ContenidoS
 
   merged.orden_secciones = orden;
   merged.graficos_visible = source.graficos_visible ?? true;
-  merged.graficos_titulo = source.graficos_titulo || CONTENIDO_SITIO_DEFAULT.graficos_titulo;
-  merged.graficos_subtitulo = source.graficos_subtitulo || CONTENIDO_SITIO_DEFAULT.graficos_subtitulo;
+  merged.graficos_titulo = source.graficos_titulo ?? CONTENIDO_SITIO_DEFAULT.graficos_titulo;
+  merged.graficos_subtitulo = source.graficos_subtitulo ?? CONTENIDO_SITIO_DEFAULT.graficos_subtitulo;
   merged.graficos_tipo = source.graficos_tipo || 'ambos';
   merged.comparador_visible = source.comparador_visible ?? true;
-  merged.comparador_titulo = source.comparador_titulo || CONTENIDO_SITIO_DEFAULT.comparador_titulo;
-  merged.comparador_subtitulo = source.comparador_subtitulo || CONTENIDO_SITIO_DEFAULT.comparador_subtitulo;
+  merged.comparador_titulo = source.comparador_titulo ?? CONTENIDO_SITIO_DEFAULT.comparador_titulo;
+  merged.comparador_subtitulo = source.comparador_subtitulo ?? CONTENIDO_SITIO_DEFAULT.comparador_subtitulo;
   merged.portal_cliente_visible = source.portal_cliente_visible ?? true;
   merged.catalogo_vista_predeterminada = source.catalogo_vista_predeterminada || 'grid';
   merged.catalogo_mostrar_badges = source.catalogo_mostrar_badges ?? true;
   merged.catalogo_mostrar_precio_total = source.catalogo_mostrar_precio_total ?? true;
+  merged.hero_cta_presupuesto_texto =
+    source.hero_cta_presupuesto_texto ?? CONTENIDO_SITIO_DEFAULT.hero_cta_presupuesto_texto;
   merged.hero_imagen_estilo =
     source.hero_imagen_estilo === 'panoramica' ? 'panoramica' : 'inmersiva';
   merged.hero_imagen_posicion = source.hero_imagen_posicion || 'center';

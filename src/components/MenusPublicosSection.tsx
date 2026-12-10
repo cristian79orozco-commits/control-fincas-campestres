@@ -88,16 +88,20 @@ export const MenusPublicosSection: React.FC<MenusPublicosSectionProps> = React.m
         <div style={{ minWidth: 0, flex: '1 1 240px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', flexWrap: 'wrap' }}>
             <UtensilsCrossed size={20} style={{ color: 'var(--primary)', flexShrink: 0 }} />
-            <h2 style={{ fontSize: '1.1rem', fontWeight: 700, margin: 0, color: 'var(--text)', wordBreak: 'break-word' }}>
-              {titulo || 'Gastronomía y Menús Campestres'}
-            </h2>
+            {(titulo !== undefined ? titulo : 'Gastronomía y Menús Campestres') && (
+              <h2 style={{ fontSize: '1.1rem', fontWeight: 700, margin: 0, color: 'var(--text)', wordBreak: 'break-word' }}>
+                {titulo !== undefined ? titulo : 'Gastronomía y Menús Campestres'}
+              </h2>
+            )}
             <span className="status-badge s-avail" style={{ fontSize: '0.72rem', flexShrink: 0 }}>
               {menusActivos.length} opción{menusActivos.length !== 1 ? 'es' : ''}
             </span>
           </div>
-          <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: '0.2rem', lineHeight: 1.5, wordBreak: 'break-word' }}>
-            {subtitulo || 'Platos típicos al fogón de leña, asados campestres y desayunos tradicionales'}
-          </div>
+          {(subtitulo !== undefined ? subtitulo : 'Platos típicos al fogón de leña, asados campestres y desayunos tradicionales') && (
+            <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: '0.2rem', lineHeight: 1.5, wordBreak: 'break-word' }}>
+              {subtitulo !== undefined ? subtitulo : 'Platos típicos al fogón de leña, asados campestres y desayunos tradicionales'}
+            </div>
+          )}
         </div>
 
         <div className="menus-publicos-header-actions">

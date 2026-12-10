@@ -25,21 +25,28 @@ export const FaqSection: React.FC<FaqSectionProps> = ({
     setOpenIndex(prev => (prev === idx ? null : idx));
   };
 
+  const tituloLimpio = (titulo ?? '').trim();
+  const subtituloLimpio = (subtitulo ?? '').trim();
+
   return (
     <section className="faq-section" style={{ margin: '2.5rem 0' }}>
-      <ScrollReveal variant="slide-up" className="sec-header" style={{ marginBottom: '1.2rem', textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-          <HelpCircle size={20} style={{ color: 'var(--primary)' }} />
-          <h2 className="sec-title" style={{ fontSize: 'var(--text-lg)', fontWeight: 700, margin: 0 }}>
-            {titulo}
-          </h2>
-        </div>
-        {subtitulo && (
-          <p className="sec-sub" style={{ maxWidth: '640px', margin: '0.3rem auto 0 auto' }}>
-            {subtitulo}
-          </p>
-        )}
-      </ScrollReveal>
+      {(tituloLimpio || subtituloLimpio) && (
+        <ScrollReveal variant="slide-up" className="sec-header" style={{ marginBottom: '1.2rem', textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+          {tituloLimpio && (
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+              <HelpCircle size={20} style={{ color: 'var(--primary)' }} />
+              <h2 className="sec-title" style={{ fontSize: 'var(--text-lg)', fontWeight: 700, margin: 0 }}>
+                {tituloLimpio}
+              </h2>
+            </div>
+          )}
+          {subtituloLimpio && (
+            <p className="sec-sub" style={{ maxWidth: '640px', margin: tituloLimpio ? '0.3rem auto 0 auto' : '0 auto' }}>
+              {subtituloLimpio}
+            </p>
+          )}
+        </ScrollReveal>
+      )}
 
       <ScrollStaggerGroup
         staggerDelay={0.06}

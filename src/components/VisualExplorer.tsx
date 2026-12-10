@@ -340,28 +340,32 @@ export const VisualExplorer: React.FC<VisualExplorerProps> = ({
         }}
       >
         <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-            <span
-              style={{
-                width: '36px',
-                height: '36px',
-                borderRadius: '10px',
-                background: 'var(--primary-bg)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: 'var(--primary)',
-              }}
-            >
-              <TrendingUp size={20} />
-            </span>
-            <h2 style={{ fontSize: '1.25rem', fontWeight: 800, margin: 0, color: 'var(--text)' }}>
-              {titulo}
-            </h2>
-          </div>
-          <p style={{ margin: '0.3rem 0 0 0', fontSize: '0.85rem', color: 'var(--text-muted)' }}>
-            {subtitulo}
-          </p>
+          {(titulo || '').trim() && (
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+              <span
+                style={{
+                  width: '36px',
+                  height: '36px',
+                  borderRadius: '10px',
+                  background: 'var(--primary-bg)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  color: 'var(--primary)',
+                }}
+              >
+                <TrendingUp size={20} />
+              </span>
+              <h2 style={{ fontSize: '1.25rem', fontWeight: 800, margin: 0, color: 'var(--text)' }}>
+                {titulo}
+              </h2>
+            </div>
+          )}
+          {(subtitulo || '').trim() && (
+            <p style={{ margin: (titulo || '').trim() ? '0.3rem 0 0 0' : 0, fontSize: '0.85rem', color: 'var(--text-muted)' }}>
+              {subtitulo}
+            </p>
+          )}
         </div>
 
         {/* Selector de Pestaña (solo si tipo === 'ambos') */}

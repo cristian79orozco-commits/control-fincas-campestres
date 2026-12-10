@@ -25,8 +25,15 @@ export const FooterPublico: React.FC<FooterPublicoProps> = ({
 }) => {
   if (!visible) return null;
 
-  const nombreEmpresa = titulo || configuracion?.nombre_empresa || 'Paraíso Terrenal';
-  const descEmpresa = subtitulo || configuracion?.eslogan || 'Fincas de Alquiler · Experiencias exclusivas y descanso en Santa Elena, El Cerrito, Valle del Cauca.';
+  const nombreEmpresa = titulo !== undefined
+    ? (titulo.trim() || configuracion?.nombre_empresa || 'Paraíso Terrenal')
+    : (configuracion?.nombre_empresa || 'Paraíso Terrenal');
+  const descEmpresa = subtitulo !== undefined
+    ? subtitulo.trim()
+    : (configuracion?.eslogan || 'Fincas de Alquiler · Experiencias exclusivas y descanso en Santa Elena, El Cerrito, Valle del Cauca.');
+  const whatsappTexto = whatsappCta !== undefined
+    ? whatsappCta.trim()
+    : 'Resuelve tus dudas al instante con nuestros asesores de reservas campestres.';
   const tel = configuracion?.telefono || '+57 317 682 7093';
   const email = configuracion?.correo || 'reservas@fincascampestres.com';
   const dir = configuracion?.direccion || 'Santa Elena, El Cerrito, Valle del Cauca';
@@ -96,16 +103,18 @@ export const FooterPublico: React.FC<FooterPublicoProps> = ({
             </span>
           </div>
 
-          <p
-            style={{
-              fontSize: 'var(--text-xs)',
-              color: 'var(--text-muted)',
-              lineHeight: 1.6,
-              marginBottom: '1rem',
-            }}
-          >
-            {descEmpresa}
-          </p>
+          {descEmpresa && (
+            <p
+              style={{
+                fontSize: 'var(--text-xs)',
+                color: 'var(--text-muted)',
+                lineHeight: 1.6,
+                marginBottom: '1rem',
+              }}
+            >
+              {descEmpresa}
+            </p>
+          )}
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', color: 'var(--success)', fontSize: '0.76rem', fontWeight: 600 }}>
             <ShieldCheck size={16} /> Reservas verificadas y soporte directo
@@ -165,9 +174,11 @@ export const FooterPublico: React.FC<FooterPublicoProps> = ({
             ¿Hablamos por WhatsApp?
           </h4>
 
-          <p style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)', lineHeight: 1.5, marginBottom: '0.85rem' }}>
-            {whatsappCta || 'Resuelve tus dudas al instante con nuestros asesores de reservas campestres.'}
-          </p>
+          {whatsappTexto && (
+            <p style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)', lineHeight: 1.5, marginBottom: '0.85rem' }}>
+              {whatsappTexto}
+            </p>
+          )}
 
           <a
             href={`https://wa.me/${waNumber}?text=${encodeURIComponent('¡Hola! Me gustaría recibir información y asesoría para alquilar una finca campestre.')}`}

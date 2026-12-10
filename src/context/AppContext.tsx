@@ -2902,6 +2902,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       // 3. Preparar payload para Supabase (tabla contenido_sitio)
       const payloadParaSupabase: Record<string, any> = { ...datos };
       delete payloadParaSupabase.id;
+      delete payloadParaSupabase.created_at;
+      delete payloadParaSupabase.updated_at;
 
       if (Object.keys(payloadParaSupabase).length > 0) {
         // Intentar primero UPDATE directo en la fila principal

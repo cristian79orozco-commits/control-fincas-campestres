@@ -18,45 +18,52 @@ export const BeneficiosSection: React.FC<BeneficiosSectionProps> = ({
 }) => {
   if (!visible || !items || items.length === 0) return null;
 
+  const tituloLimpio = (titulo ?? '').trim();
+  const subtituloLimpio = (subtitulo ?? '').trim();
+
   return (
     <section className="beneficios-section" style={{ margin: '2.5rem 0' }}>
-      <ScrollReveal
-        variant="slide-up"
-        className="sec-header"
-        style={{
-          marginBottom: '1.5rem',
-          textAlign: 'center',
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-        }}
-      >
-        <h2
-          className="sec-title"
+      {(tituloLimpio || subtituloLimpio) && (
+        <ScrollReveal
+          variant="slide-up"
+          className="sec-header"
           style={{
-            fontSize: 'clamp(1.25rem, 1.1rem + 0.8vw, 1.8rem)',
-            fontWeight: 800,
-            color: 'var(--text)',
-            letterSpacing: '-0.02em',
+            marginBottom: '1.5rem',
+            textAlign: 'center',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
           }}
         >
-          {titulo}
-        </h2>
-        {subtitulo && (
-          <p
-            className="sec-sub"
-            style={{
-              maxWidth: '680px',
-              margin: '0.4rem auto 0 auto',
-              fontSize: '0.9rem',
-              color: 'var(--text-muted)',
-              lineHeight: 1.5,
-            }}
-          >
-            {subtitulo}
-          </p>
-        )}
-      </ScrollReveal>
+          {tituloLimpio && (
+            <h2
+              className="sec-title"
+              style={{
+                fontSize: 'clamp(1.25rem, 1.1rem + 0.8vw, 1.8rem)',
+                fontWeight: 800,
+                color: 'var(--text)',
+                letterSpacing: '-0.02em',
+              }}
+            >
+              {tituloLimpio}
+            </h2>
+          )}
+          {subtituloLimpio && (
+            <p
+              className="sec-sub"
+              style={{
+                maxWidth: '680px',
+                margin: tituloLimpio ? '0.4rem auto 0 auto' : '0 auto',
+                fontSize: '0.9rem',
+                color: 'var(--text-muted)',
+                lineHeight: 1.5,
+              }}
+            >
+              {subtituloLimpio}
+            </p>
+          )}
+        </ScrollReveal>
+      )}
 
       <ScrollStaggerGroup
         staggerDelay={0.08}

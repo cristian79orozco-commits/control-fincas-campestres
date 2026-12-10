@@ -41,15 +41,16 @@ export function asegurarOrdenCompleto(c: ContenidoSitio): ContenidoSitio {
     ...c,
     orden_secciones: [...existentes, ...faltantes],
     graficos_visible: c.graficos_visible ?? true,
-    graficos_titulo: c.graficos_titulo || 'Análisis Visual & Calculadora de Presupuesto',
+    graficos_titulo: c.graficos_titulo ?? 'Análisis Visual & Calculadora de Presupuesto',
     graficos_subtitulo:
-      c.graficos_subtitulo ||
+      c.graficos_subtitulo ??
       'Compara capacidades, tarifas y simula tu inversión con ahorro directo en tiempo real',
     graficos_tipo: c.graficos_tipo || 'ambos',
     comparador_visible: c.comparador_visible ?? true,
-    comparador_titulo: c.comparador_titulo || 'Comparador de Fincas',
+    comparador_titulo: c.comparador_titulo ?? 'Comparador de Fincas',
     comparador_subtitulo:
-      c.comparador_subtitulo || 'Compara especificaciones, comodidades y tarifas lado a lado',
+      c.comparador_subtitulo ?? 'Compara especificaciones, comodidades y tarifas lado a lado',
+    hero_cta_presupuesto_texto: c.hero_cta_presupuesto_texto ?? 'Presupuesto',
     catalogo_vista_predeterminada: c.catalogo_vista_predeterminada || 'grid',
     catalogo_mostrar_badges: c.catalogo_mostrar_badges ?? true,
     catalogo_mostrar_precio_total: c.catalogo_mostrar_precio_total ?? true,

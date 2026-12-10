@@ -483,6 +483,10 @@ ul, ol {
   color: var(--text);
 }
 
+.hero-title:first-child {
+  margin-top: 0;
+}
+
 .hero-title em {
   font-style: italic;
   color: var(--primary);
@@ -494,6 +498,10 @@ ul, ol {
   max-width: 56ch;
   font-size: 0.98rem;
   line-height: 1.6;
+}
+
+.hero-desc:first-child {
+  margin-top: 0;
 }
 
 .hero-ctas {
@@ -667,6 +675,10 @@ ul, ol {
   gap: 0.55rem;
   margin-top: 1.35rem;
   width: 100%;
+}
+
+.hero-ctas--balanced:first-child {
+  margin-top: 0;
 }
 
 .hero-cta-btn {
@@ -900,6 +912,10 @@ ul, ol {
   padding: clamp(2.1rem, 4.5vw, 3.25rem) clamp(1.25rem, 3.5vw, 2.5rem) 4.65rem;
   display: flex;
   align-items: center;
+}
+
+.hero-card--style-inmersiva.hero-card--minimal {
+  min-height: clamp(340px, 46vh, 470px);
 }
 
 .hero-card--style-inmersiva .hero-media-wrap {
@@ -2578,64 +2594,148 @@ ul, ol {
     gap: 0;
   }
   .hero-card--style-panoramica .hero-content {
-    padding: var(--sp-5);
-    padding-top: var(--sp-3);
+    padding: 0.5rem 1rem 1.25rem;
     max-width: 100%;
   }
   .hero-card--style-panoramica .hero-status-panel {
-    margin: 0 var(--sp-5) var(--sp-5);
+    margin: 0 1rem 1.25rem;
   }
   .hero-card--style-panoramica .hero-media-wrap {
     position: relative;
     inset: auto;
     width: 100%;
-    height: 245px;
+    height: clamp(205px, 32svh, 260px);
     order: -1;
   }
   .hero-card--style-panoramica .hero-media-img {
-    -webkit-mask-image: linear-gradient(to bottom, #000 50%, transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 50%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 54%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 54%, transparent 100%);
   }
   .hero-card--style-panoramica .hero-media-fade {
     background: linear-gradient(
       180deg,
-      transparent 28%,
-      color-mix(in srgb, var(--surface) 74%, transparent) 78%,
+      transparent 30%,
+      color-mix(in srgb, var(--surface) 74%, transparent) 80%,
       var(--surface) 100%
     );
   }
   .hero-card--style-inmersiva {
-    min-height: auto;
-    padding: 1.65rem 1rem 1.75rem;
+    min-height: clamp(310px, 48svh, 430px);
+    padding: 1.35rem 1rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: stretch;
+    border-radius: 0 0 24px 24px;
+    border-bottom: 1px solid color-mix(in srgb, var(--border) 80%, var(--accent) 20%);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.16);
+  }
+  .hero-card--style-inmersiva.hero-card--minimal {
+    min-height: clamp(240px, 38svh, 340px);
+  }
+  .hero-card--style-inmersiva .hero-inner-grid {
+    gap: 1rem;
   }
   .hero-card--style-inmersiva .hero-media-fade {
     background: linear-gradient(
       180deg,
-      rgba(14, 13, 11, 0.52) 0%,
-      rgba(14, 13, 11, 0.66) 52%,
-      rgba(14, 13, 11, 0.88) 100%
+      rgba(14, 13, 11, 0.16) 0%,
+      rgba(14, 13, 11, 0.36) 44%,
+      rgba(14, 13, 11, 0.84) 100%
     );
+  }
+  .hero-card--style-inmersiva.hero-card--contrast-suave .hero-media-fade {
+    background: linear-gradient(
+      180deg,
+      rgba(14, 13, 11, 0.08) 0%,
+      rgba(14, 13, 11, 0.22) 45%,
+      rgba(14, 13, 11, 0.72) 100%
+    );
+  }
+  .hero-card--style-inmersiva.hero-card--contrast-intenso .hero-media-fade {
+    background: linear-gradient(
+      180deg,
+      rgba(14, 13, 11, 0.34) 0%,
+      rgba(14, 13, 11, 0.58) 46%,
+      rgba(14, 13, 11, 0.92) 100%
+    );
+  }
+  .hero-badges-row {
+    gap: 0.4rem;
+  }
+  .hero-eyebrow,
+  .hero-location-chip-inline {
+    font-size: 0.68rem;
+    padding: 0.28rem 0.68rem;
+    max-width: 100%;
+    white-space: normal;
+  }
+  .hero-title {
+    margin-top: 0.65rem;
+    font-size: clamp(1.65rem, 1.35rem + 2vw, 2.3rem);
+    line-height: 1.12;
+  }
+  .hero-title:first-child {
+    margin-top: 0;
+  }
+  .hero-desc {
+    margin-top: 0.55rem;
+    font-size: 0.88rem;
+    line-height: 1.52;
   }
   .hero-location-pill {
     display: none;
   }
   .hero-ctas--balanced {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    display: flex;
+    flex-wrap: wrap;
     gap: 0.5rem;
-    margin-top: 1.1rem;
-  }
-  .hero-cta-btn--primary {
-    grid-column: 1 / -1;
+    margin-top: 1rem;
   }
   .hero-cta-btn {
-    width: 100%;
-    padding: 0.6rem 0.65rem;
-    font-size: 0.8rem;
+    flex: 1 1 calc(50% - 0.25rem);
+    min-width: 135px;
+    min-height: 44px;
+    padding: 0.58rem 0.75rem;
+    font-size: 0.81rem;
     white-space: normal;
+    text-align: center;
   }
-  .hero-metrics, .admin-stats-row { grid-template-columns: repeat(2, 1fr); }
-  .steps-row { grid-template-columns: 1fr; }
+  .hero-cta-btn--primary {
+    flex: 1 1 100%;
+    min-height: 46px;
+  }
+  .hero-status-panel {
+    padding: 0.9rem;
+    gap: 0.65rem;
+    border-radius: 16px;
+  }
+  .hero-metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.45rem;
+  }
+  .metric-card {
+    padding: 0.55rem 0.35rem;
+    border-radius: 10px;
+  }
+  .metric-val {
+    font-size: 1.2rem;
+  }
+  .metric-lbl {
+    font-size: 0.65rem;
+    line-height: 1.2;
+  }
+  .admin-stats-row { grid-template-columns: repeat(2, 1fr); }
+  .steps-row {
+    grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
+    gap: 0.35rem;
+  }
+  .step-pill {
+    padding: 0.36rem 0.4rem;
+    font-size: 0.67rem;
+    white-space: normal;
+    line-height: 1.25;
+  }
   .filters-grid { grid-template-columns: 1fr; }
   .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: 120px 120px; }
   .gallery-grid .main-img { grid-column: 1 / -1; grid-row: auto; }
@@ -2672,7 +2772,13 @@ ul, ol {
   .brand-mark { width: 38px; height: 38px; border-radius: 9px; }
   .brand-name { font-size: 0.98rem; }
   .brand-sub { font-size: 0.70rem; }
-  .hero-metrics { grid-template-columns: 1fr; }
+  .hero-card--style-inmersiva {
+    padding: 1.2rem 0.85rem 1.35rem;
+    border-radius: 0 0 20px 20px;
+  }
+  .hero-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.35rem; }
+  .metric-val { font-size: 1.08rem; }
+  .metric-lbl { font-size: 0.62rem; }
   .img-grid { grid-template-columns: repeat(2, 1fr); }
 }
 

@@ -859,6 +859,7 @@ export interface ContenidoSitio {
   hero_titulo: string;
   hero_subtitulo: string;
   hero_cta_texto: string;
+  hero_cta_presupuesto_texto?: string;
   hero_cta_secundario_texto: string;
   hero_mostrar_metricas: boolean;
   hero_mostrar_pasos: boolean;
