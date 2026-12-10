@@ -11,6 +11,7 @@ import type {
 
 interface UseHeroImagenControllerParams {
   imagenActual?: string | null;
+  subtituloActual?: string | null;
   estiloActual?: HeroImagenEstilo;
   posicionActual?: HeroImagenPosicion;
   contrasteActual?: HeroImagenContraste;
@@ -26,6 +27,7 @@ interface UseHeroImagenControllerParams {
  */
 export function useHeroImagenController({
   imagenActual,
+  subtituloActual,
   estiloActual = 'inmersiva',
   posicionActual = 'center',
   contrasteActual = 'medio',
@@ -34,11 +36,14 @@ export function useHeroImagenController({
 }: UseHeroImagenControllerParams) {
   const [imagenUrl, setImagenUrl] = useState<string>(imagenActual || '');
   const [urlInput, setUrlInput] = useState<string>(imagenActual || '');
+  const [subtituloImagen, setSubtituloImagen] = useState<string>(subtituloActual || '');
+  const [subtituloInput, setSubtituloInput] = useState<string>(subtituloActual || '');
   const [estilo, setEstilo] = useState<HeroImagenEstilo>(estiloActual || 'inmersiva');
   const [posicion, setPosicion] = useState<HeroImagenPosicion>(posicionActual || 'center');
   const [contraste, setContraste] = useState<HeroImagenContraste>(contrasteActual || 'medio');
   const [subiendo, setSubiendo] = useState<boolean>(false);
   const [guardandoUrl, setGuardandoUrl] = useState<boolean>(false);
+  const [guardandoSubtitulo, setGuardandoSubtitulo] = useState<boolean>(false);
   const [infoOptimizacion, setInfoOptimizacion] = useState<string | null>(null);
 
   useEffect(() => {
@@ -46,6 +51,12 @@ export function useHeroImagenController({
     setImagenUrl(normalizada);
     setUrlInput(normalizada);
   }, [imagenActual]);
+
+  useEffect(() => {
+    const normalizado = subtituloActual || '';
+    setSubtituloImagen(normalizado);
+    setSubtituloInput(normalizado);
+  }, [subtituloActual]);
 
   useEffect(() => {
     setEstilo(estiloActual || 'inmersiva');
@@ -224,19 +235,60 @@ export function useHeroImagenController({
     [contraste, onGuardarContenido, showToast]
   );
 
+  const handleGuardarSubtituloImagen = useCallback(
+    async (valorExplicito?: string) => {
+      if (!onGuardarContenido) {
+        showToast('No hay conexión con el servicio de contenido del sitio.', 'error');
+        return false;
+      }
+
+      const nuevoSubtitulo = (valorExplicito !== undefined ? valorExplicito : subtituloInput).trim();
+      const prevSubtitulo = subtituloImagen;
+
+      setGuardandoSubtitulo(true);
+      setSubtituloImagen(nuevoSubtitulo);
+      setSubtituloInput(nuevoSubtitulo);
+
+      try {
+        const res = await onGuardarContenido({ hero_imagen_subtitulo: nuevoSubtitulo });
+        if (!res.success) {
+          setSubtituloImagen(prevSubtitulo);
+          setSubtituloInput(prevSubtitulo);
+          showToast(res.error || 'No se pudo guardar el subtítulo de la imagen', 'error');
+          return false;
+        }
+        showToast(
+          nuevoSubtitulo
+            ? `Finca destacada actualizada: "${nuevoSubtitulo}" ✨`
+            : 'Subtítulo de la portada ocultado',
+          'success'
+        );
+        return true;
+      } finally {
+        setGuardandoSubtitulo(false);
+      }
+    },
+    [onGuardarContenido, showToast, subtituloImagen, subtituloInput]
+  );
+
   return {
     imagenUrl,
     urlInput,
     setUrlInput,
+    subtituloImagen,
+    subtituloInput,
+    setSubtituloInput,
     estilo,
     posicion,
     contraste,
     subiendo,
     guardandoUrl,
+    guardandoSubtitulo,
     infoOptimizacion,
     handleSubirImagen,
     handleGuardarUrlManual,
     handleEliminarImagen,
+    handleGuardarSubtituloImagen,
     handleChangeEstilo,
     handleChangePosicion,
     handleChangeContraste,

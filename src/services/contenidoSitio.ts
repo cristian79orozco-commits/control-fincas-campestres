@@ -38,6 +38,7 @@ export const CONTENIDO_SITIO_DEFAULT: ContenidoSitio = {
   hero_paso_2: 'Consulta el calendario',
   hero_paso_3: 'Cotiza por WhatsApp',
   hero_imagen_url: '',
+  hero_imagen_subtitulo: '',
   hero_imagen_estilo: 'inmersiva',
   hero_imagen_posicion: 'center',
   hero_imagen_contraste: 'medio',
@@ -181,6 +182,7 @@ export const CAMPOS_EXTENDIDOS_PERSONALIZACION = [
   'catalogo_mostrar_precio_total',
   'personalizacion_visual',
   'hero_imagen_url',
+  'hero_imagen_subtitulo',
   'hero_imagen_estilo',
   'hero_imagen_posicion',
   'hero_imagen_contraste',
@@ -239,6 +241,8 @@ export function normalizeContenidoSitio(raw: any, backupExtra?: any): ContenidoS
   merged.catalogo_mostrar_precio_total = source.catalogo_mostrar_precio_total ?? true;
   merged.hero_cta_presupuesto_texto =
     source.hero_cta_presupuesto_texto ?? CONTENIDO_SITIO_DEFAULT.hero_cta_presupuesto_texto;
+  merged.hero_imagen_url = source.hero_imagen_url ?? '';
+  merged.hero_imagen_subtitulo = source.hero_imagen_subtitulo ?? '';
   merged.hero_imagen_estilo =
     source.hero_imagen_estilo === 'panoramica' ? 'panoramica' : 'inmersiva';
   merged.hero_imagen_posicion = source.hero_imagen_posicion || 'center';

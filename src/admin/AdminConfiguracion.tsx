@@ -59,6 +59,7 @@ export const AdminConfiguracion: React.FC<AdminConfiguracionProps> = ({
 }) => {
   const heroImgCtrl = useHeroImagenController({
     imagenActual: contenidoSitio?.hero_imagen_url ?? heroImagenUrl,
+    subtituloActual: contenidoSitio?.hero_imagen_subtitulo,
     estiloActual: contenidoSitio?.hero_imagen_estilo,
     posicionActual: contenidoSitio?.hero_imagen_posicion,
     contrasteActual: contenidoSitio?.hero_imagen_contraste,
@@ -923,6 +924,12 @@ export const AdminConfiguracion: React.FC<AdminConfiguracionProps> = ({
               imagenUrl={heroImgCtrl.imagenUrl}
               urlInput={heroImgCtrl.urlInput}
               onUrlInputChange={heroImgCtrl.setUrlInput}
+              subtituloImagen={heroImgCtrl.subtituloImagen}
+              subtituloInput={heroImgCtrl.subtituloInput}
+              onSubtituloInputChange={heroImgCtrl.setSubtituloInput}
+              onGuardarSubtitulo={() => heroImgCtrl.handleGuardarSubtituloImagen()}
+              onLimpiarSubtitulo={() => heroImgCtrl.handleGuardarSubtituloImagen('')}
+              guardandoSubtitulo={heroImgCtrl.guardandoSubtitulo}
               estilo={heroImgCtrl.estilo}
               posicion={heroImgCtrl.posicion}
               contraste={heroImgCtrl.contraste}

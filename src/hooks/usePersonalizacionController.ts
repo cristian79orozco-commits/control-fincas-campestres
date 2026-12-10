@@ -79,6 +79,7 @@ export function usePersonalizacionController({
       setForm(prev => ({
         ...prev,
         hero_imagen_url: contenido.hero_imagen_url,
+        hero_imagen_subtitulo: contenido.hero_imagen_subtitulo,
         hero_imagen_estilo: contenido.hero_imagen_estilo,
         hero_imagen_posicion: contenido.hero_imagen_posicion,
         hero_imagen_contraste: contenido.hero_imagen_contraste,

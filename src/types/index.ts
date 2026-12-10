@@ -867,6 +867,7 @@ export interface ContenidoSitio {
   hero_paso_2: string;
   hero_paso_3: string;
   hero_imagen_url?: string | null;
+  hero_imagen_subtitulo?: string | null;
   hero_imagen_estilo?: HeroImagenEstilo;
   hero_imagen_posicion?: HeroImagenPosicion;
   hero_imagen_contraste?: HeroImagenContraste;

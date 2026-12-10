@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import {
   Search,
@@ -7,10 +7,6 @@ import {
   TrendingUp,
   Sparkles,
   CheckCircle2,
-  Calendar,
-  Users,
-  Home,
-  ChevronRight,
 } from 'lucide-react';
 import type {
   ContenidoSitio,
@@ -19,7 +15,6 @@ import type {
   HeroImagenEstilo,
   HeroImagenContraste,
 } from '../types';
-import { useClientStore } from '../store/useClientStore';
 import { CONTENIDO_SITIO_DEFAULT } from '../services/contenidoSitio';
 
 interface HeroProps {
@@ -66,12 +61,11 @@ export const Hero: React.FC<HeroProps> = ({
   onVisualClick,
   onPortalClick: _onPortalClick,
   contenido,
-  fincas,
-  onSelectFinca,
+  fincas: _fincas,
+  onSelectFinca: _onSelectFinca,
 }) => {
   const heroImagenUrl = (contenido?.hero_imagen_url || '').trim();
   const [imgError, setImgError] = useState(false);
-  const [fincaElegidaId, setFincaElegidaId] = useState<string>('');
   const [isMobileViewport, setIsMobileViewport] = useState<boolean>(() =>
     typeof window !== 'undefined' ? window.innerWidth < 900 : false
   );
@@ -86,14 +80,6 @@ export const Hero: React.FC<HeroProps> = ({
     return () => mq.removeEventListener('change', handleMq);
   }, []);
 
-  // Selectores atómicos Zustand para sincronizar la barra rápida del Hero con el catálogo
-  const fechaEntrada = useClientStore((s) => s.fechaEntrada);
-  const setFechaEntrada = useClientStore((s) => s.setFechaEntrada);
-  const fechaSalida = useClientStore((s) => s.fechaSalida);
-  const setFechaSalida = useClientStore((s) => s.setFechaSalida);
-  const personas = useClientStore((s) => s.personas);
-  const setPersonas = useClientStore((s) => s.setPersonas);
-
   // Parallax + zoom suave al hacer scroll (60 FPS GPU-only)
   const { scrollYProgress } = useScroll({
     target: heroRef,
@@ -102,24 +88,9 @@ export const Hero: React.FC<HeroProps> = ({
   const bgScale = useTransform(scrollYProgress, [0, 1], [1.01, 1.12]);
   const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '8%']);
 
-  const fincasActivas = useMemo(
-    () => (fincas || []).filter((f) => f.activo !== false),
-    [fincas]
-  );
-
-  const hoyISO = useMemo(() => new Date().toISOString().split('T')[0], []);
-
   useEffect(() => {
     setImgError(false);
   }, [heroImagenUrl]);
-
-  const handleDockAction = useCallback(() => {
-    if (fincaElegidaId && onSelectFinca) {
-      onSelectFinca(fincaElegidaId);
-      return;
-    }
-    onExploreClick();
-  }, [fincaElegidaId, onExploreClick, onSelectFinca]);
 
   if (contenido && contenido.hero_visible === false) {
     return null;
@@ -152,17 +123,12 @@ export const Hero: React.FC<HeroProps> = ({
     contenido?.hero_badge_ubicacion,
     CONTENIDO_SITIO_DEFAULT.hero_badge_ubicacion || ''
   );
-
-  const tieneBadges = Boolean(eyebrow || badgeUbicacion);
-  const tieneCtaPrimario = Boolean(ctaTexto);
-  const tieneCtaPresupuesto = Boolean(ctaPresupuestoTexto && onVisualClick);
-  const tieneCtaSecundario = Boolean(ctaSecTexto && onMenusClick);
-  const tieneAlgunaCta = tieneCtaPrimario || tieneCtaPresupuesto || tieneCtaSecundario;
-  const tieneContenidoEditorial = tieneBadges || Boolean(titulo) || Boolean(subtitulo) || tieneAlgunaCta;
+  const subtituloImagen = resolverTextoHero(
+    contenido?.hero_imagen_subtitulo,
+    CONTENIDO_SITIO_DEFAULT.hero_imagen_subtitulo || ''
+  );
 
   const tieneImagen = Boolean(heroImagenUrl) && !imgError;
-  // Garantizamos vista panorámica de lado a lado (full-bleed) cuando hay imagen,
-  // conservando 'panoramica' si fue elegida explícitamente.
   const rawEstilo = contenido?.hero_imagen_estilo;
   const estiloImagen: HeroImagenEstilo =
     rawEstilo === 'panoramica' ? 'panoramica' : 'inmersiva';
@@ -172,6 +138,14 @@ export const Hero: React.FC<HeroProps> = ({
 
   const isFullBleed = tieneImagen && estiloImagen === 'inmersiva';
 
+  const tieneBadges = Boolean(eyebrow || (!isFullBleed && (badgeUbicacion || subtituloImagen)));
+  const tieneCtaPrimario = Boolean(ctaTexto);
+  const tieneCtaPresupuesto = Boolean(ctaPresupuestoTexto && onVisualClick);
+  const tieneCtaSecundario = Boolean(ctaSecTexto && onMenusClick);
+  const tieneAlgunaCta = tieneCtaPrimario || tieneCtaPresupuesto || tieneCtaSecundario;
+  const tieneContenidoEditorial = tieneBadges || Boolean(titulo) || Boolean(subtitulo) || (!isFullBleed && tieneAlgunaCta);
+  const tieneEsquinasInmersivas = isFullBleed && Boolean(badgeUbicacion || subtituloImagen);
+
   const cardClasses = [
     'hero-card',
     tieneImagen ? 'hero-card--with-image' : '',
@@ -179,10 +153,54 @@ export const Hero: React.FC<HeroProps> = ({
     tieneImagen ? `hero-card--contrast-${contrasteImagen}` : '',
     tieneImagen && !mostrarMetricas ? 'hero-card--editorial' : '',
     !tieneContenidoEditorial && !mostrarMetricas ? 'hero-card--minimal' : '',
-    isFullBleed ? 'hero-card--with-dock' : '',
   ]
     .filter(Boolean)
     .join(' ');
+
+  const renderCtas = (glassMode: boolean) => {
+    if (!tieneAlgunaCta) return null;
+    return (
+      <motion.div
+        initial={{ opacity: 0, y: 14 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.65, delay: 0.22, ease: LUXURY_EASE }}
+        className={`hero-ctas hero-ctas--balanced${glassMode ? ' hero-ctas--glass' : ''}`}
+      >
+        {tieneCtaPrimario && (
+          <button
+            type="button"
+            className="btn btn-primary hero-cta-btn hero-cta-btn--primary min-h-[44px] active:scale-[0.97]"
+            onClick={onExploreClick}
+          >
+            <Search size={15} />
+            <span>{ctaTexto}</span>
+          </button>
+        )}
+
+        {tieneCtaPresupuesto && (
+          <button
+            type="button"
+            className="btn btn-outline hero-cta-btn hero-cta-btn--secondary min-h-[44px] active:scale-[0.97]"
+            onClick={onVisualClick}
+          >
+            <TrendingUp size={15} />
+            <span>{ctaPresupuestoTexto}</span>
+          </button>
+        )}
+
+        {tieneCtaSecundario && (
+          <button
+            type="button"
+            className="btn btn-outline hero-cta-btn hero-cta-btn--secondary min-h-[44px] active:scale-[0.97]"
+            onClick={onMenusClick}
+          >
+            <UtensilsCrossed size={15} />
+            <span>{ctaSecTexto}</span>
+          </button>
+        )}
+      </motion.div>
+    );
+  };
 
   return (
     <motion.section
@@ -219,6 +237,12 @@ export const Hero: React.FC<HeroProps> = ({
               className="hero-media-img"
             />
             <div className="hero-media-fade" />
+            {estiloImagen === 'panoramica' && subtituloImagen && (
+              <div className="hero-featured-pill-corner">
+                <Sparkles size={13} style={{ color: 'var(--accent)', flexShrink: 0 }} />
+                <span>{subtituloImagen}</span>
+              </div>
+            )}
             {!mostrarMetricas && badgeUbicacion && estiloImagen === 'panoramica' && (
               <div className="hero-location-pill">
                 <MapPinned size={13} style={{ color: 'var(--primary)', flexShrink: 0 }} />
@@ -228,6 +252,30 @@ export const Hero: React.FC<HeroProps> = ({
           </div>
         )}
 
+        {/* Esquinas superiores distribuidas (Ubicación a la izquierda · Finca Top a la derecha) */}
+        {tieneEsquinasInmersivas && (
+          <motion.div
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.08, ease: LUXURY_EASE }}
+            className="hero-top-corners"
+          >
+            {badgeUbicacion && (
+              <div className="hero-corner-pill hero-corner-pill--location">
+                <MapPinned size={13} style={{ color: 'var(--accent)', flexShrink: 0 }} />
+                <span>{badgeUbicacion}</span>
+              </div>
+            )}
+
+            {subtituloImagen && (
+              <div className="hero-corner-pill hero-corner-pill--featured">
+                <Sparkles size={13} style={{ color: 'var(--accent)', flexShrink: 0 }} />
+                <span>{subtituloImagen}</span>
+              </div>
+            )}
+          </motion.div>
+        )}
+
         {/* Contenedor interior alineado a 1320px sobre el lienzo de lado a lado */}
         {(tieneContenidoEditorial || mostrarMetricas) && (
           <div
@@ -235,7 +283,7 @@ export const Hero: React.FC<HeroProps> = ({
               !mostrarMetricas || !tieneContenidoEditorial ? ' hero-inner-grid--single' : ''
             }`}
           >
-            {/* Columna Izquierda: Contenido Editorial y CTAs reorganizados */}
+            {/* Columna Izquierda: Contenido Editorial y CTAs */}
             {tieneContenidoEditorial && (
               <div className="hero-content">
                 {tieneBadges && (
@@ -251,10 +299,17 @@ export const Hero: React.FC<HeroProps> = ({
                       </span>
                     )}
 
-                    {badgeUbicacion && (
+                    {!isFullBleed && badgeUbicacion && (
                       <span className="hero-location-chip-inline">
-                        <MapPinned size={12} style={{ color: isFullBleed ? 'var(--accent)' : 'var(--primary)', flexShrink: 0 }} />
+                        <MapPinned size={12} style={{ color: 'var(--primary)', flexShrink: 0 }} />
                         <span>{badgeUbicacion}</span>
+                      </span>
+                    )}
+
+                    {!tieneImagen && subtituloImagen && (
+                      <span className="hero-location-chip-inline hero-location-chip-inline--featured">
+                        <Sparkles size={12} style={{ color: 'var(--accent)', flexShrink: 0 }} />
+                        <span>{subtituloImagen}</span>
                       </span>
                     )}
                   </motion.div>
@@ -282,48 +337,7 @@ export const Hero: React.FC<HeroProps> = ({
                   </motion.p>
                 )}
 
-                {/* Botones de Acción Rápida reorganizados: 1 fila equilibrada en PC / grilla adaptativa en móvil */}
-                {tieneAlgunaCta && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 18 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.7, delay: 0.32, ease: LUXURY_EASE }}
-                    className="hero-ctas hero-ctas--balanced"
-                  >
-                    {tieneCtaPrimario && (
-                      <button
-                        type="button"
-                        className="btn btn-primary hero-cta-btn hero-cta-btn--primary min-h-[44px] active:scale-[0.98]"
-                        onClick={onExploreClick}
-                      >
-                        <Search size={15} />
-                        <span>{ctaTexto}</span>
-                      </button>
-                    )}
-
-                    {tieneCtaPresupuesto && (
-                      <button
-                        type="button"
-                        className="btn btn-outline hero-cta-btn hero-cta-btn--secondary min-h-[44px] active:scale-[0.98]"
-                        onClick={onVisualClick}
-                      >
-                        <TrendingUp size={15} />
-                        <span>{ctaPresupuestoTexto}</span>
-                      </button>
-                    )}
-
-                    {tieneCtaSecundario && (
-                      <button
-                        type="button"
-                        className="btn btn-outline hero-cta-btn hero-cta-btn--secondary min-h-[44px] active:scale-[0.98]"
-                        onClick={onMenusClick}
-                      >
-                        <UtensilsCrossed size={15} />
-                        <span>{ctaSecTexto}</span>
-                      </button>
-                    )}
-                  </motion.div>
-                )}
+                {!isFullBleed && renderCtas(false)}
               </div>
             )}
 
@@ -400,110 +414,14 @@ export const Hero: React.FC<HeroProps> = ({
             )}
           </div>
         )}
+
+        {/* Franja horizontal inferior difuminada en contraste con la imagen (sin estorbar el centro) */}
+        {isFullBleed && tieneAlgunaCta && (
+          <div className="hero-bottom-bar">
+            {renderCtas(true)}
+          </div>
+        )}
       </div>
-
-      {/* BARRA FLOTANTE DE RESERVA RÁPIDA (Diseño uniforme PC Pill / Mobile Card) */}
-      <motion.div
-        initial={{ opacity: 0, y: 26, scale: 0.94 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        transition={{ duration: 0.8, delay: 0.34, ease: LUXURY_EASE }}
-        className="hero-quick-dock"
-        role="search"
-        aria-label="Buscador rápido de disponibilidad y reservas"
-      >
-        <div className="hero-quick-dock-field hero-quick-dock-field--finca">
-          <label htmlFor="hero-dock-finca" className="hero-quick-dock-label">
-            <Home size={12} style={{ color: 'var(--primary)' }} />
-            <span>Propiedad</span>
-          </label>
-          <select
-            id="hero-dock-finca"
-            value={fincaElegidaId}
-            onChange={(e) => setFincaElegidaId(e.target.value)}
-            className="hero-quick-dock-control text-base md:text-sm"
-          >
-            <option value="">Todas las fincas</option>
-            {fincasActivas.map((f) => (
-              <option key={f.id} value={f.id}>
-                {f.nombre} ({f.capacidad}p)
-              </option>
-            ))}
-          </select>
-        </div>
-
-        <div className="hero-quick-dock-divider" aria-hidden="true" />
-
-        <div className="hero-quick-dock-dates">
-          <div className="hero-quick-dock-field hero-quick-dock-field--date">
-            <label htmlFor="hero-dock-entrada" className="hero-quick-dock-label">
-              <Calendar size={12} style={{ color: 'var(--primary)' }} />
-              <span>Entrada</span>
-            </label>
-            <input
-              id="hero-dock-entrada"
-              type="date"
-              min={hoyISO}
-              value={fechaEntrada}
-              onChange={(e) => {
-                const val = e.target.value;
-                setFechaEntrada(val);
-                if (fechaSalida && val && fechaSalida < val) {
-                  setFechaSalida(val);
-                }
-              }}
-              className="hero-quick-dock-control text-base md:text-sm"
-            />
-          </div>
-
-          <span className="hero-quick-dock-arrow" aria-hidden="true">
-            <ChevronRight size={15} />
-          </span>
-
-          <div className="hero-quick-dock-field hero-quick-dock-field--date">
-            <label htmlFor="hero-dock-salida" className="hero-quick-dock-label">
-              <Calendar size={12} style={{ color: 'var(--accent)' }} />
-              <span>Salida</span>
-            </label>
-            <input
-              id="hero-dock-salida"
-              type="date"
-              min={fechaEntrada || hoyISO}
-              value={fechaSalida}
-              onChange={(e) => setFechaSalida(e.target.value)}
-              className="hero-quick-dock-control text-base md:text-sm"
-            />
-          </div>
-        </div>
-
-        <div className="hero-quick-dock-divider" aria-hidden="true" />
-
-        <div className="hero-quick-dock-field hero-quick-dock-field--guests">
-          <label htmlFor="hero-dock-personas" className="hero-quick-dock-label">
-            <Users size={12} style={{ color: 'var(--primary)' }} />
-            <span>Huéspedes</span>
-          </label>
-          <select
-            id="hero-dock-personas"
-            value={personas}
-            onChange={(e) => setPersonas(e.target.value)}
-            className="hero-quick-dock-control text-base md:text-sm"
-          >
-            <option value="">Cualquier grupo</option>
-            <option value="Hasta 10">Hasta 10 pers.</option>
-            <option value="10 – 20">10 – 20 pers.</option>
-            <option value="20 – 40">20 – 40 pers.</option>
-            <option value="Más de 40">Más de 40 pers.</option>
-          </select>
-        </div>
-
-        <button
-          type="button"
-          onClick={handleDockAction}
-          className="hero-quick-dock-cta min-h-[46px] active:scale-[0.98]"
-        >
-          <span>{fincaElegidaId ? 'COTIZAR FINCA' : 'RESERVAR AHORA'}</span>
-        </button>
-      </motion.div>
     </motion.section>
   );
 };

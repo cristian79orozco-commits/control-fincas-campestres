@@ -111,6 +111,7 @@ export const AdminPersonalizacion: React.FC<AdminPersonalizacionProps> = (props)
 
   const heroImgCtrl = useHeroImagenController({
     imagenActual: props.contenido.hero_imagen_url,
+    subtituloActual: props.contenido.hero_imagen_subtitulo,
     estiloActual: props.contenido.hero_imagen_estilo,
     posicionActual: props.contenido.hero_imagen_posicion,
     contrasteActual: props.contenido.hero_imagen_contraste,
@@ -659,6 +660,12 @@ export const AdminPersonalizacion: React.FC<AdminPersonalizacionProps> = (props)
             imagenUrl={heroImgCtrl.imagenUrl}
             urlInput={heroImgCtrl.urlInput}
             onUrlInputChange={heroImgCtrl.setUrlInput}
+            subtituloImagen={heroImgCtrl.subtituloImagen}
+            subtituloInput={heroImgCtrl.subtituloInput}
+            onSubtituloInputChange={heroImgCtrl.setSubtituloInput}
+            onGuardarSubtitulo={() => heroImgCtrl.handleGuardarSubtituloImagen()}
+            onLimpiarSubtitulo={() => heroImgCtrl.handleGuardarSubtituloImagen('')}
+            guardandoSubtitulo={heroImgCtrl.guardandoSubtitulo}
             estilo={heroImgCtrl.estilo}
             posicion={heroImgCtrl.posicion}
             contraste={heroImgCtrl.contraste}
@@ -757,6 +764,12 @@ export const AdminPersonalizacion: React.FC<AdminPersonalizacionProps> = (props)
             imagenUrl={heroImgCtrl.imagenUrl}
             urlInput={heroImgCtrl.urlInput}
             onUrlInputChange={heroImgCtrl.setUrlInput}
+            subtituloImagen={heroImgCtrl.subtituloImagen}
+            subtituloInput={heroImgCtrl.subtituloInput}
+            onSubtituloInputChange={heroImgCtrl.setSubtituloInput}
+            onGuardarSubtitulo={() => heroImgCtrl.handleGuardarSubtituloImagen()}
+            onLimpiarSubtitulo={() => heroImgCtrl.handleGuardarSubtituloImagen('')}
+            guardandoSubtitulo={heroImgCtrl.guardandoSubtitulo}
             estilo={heroImgCtrl.estilo}
             posicion={heroImgCtrl.posicion}
             contraste={heroImgCtrl.contraste}
@@ -922,6 +935,12 @@ export const AdminPersonalizacion: React.FC<AdminPersonalizacionProps> = (props)
             imagenUrl={heroImgCtrl.imagenUrl}
             urlInput={heroImgCtrl.urlInput}
             onUrlInputChange={heroImgCtrl.setUrlInput}
+            subtituloImagen={heroImgCtrl.subtituloImagen}
+            subtituloInput={heroImgCtrl.subtituloInput}
+            onSubtituloInputChange={heroImgCtrl.setSubtituloInput}
+            onGuardarSubtitulo={() => heroImgCtrl.handleGuardarSubtituloImagen()}
+            onLimpiarSubtitulo={() => heroImgCtrl.handleGuardarSubtituloImagen('')}
+            guardandoSubtitulo={heroImgCtrl.guardandoSubtitulo}
             estilo={heroImgCtrl.estilo}
             posicion={heroImgCtrl.posicion}
             contraste={heroImgCtrl.contraste}
@@ -1039,6 +1058,12 @@ export const AdminPersonalizacion: React.FC<AdminPersonalizacionProps> = (props)
             imagenUrl={heroImgCtrl.imagenUrl}
             urlInput={heroImgCtrl.urlInput}
             onUrlInputChange={heroImgCtrl.setUrlInput}
+            subtituloImagen={heroImgCtrl.subtituloImagen}
+            subtituloInput={heroImgCtrl.subtituloInput}
+            onSubtituloInputChange={heroImgCtrl.setSubtituloInput}
+            onGuardarSubtitulo={() => heroImgCtrl.handleGuardarSubtituloImagen()}
+            onLimpiarSubtitulo={() => heroImgCtrl.handleGuardarSubtituloImagen('')}
+            guardandoSubtitulo={heroImgCtrl.guardandoSubtitulo}
             estilo={heroImgCtrl.estilo}
             posicion={heroImgCtrl.posicion}
             contraste={heroImgCtrl.contraste}
@@ -1112,6 +1137,12 @@ export const AdminPersonalizacion: React.FC<AdminPersonalizacionProps> = (props)
             imagenUrl={heroImgCtrl.imagenUrl}
             urlInput={heroImgCtrl.urlInput}
             onUrlInputChange={heroImgCtrl.setUrlInput}
+            subtituloImagen={heroImgCtrl.subtituloImagen}
+            subtituloInput={heroImgCtrl.subtituloInput}
+            onSubtituloInputChange={heroImgCtrl.setSubtituloInput}
+            onGuardarSubtitulo={() => heroImgCtrl.handleGuardarSubtituloImagen()}
+            onLimpiarSubtitulo={() => heroImgCtrl.handleGuardarSubtituloImagen('')}
+            guardandoSubtitulo={heroImgCtrl.guardandoSubtitulo}
             estilo={heroImgCtrl.estilo}
             posicion={heroImgCtrl.posicion}
             contraste={heroImgCtrl.contraste}
@@ -1224,6 +1255,12 @@ export const AdminPersonalizacion: React.FC<AdminPersonalizacionProps> = (props)
             imagenUrl={heroImgCtrl.imagenUrl}
             urlInput={heroImgCtrl.urlInput}
             onUrlInputChange={heroImgCtrl.setUrlInput}
+            subtituloImagen={heroImgCtrl.subtituloImagen}
+            subtituloInput={heroImgCtrl.subtituloInput}
+            onSubtituloInputChange={heroImgCtrl.setSubtituloInput}
+            onGuardarSubtitulo={() => heroImgCtrl.handleGuardarSubtituloImagen()}
+            onLimpiarSubtitulo={() => heroImgCtrl.handleGuardarSubtituloImagen('')}
+            guardandoSubtitulo={heroImgCtrl.guardandoSubtitulo}
             estilo={heroImgCtrl.estilo}
             posicion={heroImgCtrl.posicion}
             contraste={heroImgCtrl.contraste}
@@ -1294,6 +1331,12 @@ export const AdminPersonalizacion: React.FC<AdminPersonalizacionProps> = (props)
             imagenUrl={heroImgCtrl.imagenUrl}
             urlInput={heroImgCtrl.urlInput}
             onUrlInputChange={heroImgCtrl.setUrlInput}
+            subtituloImagen={heroImgCtrl.subtituloImagen}
+            subtituloInput={heroImgCtrl.subtituloInput}
+            onSubtituloInputChange={heroImgCtrl.setSubtituloInput}
+            onGuardarSubtitulo={() => heroImgCtrl.handleGuardarSubtituloImagen()}
+            onLimpiarSubtitulo={() => heroImgCtrl.handleGuardarSubtituloImagen('')}
+            guardandoSubtitulo={heroImgCtrl.guardandoSubtitulo}
             estilo={heroImgCtrl.estilo}
             posicion={heroImgCtrl.posicion}
             contraste={heroImgCtrl.contraste}
@@ -1501,10 +1544,50 @@ export const AdminPersonalizacion: React.FC<AdminPersonalizacionProps> = (props)
                       style={{
                         position: 'relative',
                         zIndex: 2,
-                        textAlign: form.hero_imagen_url ? 'left' : 'center',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        justifyContent: 'space-between',
+                        minHeight: previewIsInmersiva ? '220px' : 'auto',
+                        textAlign: previewIsInmersiva ? 'left' : (form.hero_imagen_url ? 'left' : 'center'),
+                        gap: '0.85rem',
                       }}
                     >
-                      {((form.hero_eyebrow ?? '').trim() || (form.hero_badge_ubicacion ?? '').trim()) && (
+                      {previewIsInmersiva && ((form.hero_badge_ubicacion ?? '').trim() || (form.hero_imagen_subtitulo ?? '').trim()) && (
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '0.4rem' }}>
+                          {(form.hero_badge_ubicacion ?? '').trim() && (
+                            <span
+                              style={{
+                                fontSize: '0.68rem',
+                                fontWeight: 700,
+                                padding: '0.2rem 0.55rem',
+                                borderRadius: '999px',
+                                background: 'rgba(20,18,16,0.48)',
+                                border: '1px solid rgba(255,255,255,0.22)',
+                                color: '#fdfcf8',
+                              }}
+                            >
+                              {form.hero_badge_ubicacion}
+                            </span>
+                          )}
+                          {(form.hero_imagen_subtitulo ?? '').trim() && (
+                            <span
+                              style={{
+                                marginLeft: 'auto',
+                                fontSize: '0.7rem',
+                                fontWeight: 800,
+                                padding: '0.22rem 0.6rem',
+                                borderRadius: '999px',
+                                background: 'rgba(20,18,16,0.58)',
+                                border: '1px solid var(--accent)',
+                                color: '#fdfcf8',
+                              }}
+                            >
+                              {form.hero_imagen_subtitulo}
+                            </span>
+                          )}
+                        </div>
+                      )}
+                      {((form.hero_eyebrow ?? '').trim() || (!previewIsInmersiva && ((form.hero_badge_ubicacion ?? '').trim() || (form.hero_imagen_subtitulo ?? '').trim()))) && (
                         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', alignItems: 'center', justifyContent: form.hero_imagen_url ? 'flex-start' : 'center' }}>
                           {(form.hero_eyebrow ?? '').trim() && (
                             <span
@@ -1518,19 +1601,34 @@ export const AdminPersonalizacion: React.FC<AdminPersonalizacionProps> = (props)
                               {form.hero_eyebrow}
                             </span>
                           )}
-                          {(form.hero_badge_ubicacion ?? '').trim() && (
+                          {!previewIsInmersiva && (form.hero_badge_ubicacion ?? '').trim() && (
                             <span
                               style={{
                                 fontSize: '0.68rem',
                                 fontWeight: 600,
                                 padding: '0.15rem 0.5rem',
                                 borderRadius: '999px',
-                                background: previewIsInmersiva ? 'rgba(20,18,16,0.48)' : 'var(--surface-2)',
+                                background: 'var(--surface-2)',
                                 border: '1px solid var(--border)',
-                                color: previewIsInmersiva ? '#fdfcf8' : 'var(--text-muted)',
+                                color: 'var(--text-muted)',
                               }}
                             >
                               {form.hero_badge_ubicacion}
+                            </span>
+                          )}
+                          {!previewIsInmersiva && (form.hero_imagen_subtitulo ?? '').trim() && (
+                            <span
+                              style={{
+                                fontSize: '0.68rem',
+                                fontWeight: 700,
+                                padding: '0.15rem 0.5rem',
+                                borderRadius: '999px',
+                                background: 'var(--surface-2)',
+                                border: '1px solid var(--accent)',
+                                color: 'var(--text)',
+                              }}
+                            >
+                              {form.hero_imagen_subtitulo}
                             </span>
                           )}
                         </div>
@@ -1566,20 +1664,40 @@ export const AdminPersonalizacion: React.FC<AdminPersonalizacionProps> = (props)
                         (form.hero_cta_secundario_texto ?? '').trim()) && (
                         <div
                           style={{
+                            marginTop: previewIsInmersiva ? 'auto' : 0,
                             display: 'flex',
                             gap: '0.5rem',
-                            flexWrap: 'wrap',
-                            justifyContent: form.hero_imagen_url ? 'flex-start' : 'center',
+                            flexWrap: previewIsInmersiva ? 'nowrap' : 'wrap',
+                            overflowX: previewIsInmersiva ? 'auto' : 'visible',
+                            justifyContent: previewIsInmersiva ? 'flex-start' : (form.hero_imagen_url ? 'flex-start' : 'center'),
                           }}
                         >
                           {(form.hero_cta_texto ?? '').trim() && (
-                            <button type="button" className="btn btn-primary btn-sm">{form.hero_cta_texto}</button>
+                            <button
+                              type="button"
+                              className="btn btn-primary btn-sm"
+                              style={previewIsInmersiva ? { borderRadius: '999px', background: 'rgba(26,107,94,0.72)', backdropFilter: 'blur(10px)', border: '1px solid rgba(110,210,195,0.4)', whiteSpace: 'nowrap' } : undefined}
+                            >
+                              {form.hero_cta_texto}
+                            </button>
                           )}
                           {(form.hero_cta_presupuesto_texto ?? '').trim() && (
-                            <button type="button" className="btn btn-outline btn-sm">{form.hero_cta_presupuesto_texto}</button>
+                            <button
+                              type="button"
+                              className="btn btn-outline btn-sm"
+                              style={previewIsInmersiva ? { borderRadius: '999px', background: 'rgba(16,15,13,0.48)', backdropFilter: 'blur(10px)', borderColor: 'rgba(255,255,255,0.22)', color: '#fdfcf8', whiteSpace: 'nowrap' } : undefined}
+                            >
+                              {form.hero_cta_presupuesto_texto}
+                            </button>
                           )}
                           {(form.hero_cta_secundario_texto ?? '').trim() && (
-                            <button type="button" className="btn btn-outline btn-sm">{form.hero_cta_secundario_texto}</button>
+                            <button
+                              type="button"
+                              className="btn btn-outline btn-sm"
+                              style={previewIsInmersiva ? { borderRadius: '999px', background: 'rgba(16,15,13,0.48)', backdropFilter: 'blur(10px)', borderColor: 'rgba(255,255,255,0.22)', color: '#fdfcf8', whiteSpace: 'nowrap' } : undefined}
+                            >
+                              {form.hero_cta_secundario_texto}
+                            </button>
                           )}
                         </div>
                       )}
@@ -1659,6 +1777,12 @@ export const AdminPersonalizacion: React.FC<AdminPersonalizacionProps> = (props)
             imagenUrl={heroImgCtrl.imagenUrl}
             urlInput={heroImgCtrl.urlInput}
             onUrlInputChange={heroImgCtrl.setUrlInput}
+            subtituloImagen={heroImgCtrl.subtituloImagen}
+            subtituloInput={heroImgCtrl.subtituloInput}
+            onSubtituloInputChange={heroImgCtrl.setSubtituloInput}
+            onGuardarSubtitulo={() => heroImgCtrl.handleGuardarSubtituloImagen()}
+            onLimpiarSubtitulo={() => heroImgCtrl.handleGuardarSubtituloImagen('')}
+            guardandoSubtitulo={heroImgCtrl.guardandoSubtitulo}
             estilo={heroImgCtrl.estilo}
             posicion={heroImgCtrl.posicion}
             contraste={heroImgCtrl.contraste}
